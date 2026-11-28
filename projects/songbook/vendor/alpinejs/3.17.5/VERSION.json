@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "package": "alpinejs",
+  "version": "3.17.5",
+  "selected_member": "package/dist/cdn.min.js",
+  "source_tarball": "https://registry.npmjs.org/alpinejs/-/alpinejs-3.17.5.tgz",
+  "integrity": "sha512-XewMqRC6zjy8iaUPn86dxjvooAsNai3hUtQbdn0A5H2w7Jt10xHGZ1SczN5+Dvp3UKkuSEt9moy/UaUWOwKdnQ==",
+  "license_source": "https://raw.githubusercontent.com/alpinejs/alpine/8d3d9a2f98385d4c879f4b5be080a0221279ed4d/LICENSE.md",
+  "retrieved_at": "2026-10-27T00:59:43.462584+00:00",
+  "files": {
+    "cdn.min.js": "b4036e9e9ac22fa6f6ae1ba292e015e1f3e9c85d0d79e73e4c8eb9bb139b522e",
+    "LICENSE": "08b7502da6e7aa1d0bbdc97d220fbf669b9366c61bd0f072238283c89bc4773a"
+  }
+}

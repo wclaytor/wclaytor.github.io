@@ -6,11 +6,15 @@ The whole app lives in one file, [`index.html`](./index.html), built with [Alpin
 
 ## ✨ Features
 
-- **Songs**: browse, view, create, edit, and delete songs (title, artist, genre, lyrics/chords).
+- **Songs**: browse, view, create, edit, and delete songs (title, artist, genre, lyrics, chords, notes, and a YouTube link).
+- **Notes**: add notes to a song in Markdown, such as the key, capo, structure, or a practice checklist. The song view shows them formatted like a GitHub page.
+- **YouTube video**: paste a YouTube link into a song, and a **YouTube** button appears in the song view. It plays the video inside the app, using YouTube's privacy-enhanced player. Videos need an internet connection, and the app must be opened from a web address such as `http://localhost:8080`, not as a file. Otherwise the view explains why and offers a link to watch on YouTube instead. The app can't block YouTube ads: see [About YouTube ads](#-about-youtube-ads).
 - **Artists**: browse artists, read their bios, and see every song in your collection by that artist.
 - **Setlists**: build ordered setlists, add songs, reorder them, and remove them.
 - **Perform mode**: open a song from a setlist and use previous/next to move through the set.
 - **Search**: filter songs and artists as you type.
+- **Search the web**: in the New Song and Edit Song dialogs, **Search lyrics** and **Search chords** open a Google search in a new tab for the song's lyrics, or for its chords on Ultimate Guitar. They use the title and artist you have typed, and need a title.
+- **Content filters**: show only songs that have lyrics, have chords, or are empty (neither). The filters appear above every song list and reset when you reload.
 - **Import**: drag and drop (or select) Markdown song and artist files, or restore a JSON collection.
 - **Export**: download your whole collection (songs, artists, setlists) as one JSON file for backup or transfer.
 - **Dark mode**: switch between light and dark themes in Settings.
@@ -32,7 +36,7 @@ npx serve .
 
 Then open <http://localhost:8080> (or the URL that `serve` prints).
 
-> Opening `index.html` straight from disk (`file://`) works for browsing and editing, but offline caching and installation won't be available.
+> Opening `index.html` straight from disk (`file://`) works for browsing and editing, but offline caching, installation and YouTube videos won't be available.
 
 To **install** it, use your browser's "Install app" / "Add to Home Screen" option.
 
@@ -48,11 +52,19 @@ Later imports are done from the **Import** button in the header.
 
 ### Back up your data
 
-Everything is stored in your browser. Use **Export** (header) or **Settings → Export Collection** to download a `songbook-export-YYYY-MM-DD.json` backup. **Settings → Clear All Data** deletes everything stored locally.
+Everything is stored in your browser. Use **Export** (header) or **Settings → Export Collection** to download a `songbook-export-YYYY-MM-DD.json` backup. Exports are format version 1.4: every song has `lyrics`, `chords`, `notes`, and `youtube` and no `content`. Older exports (1.0 to 1.3) still import; their songs gain any missing field as an empty one, and songs that only have `content` take their Lyrics and Chords from its `## Lyrics` and `## Chords` sections. Songs already saved in the browser are updated the same way when the app starts. **Settings → Clear All Data** deletes everything stored locally.
+
+## 🎬 About YouTube ads
+
+The YouTube view uses YouTube's own embedded player, in privacy-enhanced mode (`youtube-nocookie.com`). In that mode, YouTube doesn't set tracking cookies until you play the video. Ads still play when YouTube serves them.
+
+The app can't block those ads. Ad-blocking extensions work because the browser lets them filter the requests and content of every site. A web page has no such access: the player is a separate YouTube page inside a frame, and the browser keeps it out of the app's reach. If you want videos without ads, use an ad-blocking extension in your browser or YouTube Premium.
+
+The player also needs the app to be served over `http://localhost` or `https://` (see [Use the app](#use-the-app)). YouTube's player needs to know which site it is on, and a page opened from disk (`file://`) can't tell it, so YouTube shows "Error 153". In that case the app shows a message instead of the player.
 
 ## 📝 Markdown File Formats
 
-When you import, the app decides whether each file is a song or an artist. Files with a `## Lyrics` section or a `**Genre**:` field are treated as songs. Files with a `## About` or `## Songs` section are treated as artists.
+When you import, the app decides whether each file is a song or an artist. Files with a `## Lyrics` or `## Chords` section, or a `**Genre**:` field are treated as songs. Files with a `## About` or `## Songs` section are treated as artists.
 
 ### Song
 
@@ -68,11 +80,29 @@ When you import, the app decides whether each file is a song or an artist. Files
 Blackbird singing in the dead of night
 Take these broken wings and learn to fly
 ```
+
+## Chords
+
+```
+    G      C
+Blackbird singing in the dead of night
+```
+
+## Notes
+
+### Performance
+
+- Capo 0, fingerpicked
+- [ ] Learn the bridge
 ````
 
 - Title comes from the first `#` heading; if there isn't one, the filename is used.
 - `**Artist**:` can be plain text or a Markdown link.
-- Lyrics/chords are read from the code block under `## Lyrics`. If there's no code block, the text under that heading is used.
+- Lyrics and optional chords are read independently from `## Lyrics` and `## Chords`. Each section uses its fenced code block, or unfenced section text when no code block is present. Chord spacing and line breaks are preserved.
+- Optional notes come from `## Notes`. The section is Markdown and is kept exactly as written, code blocks included. It ends at the next `##` heading, so use `###` for headings inside notes.
+- Every song has a Lyrics, a Chords, a Notes, and a YouTube field; any of them may be empty. A field that holds only spaces or line breaks counts as empty. The detail view shows whichever fields have text. When two or more do, it offers a Lyrics / Chords / Notes / YouTube toggle with a button for each, and opens on the first. A song with none shows “No lyrics, chords or notes yet.” Placeholder text such as “TBD” counts as text.
+- Optional `**YouTube**:` gives the song's video, for example `**YouTube**: https://youtu.be/<video-id>`. It can be a plain link or a Markdown link. Links to a YouTube video (`watch?v=`, `youtu.be`, Shorts, Live or embed links) get a YouTube view; a `t=` start time is kept.
+- Notes are shown as GitHub-flavored Markdown. For safety, scripts and other active HTML are removed, and images are shown as links, so notes never load anything from the web by themselves.
 
 ### Artist
 
@@ -91,6 +121,7 @@ Glen Travis Campbell was an American guitarist, singer, songwriter...
 
 - Name comes from the first `#` heading.
 - The bio is taken from the `## About` section and rendered as Markdown.
+- The `## Songs` list is not stored. The app counts an artist's songs live from the songs in your collection whose artist matches the name.
 
 ## 📁 Project Structure
 
@@ -98,6 +129,8 @@ Glen Travis Campbell was an American guitarist, singer, songwriter...
 .
 ├── index.html            # The entire app (HTML, CSS, Alpine.js logic)
 ├── sw.js                 # Service worker for offline caching
+├── vendor/               # Versioned Alpine.js/Marked builds, licenses and manifests
+├── scripts/vendor/vendor-dependencies/ # UV dependency updater and offline check
 ├── songbook/
 │   ├── songs/            # Song Markdown files (one folder per song)
 │   ├── artists/          # Artist Markdown files (one folder per artist)
@@ -127,6 +160,28 @@ The tests also run in GitHub Actions on every push and pull request to `main` (s
 > If you change `index.html` or other cached assets, bump `CACHE` in `sw.js` so installed clients pick up the new version.
 
 The worker stays at `sw.js` so existing installations can discover updates. During migration from the old cached page, the new worker activates after all Songbook tabs and PWA windows close. If the update is first downloaded on reopening, close and reopen once more after it finishes downloading. Later updates offer the in-app reload prompt.
+
+## Updating vendored dependencies
+
+Alpine.js and Marked are loaded locally from `vendor/`; no CDN is required to run
+the app. Use the UV tool to select an exact supported version:
+
+```bash
+uv run --locked --directory scripts/vendor/vendor-dependencies vendor-dependencies marked@15.0.12
+uv run --locked --directory scripts/vendor/vendor-dependencies vendor-dependencies --check
+```
+
+Replace the version with the release you want. The updater verifies downloads,
+keeps licenses and every old version, updates HTML and precache paths together,
+and bumps the worker cache once when selection changes. Roll back by selecting a
+retained version with the same command. No arguments or a bare library reuse the
+currently selected version; they never select `latest`. Corrupt existing versions
+fail without being overwritten.
+
+See the [tool README](scripts/vendor/vendor-dependencies/README.md) for supported
+layouts, preview/vendor-only options and failure recovery. CI runs its Python
+tests and offline integrity check. File-based browser tests block HTTP(S);
+service worker upgrades require a separate HTTP check.
 
 ## 🎭 Development Methodology
 

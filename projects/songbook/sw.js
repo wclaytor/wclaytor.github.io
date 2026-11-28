@@ -1,10 +1,10 @@
 // Songbook PWA Service Worker
-const CACHE = 'songbook-v2';
+const CACHE = 'songbook-v5';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
-    'https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js',
-    'https://cdn.jsdelivr.net/npm/marked/marked.min.js'
+    './vendor/alpinejs/3.17.5/cdn.min.js',
+    './vendor/marked/15.0.12/marked.min.js'
 ];
 
 // Install event - precache assets; wait for existing clients to close or SKIP_WAITING
@@ -65,8 +65,7 @@ self.addEventListener('fetch', (event) => {
             }
             return fetch(request)
                 .then((response) => {
-                    const cacheable = response.ok &&
-                        (response.type === 'basic' || request.url.includes('cdn.jsdelivr.net'));
+                    const cacheable = response.ok && response.type === 'basic';
                     if (cacheable) {
                         const copy = response.clone();
                         caches.open(CACHE).then((cache) => cache.put(request, copy));
