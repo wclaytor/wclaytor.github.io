@@ -1,4 +1,4 @@
-# 🎵 Songbook PWA
+# 🎵 Songbook PWA v0.97
 
 Songbook is an offline-first Progressive Web App for keeping your songs, chords, lyrics, and artist notes in one place — and for playing them live from a setlist. Install it on your phone, tablet, or laptop. It runs entirely in your browser, with no account and no server.
 
