@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "package": "marked",
+  "version": "15.0.12",
+  "selected_member": "package/marked.min.js",
+  "source_tarball": "https://registry.npmjs.org/marked/-/marked-15.0.12.tgz",
+  "integrity": "sha512-8dD6FusOQSrpv9Z1rdNMdlSgQOIP880DHqnohobOmYLElGEqAL/JvxvuxZO16r4HtjTlfPRDC1hbvxC9dPN2nA==",
+  "license_source": "package/LICENSE.md",
+  "retrieved_at": "2026-10-27T00:59:44.769138+00:00",
+  "files": {
+    "marked.min.js": "3e7e7d7feb3e5d58cb6c804f68ab5c24cc7e5eb6270fd6e5cbb9124739217d0c",
+    "LICENSE": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+  }
+}

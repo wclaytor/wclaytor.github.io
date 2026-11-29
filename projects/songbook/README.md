@@ -1,8 +1,8 @@
-# 🎵 Songbook PWA v0.97
+# 🎵 Songbook PWA
 
 Songbook is an offline-first Progressive Web App for keeping your songs, chords, lyrics, and artist notes in one place — and for playing them live from a setlist. Install it on your phone, tablet, or laptop. It runs entirely in your browser, with no account and no server.
 
-The whole app lives in one file, [`index.html`](./index.html), built with [Alpine.js](https://alpinejs.dev/) and [marked](https://marked.js.org/). A small service worker ([`sw.js`](./sw.js)) handles offline caching.
+The whole app lives in one file, [`index.html`](./index.html), built with [Alpine.js](https://alpinejs.dev/) and [marked](https://marked.js.org/). A small service worker ([`sw.js`](./sw.js)) handles offline caching, and [`manifest.webmanifest`](./manifest.webmanifest) with the icons in [`icons/`](./icons/) makes it installable.
 
 ## ✨ Features
 
@@ -128,7 +128,9 @@ Glen Travis Campbell was an American guitarist, singer, songwriter...
 ```
 .
 ├── index.html            # The entire app (HTML, CSS, Alpine.js logic)
-├── sw.js                 # Service worker for offline caching
+├── sw.js                 # Service worker for offline caching; holds the app VERSION
+├── manifest.webmanifest  # Web app manifest (name, colours, icons) used when installing
+├── icons/                # App icons: SVG sources and the PNGs made from them (npm run icons)
 ├── vendor/               # Versioned Alpine.js/Marked builds, licenses and manifests
 ├── scripts/vendor/vendor-dependencies/ # UV dependency updater and offline check
 ├── songbook/
@@ -157,9 +159,43 @@ npx playwright show-report   # view the HTML report
 
 The tests also run in GitHub Actions on every push and pull request to `main` (see [`.github/workflows/playwright.yml`](./.github/workflows/playwright.yml)).
 
-> If you change `index.html` or other cached assets, bump `CACHE` in `sw.js` so installed clients pick up the new version.
+### App version and updates
 
-The worker stays at `sw.js` so existing installations can discover updates. During migration from the old cached page, the new worker activates after all Songbook tabs and PWA windows close. If the update is first downloaded on reopening, close and reopen once more after it finishes downloading. Later updates offer the in-app reload prompt.
+Installed copies only offer an update when `sw.js` changes. So every release needs a new version:
+
+1. Change `VERSION` in `sw.js`, for example from `'0.98'` to `'0.99'`.
+2. Change the version shown in the header of `index.html` (`data-testid="app-version"`) to match, for example `v0.99`.
+
+`VERSION` also names the worker's cache. Run `npm run check:version` to check that the two versions match. The pre-commit hook (`npm run hooks:install`) also fails if `index.html`, `sw.js`, the manifest, `icons/` or `vendor/` changed since `main` and the version did not.
+
+An open app checks for a new version when it starts, when it comes back to the foreground, and every hour. It then shows **Reload to update**.
+
+Other apps on the same site share the browser's cache storage. Each cache name includes the app's folder (for example `songbook:/projects/songbook/:0.98`), and the worker only deletes its own old caches. Caches named `songbook-vN`, used before 0.98, lose this app's files on the first update; entries from other Songbook copies are kept.
+
+To change the icon, edit `icons/icon.svg` and `icons/icon-maskable.svg` (keep the note inside the central 80% of the maskable one), then run `npm run icons` to make the PNGs.
+
+### Deploy to GitHub Pages
+
+The app is hosted in the `projects/songbook/` folder of the portfolio site repository (`wclaytor.github.io`).
+
+1. Set a new version (see [App version and updates](#app-version-and-updates)) and run `npm run check:version`.
+2. In the portfolio repository, replace the files in `projects/songbook/` with these files from this repository, keeping the folder structure:
+   - `index.html`
+   - `sw.js`
+   - `manifest.webmanifest`
+   - `icons/`
+   - `vendor/`
+3. Commit and push the portfolio repository.
+4. Check that GitHub Pages ran a build for the push: the repository's **Actions** tab shows a "pages build and deployment" run for the new commit. If there is none, push an empty commit or run `gh api -X POST repos/wclaytor/wclaytor.github.io/pages/builds`.
+5. Check that the live site serves the new version (allow up to 10 minutes for GitHub Pages' cache):
+
+   ```bash
+   curl -s https://wclaytor.github.io/projects/songbook/sw.js | grep "const VERSION"
+   ```
+
+6. Open the installed app. It should show **Reload to update**.
+
+The worker stays at `sw.js` so existing installations can discover updates.
 
 ## Updating vendored dependencies
 
@@ -173,7 +209,7 @@ uv run --locked --directory scripts/vendor/vendor-dependencies vendor-dependenci
 
 Replace the version with the release you want. The updater verifies downloads,
 keeps licenses and every old version, updates HTML and precache paths together,
-and bumps the worker cache once when selection changes. Roll back by selecting a
+and bumps the app version once when selection changes. Roll back by selecting a
 retained version with the same command. No arguments or a bare library reuse the
 currently selected version; they never select `latest`. Corrupt existing versions
 fail without being overwritten.

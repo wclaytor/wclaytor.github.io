@@ -10,6 +10,10 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Songbook">
     <title>Songbook</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+    <link rel="icon" href="./icons/icon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 
     <!-- Vendored Alpine.js -->
     <script defer src="./vendor/alpinejs/3.17.5/cdn.min.js"></script>
@@ -1512,7 +1516,7 @@
                         <circle cx="18" cy="16" r="3" />
                     </svg>
                     Songbook
-                    <span class="app-version" data-testid="app-version">v0.97</span>
+                    <span class="app-version" data-testid="app-version">v0.98</span>
                 </h1>
 
                 <div class="header-actions">
@@ -3590,11 +3594,18 @@
                         if (registration.installing) watch(registration.installing);
                         registration.addEventListener('updatefound', () => watch(registration.installing));
 
+                        // An installed app can stay open for days, so check for a new version at start-up,
+                        // on return to the foreground, and every hour while the app is visible.
+                        const checkForUpdate = () => {
+                            if (registration.active) registration.update().catch(() => { });
+                        };
+                        checkForUpdate();
                         document.addEventListener('visibilitychange', () => {
-                            if (document.visibilityState === 'visible') {
-                                registration.update().catch(() => { });
-                            }
+                            if (document.visibilityState === 'visible') checkForUpdate();
                         });
+                        setInterval(() => {
+                            if (document.visibilityState === 'visible') checkForUpdate();
+                        }, 60 * 60 * 1000);
                     } catch (error) {
                         console.log('Service worker registration skipped:', error);
                     }
@@ -4373,59 +4384,6 @@
         }
     </script>
 
-    <!-- Inline PWA Manifest -->
-    <script>
-        // Generate and inject manifest dynamically
-        const manifest = {
-            name: 'Songbook',
-            short_name: 'Songbook',
-            description: 'Personal songbook PWA for offline access',
-            start_url: './',
-            display: 'standalone',
-            background_color: '#0f0f1a',
-            theme_color: '#1a1a2e',
-            icons: [
-                {
-                    src: 'data:image/svg+xml,' + encodeURIComponent(`
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-                            <rect width="512" height="512" rx="64" fill="#1a1a2e"/>
-                            <g transform="translate(128, 128) scale(1.5)" stroke="#6c5ce7" stroke-width="16" fill="none">
-                                <path d="M72 144V40l96-16v104"/>
-                                <circle cx="48" cy="144" r="24"/>
-                                <circle cx="144" cy="128" r="24"/>
-                            </g>
-                        </svg>
-                    `),
-                    sizes: '512x512',
-                    type: 'image/svg+xml',
-                    purpose: 'any maskable'
-                }
-            ]
-        };
-
-        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-        const manifestUrl = URL.createObjectURL(manifestBlob);
-
-        const link = document.createElement('link');
-        link.rel = 'manifest';
-        link.href = manifestUrl;
-        document.head.appendChild(link);
-
-        // Apple touch icon
-        const appleIcon = document.createElement('link');
-        appleIcon.rel = 'apple-touch-icon';
-        appleIcon.href = 'data:image/svg+xml,' + encodeURIComponent(`
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-                <rect width="512" height="512" rx="64" fill="#1a1a2e"/>
-                <g transform="translate(128, 128) scale(1.5)" stroke="#6c5ce7" stroke-width="16" fill="none">
-                    <path d="M72 144V40l96-16v104"/>
-                    <circle cx="48" cy="144" r="24"/>
-                    <circle cx="144" cy="128" r="24"/>
-                </g>
-            </svg>
-        `);
-        document.head.appendChild(appleIcon);
-    </script>
 </body>
 
 </html>
