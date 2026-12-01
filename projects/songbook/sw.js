@@ -3,7 +3,7 @@
 // The app version. Change it for every release: a changed sw.js is what makes installed
 // copies offer the update. It must match the version shown in index.html (data-testid="app-version");
 // `npm run check:version` checks this.
-const VERSION = '0.98';
+const VERSION = '1.00';
 
 // Other apps on the same site share this origin's cache storage, and so can older copies of the
 // Songbook in subfolders. Each cache name therefore includes this worker's folder, and the worker
@@ -25,7 +25,8 @@ const ASSETS_TO_CACHE = [
     './icons/icon-maskable-512.png',
     './icons/apple-touch-icon.png',
     './vendor/alpinejs/3.17.5/cdn.min.js',
-    './vendor/marked/15.0.12/marked.min.js'
+    './vendor/marked/15.0.12/marked.min.js',
+    './dist/app.js'
 ];
 
 // Install event - precache assets; wait for existing clients to close or SKIP_WAITING

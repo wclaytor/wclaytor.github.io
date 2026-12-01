@@ -1,0 +1,228 @@
+{
+  "version": "1.4",
+  "exportedAt": "2026-12-01T09:00:00.000Z",
+  "songs": [
+    {
+      "id": "demo-01",
+      "title": "The Porch Light Song",
+      "artist": "Juniper Hale",
+      "genre": "Folk",
+      "lyrics": "You left the porch light on for me\nThrough every mile of rain\nIt hummed a little harmony\nOf come on home again\n\nSo I'll leave a light on for you too\nIn every town I roam\nHowever far the road runs through\nThe light still says you're home",
+      "chords": "G              C          G\nYou left the porch light on for me\n                    D\nThrough every mile of rain\nG               C          G\nIt hummed a little harmony\n       D           G\nOf come on home again\n\nC              G\nSo I'll leave a light on for you too\nC              D\nIn every town I roam\nG                 C          G\nHowever far the road runs through\n     D              G\nThe light still says you're home",
+      "notes": "### Performance\n\n- **Key:** G, capo 2 to suit the room\n- **Tempo:** slow, about 72 bpm\n- Fingerpick the verses, strum the last chorus\n\n### Practice\n\n- [x] Learn the verse pattern\n- [ ] Add the harmony on the last line\n- [ ] Try it on the mandolin",
+      "youtube": "",
+      "filename": "",
+      "importedAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "demo-02",
+      "title": "My Toaster Believes in Me",
+      "artist": "The Velvet Teaspoons",
+      "genre": "Novelty",
+      "lyrics": "Every morning, half past eight\nMy toaster pops and says you're great\nIt doesn't judge, it doesn't sigh\nIt only wants my bread to fly\n\nOh my toaster believes in me\nMore than my cat, more than TV\nGolden brown and two by two\nIt tells me I'll make it through",
+      "chords": "C                  F\nEvery morning, half past eight\nC                   G\nMy toaster pops and says you're great\nC                F\nIt doesn't judge, it doesn't sigh\nC          G         C\nIt only wants my bread to fly\n\nF                     C\nOh my toaster believes in me\nF                     G\nMore than my cat, more than TV",
+      "notes": "- Kazoo solo after the second chorus\n- Shout **\"Pop!\"** on the last beat",
+      "youtube": "",
+      "filename": "",
+      "importedAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "demo-03",
+      "title": "Thirteen Shades of Almost Blue",
+      "artist": "Moss & Lantern",
+      "genre": "Ambient Folk",
+      "lyrics": "The sky is folding into squares\nOf colours no one owns\nA window hums, a stairwell stares\nThe rain is learning stones\n\nThirteen shades of almost blue\nAnd one I can't recall\nI kept it in a pocket, too\nIt isn't there at all",
+      "chords": "Am7        Fmaj7\nThe sky is folding into squares\nAm7          Fmaj7\nOf colours no one owns\nDm9          Am7\nA window hums, a stairwell stares\nFmaj7        E7sus4\nThe rain is learning stones",
+      "notes": "",
+      "youtube": "",
+      "filename": "",
+      "importedAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "demo-04",
+      "title": "The Ballad of a Very Small Boat",
+      "artist": "Captain Wobble",
+      "genre": "Shanty",
+      "lyrics": "I sailed out on a very small boat\nIt was mostly made of hope\nThe mast was a broom, the sail was a coat\nAnd the anchor was a rope\n\nHeave ho, the bathtub sea\nIs wide enough for me\nHeave ho, I'll be home by three\nIn time for a cup of tea",
+      "chords": "D                      G\nI sailed out on a very small boat\nD                   A\nIt was mostly made of hope\nD                          G\nThe mast was a broom, the sail was a coat\nD        A          D\nAnd the anchor was a rope",
+      "notes": "### Performance\n\n- Stomp on beats 1 and 3\n- Everyone sings the **Heave ho** lines",
+      "youtube": "",
+      "filename": "",
+      "importedAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "demo-05",
+      "title": "Grandma's Radio",
+      "artist": "Juniper Hale",
+      "genre": "Folk",
+      "lyrics": "Grandma's radio only played one song\nAnd it played that song all day\nShe'd dance in the kitchen all summer long\nTill the static took it away",
+      "chords": "A               D           A\nGrandma's radio only played one song\n                    E\nAnd it played that song all day",
+      "notes": "",
+      "youtube": "",
+      "filename": "",
+      "importedAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "demo-06",
+      "title": "Socks in the Dryer (Where Do They Go?)",
+      "artist": "The Velvet Teaspoons",
+      "genre": "Novelty",
+      "lyrics": "One went in and one came out\nThat's what life is all about\nSomewhere there's a sunny shore\nWhere the lost socks dance once more",
+      "chords": "G           D\nOne went in and one came out\nG           C       D\nThat's what life is all about",
+      "notes": "",
+      "youtube": "",
+      "filename": "",
+      "importedAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "demo-07",
+      "title": "Lighthouse for Two",
+      "artist": "Moss & Lantern",
+      "genre": "Ambient Folk",
+      "lyrics": "Turn the lamp, turn the lamp\nEvery ship is you\nFog is only quiet light\nLooking for a view",
+      "chords": "",
+      "notes": "",
+      "youtube": "",
+      "filename": "",
+      "importedAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "demo-08",
+      "title": "The Pirate Who Was Afraid of Water",
+      "artist": "Captain Wobble",
+      "genre": "Shanty",
+      "lyrics": "He had the hat, he had the hook\nHe had a parrot and a book\nBut every time the waves rolled in\nHe'd say I'll sail another time, my friend",
+      "chords": "Em            D\nHe had the hat, he had the hook\nEm             B7\nHe had a parrot and a book",
+      "notes": "",
+      "youtube": "",
+      "filename": "",
+      "importedAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "demo-09",
+      "title": "Paper Moon Parade",
+      "artist": "Moss & Lantern",
+      "genre": "Ambient Folk",
+      "lyrics": "",
+      "chords": "Cmaj7   Em7   Am7   Fmaj7\n(instrumental, repeat x4)",
+      "notes": "",
+      "youtube": "",
+      "filename": "",
+      "importedAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "demo-10",
+      "title": "Waiting Up",
+      "artist": "Juniper Hale",
+      "genre": "Folk",
+      "lyrics": "Kettle's on and the clock says two\nI'm not tired, I'm waiting for you\nHeadlights sweep across the hall\nBest sound I know of all",
+      "chords": "",
+      "notes": "",
+      "youtube": "",
+      "filename": "",
+      "importedAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "demo-11",
+      "title": "Untitled Kitchen Jam",
+      "artist": "The Velvet Teaspoons",
+      "genre": "Novelty",
+      "lyrics": "",
+      "chords": "",
+      "notes": "",
+      "youtube": "",
+      "filename": "",
+      "importedAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "demo-12",
+      "title": "Mermaid Union Local 7",
+      "artist": "Captain Wobble",
+      "genre": "Shanty",
+      "lyrics": "The mermaids met on a Tuesday night\nThey voted for warmer tides\nMore shells, more song, and a lighthouse light\nAnd Sundays off besides",
+      "chords": "",
+      "notes": "",
+      "youtube": "",
+      "filename": "",
+      "importedAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    }
+  ],
+  "artists": [
+    {
+      "id": "demo-artist-1",
+      "name": "The Velvet Teaspoons",
+      "bio": "A three-piece kitchen-folk band from a town that may not exist. They play washboard, ukulele and a kettle tuned to E flat, and they write songs about small things that matter a lot.",
+      "bioHtml": "<p>A three-piece kitchen-folk band from a town that may not exist. They play washboard, ukulele and a kettle tuned to E flat, and they write songs about small things that matter a lot.</p>",
+      "songCount": 3,
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "demo-artist-2",
+      "name": "Juniper Hale",
+      "bio": "A singer-songwriter who writes heartfelt ballads on a borrowed guitar. Juniper's songs are about porch lights, long drives and the people who wait up for you.",
+      "bioHtml": "<p>A singer-songwriter who writes heartfelt ballads on a borrowed guitar. Juniper's songs are about porch lights, long drives and the people who wait up for you.</p>",
+      "songCount": 3,
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "demo-artist-3",
+      "name": "Captain Wobble",
+      "bio": "A sea shanty crew of one. Captain Wobble has never been to sea, but has strong feelings about it, and an accordion with one sticky key.",
+      "bioHtml": "<p>A sea shanty crew of one. Captain Wobble has never been to sea, but has strong feelings about it, and an accordion with one sticky key.</p>",
+      "songCount": 3,
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "demo-artist-4",
+      "name": "Moss & Lantern",
+      "bio": "An ambient folk duo who write abstract songs about weather, memory and colours that have no names yet.",
+      "bioHtml": "<p>An ambient folk duo who write abstract songs about weather, memory and colours that have no names yet.</p>",
+      "songCount": 3,
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    }
+  ],
+  "setlists": [
+    {
+      "id": "demo-set-1",
+      "name": "Front Porch Friday",
+      "description": "Easy-going songs for a warm evening with friends.",
+      "songIds": [
+        "demo-02",
+        "demo-04",
+        "demo-05",
+        "demo-03",
+        "demo-01"
+      ],
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "demo-set-2",
+      "name": "Shanty Night",
+      "description": "Loud, silly and best sung together.",
+      "songIds": [
+        "demo-08",
+        "demo-12",
+        "demo-04"
+      ],
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    }
+  ]
+}

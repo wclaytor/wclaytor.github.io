@@ -2,7 +2,13 @@
 
 Songbook is an offline-first Progressive Web App for keeping your songs, chords, lyrics, and artist notes in one place — and for playing them live from a setlist. Install it on your phone, tablet, or laptop. It runs entirely in your browser, with no account and no server.
 
-The whole app lives in one file, [`index.html`](./index.html), built with [Alpine.js](https://alpinejs.dev/) and [marked](https://marked.js.org/). A small service worker ([`sw.js`](./sw.js)) handles offline caching, and [`manifest.webmanifest`](./manifest.webmanifest) with the icons in [`icons/`](./icons/) makes it installable.
+The app is built with [Alpine.js](https://alpinejs.dev/) and [marked](https://marked.js.org/). [`index.html`](./index.html) holds the page and its styles. The app code is written in TypeScript in [`src/`](./src/) and built into one script, `dist/app.js`. A small service worker ([`sw.js`](./sw.js)) handles offline caching, and [`manifest.webmanifest`](./manifest.webmanifest) with the icons in [`icons/`](./icons/) makes it installable.
+
+## 🎬 Demo
+
+Watch a 55-second tour of the app: [`docs/demo/songbook-demo.mp4`](docs/demo/songbook-demo.mp4).
+
+[![Songbook demo](docs/demo/songbook-demo-poster.png)](docs/demo/README.md)
 
 ## ✨ Features
 
@@ -10,7 +16,7 @@ The whole app lives in one file, [`index.html`](./index.html), built with [Alpin
 - **Notes**: add notes to a song in Markdown, such as the key, capo, structure, or a practice checklist. The song view shows them formatted like a GitHub page.
 - **YouTube video**: paste a YouTube link into a song, and a **YouTube** button appears in the song view. It plays the video inside the app, using YouTube's privacy-enhanced player. Videos need an internet connection, and the app must be opened from a web address such as `http://localhost:8080`, not as a file. Otherwise the view explains why and offers a link to watch on YouTube instead. The app can't block YouTube ads: see [About YouTube ads](#-about-youtube-ads).
 - **Artists**: browse artists, read their bios, and see every song in your collection by that artist.
-- **Setlists**: build ordered setlists, add songs, reorder them, and remove them.
+- **Setlists**: build ordered setlists, add songs, reorder them, and remove them. A setlist opens locked, so a stray touch during a set can't change it. Select **Unlock** to edit: drag songs by their handle with a mouse or a finger, move them with the keyboard (Space to pick up, the arrow keys to move, Space to drop), or use the Move up, Move down and Remove buttons (a ⋮ menu on phones). Changes, including the name and description, stay a draft until you select **Save**; **Cancel** discards them, and leaving with unsaved changes asks first. If the app closes mid-edit, the draft is kept on the device and offered again the next time you open the setlist.
 - **Perform mode**: open a song from a setlist and use previous/next to move through the set.
 - **Search**: filter songs and artists as you type.
 - **Search the web**: in the New Song and Edit Song dialogs, **Search lyrics** and **Search chords** open a Google search in a new tab for the song's lyrics, or for its chords on Ultimate Guitar. They use the title and artist you have typed, and need a title.
@@ -23,6 +29,13 @@ The whole app lives in one file, [`index.html`](./index.html), built with [Alpin
 ## 🚀 Getting Started
 
 ### Use the app
+
+First build the app code. This writes `dist/app.js`, which `index.html` loads:
+
+```bash
+npm ci
+npm run build
+```
 
 Service workers (offline support and installation) only run over `http://localhost` or `https://`, so serve the repository folder with any static file server:
 
@@ -52,7 +65,7 @@ Later imports are done from the **Import** button in the header.
 
 ### Back up your data
 
-Everything is stored in your browser. Use **Export** (header) or **Settings → Export Collection** to download a `songbook-export-YYYY-MM-DD.json` backup. Exports are format version 1.4: every song has `lyrics`, `chords`, `notes`, and `youtube` and no `content`. Older exports (1.0 to 1.3) still import; their songs gain any missing field as an empty one, and songs that only have `content` take their Lyrics and Chords from its `## Lyrics` and `## Chords` sections. Songs already saved in the browser are updated the same way when the app starts. **Settings → Clear All Data** deletes everything stored locally.
+Everything is stored in your browser. Use **Export** (header) or **Settings → Export Collection** to download a `songbook-export-YYYY-MM-DD.json` backup. Exports are format version 1.4: every song has `lyrics`, `chords`, `notes`, and `youtube` and no `content`. Older exports (1.0 to 1.3) still import; their songs gain any missing field as an empty one, and songs that only have `content` take their Lyrics and Chords from its `## Lyrics` and `## Chords` sections. Songs already saved in the browser are updated the same way when the app starts. **Settings → Clear All Data** deletes everything stored locally, including unsaved setlist drafts (`localStorage` entries named `songbook-setlist-draft:<setlist id>`).
 
 ## 🎬 About YouTube ads
 
@@ -127,7 +140,10 @@ Glen Travis Campbell was an American guitarist, singer, songwriter...
 
 ```
 .
-├── index.html            # The entire app (HTML, CSS, Alpine.js logic)
+├── index.html            # The page: HTML, CSS and Alpine.js markup; loads dist/app.js
+├── src/                  # App code in TypeScript (the Alpine component and its helpers)
+├── dist/                 # Built app code (npm run build); not committed
+├── tsconfig.json         # TypeScript settings for src/ (the tests use tests/tsconfig.json)
 ├── sw.js                 # Service worker for offline caching; holds the app VERSION
 ├── manifest.webmanifest  # Web app manifest (name, colours, icons) used when installing
 ├── icons/                # App icons: SVG sources and the PNGs made from them (npm run icons)
@@ -146,16 +162,26 @@ Glen Travis Campbell was an American guitarist, singer, songwriter...
 
 ## 🧪 Development & Testing
 
-No build step is needed. Edit `index.html` and reload the page.
+The app code is in `src/`, written in TypeScript. [esbuild](https://esbuild.github.io/) bundles it into one classic script, `dist/app.js`, which works from `file://` as well as over HTTP. `dist/` is not committed, so build it after cloning and after each change:
 
-The smoke tests use [Playwright](https://playwright.dev/) and load `index.html` directly:
+```bash
+npm run build         # build dist/app.js (and its source map) once
+npm run build:watch   # rebuild on every change while you work; reload the page to see it
+npm run typecheck     # type-check src/ and the tests
+```
+
+Edit `index.html` for the page's markup and styles, and `src/` for its behaviour. Only `songbookApp()` (in `src/app.ts`) is visible to the markup; `src/main.ts` makes it a global.
+
+The smoke tests use [Playwright](https://playwright.dev/) and load `index.html` directly. `npm test` builds the app first:
 
 ```bash
 npm ci
 npx playwright install --with-deps chromium
-npx playwright test
-npx playwright show-report   # view the HTML report
+npm test
+npx playwright show-report playwright-report/light   # view an HTML report
 ```
+
+See [`tests/playwright/README.md`](./tests/playwright/README.md) for the test groups and other commands.
 
 The tests also run in GitHub Actions on every push and pull request to `main` (see [`.github/workflows/playwright.yml`](./.github/workflows/playwright.yml)).
 
@@ -166,7 +192,7 @@ Installed copies only offer an update when `sw.js` changes. So every release nee
 1. Change `VERSION` in `sw.js`, for example from `'0.98'` to `'0.99'`.
 2. Change the version shown in the header of `index.html` (`data-testid="app-version"`) to match, for example `v0.99`.
 
-`VERSION` also names the worker's cache. Run `npm run check:version` to check that the two versions match. The pre-commit hook (`npm run hooks:install`) also fails if `index.html`, `sw.js`, the manifest, `icons/` or `vendor/` changed since `main` and the version did not.
+`VERSION` also names the worker's cache. Run `npm run check:version` to check that the two versions match. The pre-commit hook (`npm run hooks:install`) also fails if `index.html`, `sw.js`, the manifest, `icons/`, `vendor/` or `src/` changed since `main` and the version did not.
 
 An open app checks for a new version when it starts, when it comes back to the foreground, and every hour. It then shows **Reload to update**.
 
@@ -179,21 +205,23 @@ To change the icon, edit `icons/icon.svg` and `icons/icon-maskable.svg` (keep th
 The app is hosted in the `projects/songbook/` folder of the portfolio site repository (`wclaytor.github.io`).
 
 1. Set a new version (see [App version and updates](#app-version-and-updates)) and run `npm run check:version`.
-2. In the portfolio repository, replace the files in `projects/songbook/` with these files from this repository, keeping the folder structure:
+2. Run `npm run build`, so `dist/app.js` holds the current code.
+3. In the portfolio repository, replace the files in `projects/songbook/` with these files from this repository, keeping the folder structure:
    - `index.html`
    - `sw.js`
    - `manifest.webmanifest`
    - `icons/`
    - `vendor/`
-3. Commit and push the portfolio repository.
-4. Check that GitHub Pages ran a build for the push: the repository's **Actions** tab shows a "pages build and deployment" run for the new commit. If there is none, push an empty commit or run `gh api -X POST repos/wclaytor/wclaytor.github.io/pages/builds`.
-5. Check that the live site serves the new version (allow up to 10 minutes for GitHub Pages' cache):
+   - `dist/`
+4. Commit and push the portfolio repository.
+5. Check that GitHub Pages ran a build for the push: the repository's **Actions** tab shows a "pages build and deployment" run for the new commit. If there is none, push an empty commit or run `gh api -X POST repos/wclaytor/wclaytor.github.io/pages/builds`.
+6. Check that the live site serves the new version (allow up to 10 minutes for GitHub Pages' cache):
 
    ```bash
    curl -s https://wclaytor.github.io/projects/songbook/sw.js | grep "const VERSION"
    ```
 
-6. Open the installed app. It should show **Reload to update**.
+7. Open the installed app. It should show **Reload to update**.
 
 The worker stays at `sw.js` so existing installations can discover updates.
 

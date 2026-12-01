@@ -1450,6 +1450,309 @@
             }
         }
 
+        /* ===== Setlist editing (#8): locked by default, unlock to edit ===== */
+        .list-container {
+            position: relative;
+        }
+
+        .setlist-row {
+            touch-action: pan-y;
+        }
+
+        /* Drags start only from the handle, which sits above .list-item-open. */
+        .drag-handle {
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            align-self: stretch;
+            width: var(--touch-target);
+            min-height: var(--touch-target);
+            margin: calc(-1 * var(--spacing-md)) calc(-1 * var(--spacing-sm)) calc(-1 * var(--spacing-md)) calc(-1 * var(--spacing-md));
+            padding: 0;
+            background: none;
+            border: 0;
+            border-radius: var(--radius-md) 0 0 var(--radius-md);
+            color: var(--color-text-muted);
+            cursor: grab;
+            /* A drag on the handle never scrolls, selects text or opens the iOS long-press menu. */
+            touch-action: none;
+            -webkit-touch-callout: none;
+            user-select: none;
+            flex-shrink: 0;
+        }
+
+        .drag-handle svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .drag-handle:hover {
+            color: var(--color-text-primary);
+            background: var(--color-bg-tertiary);
+        }
+
+        .drag-handle:focus-visible {
+            outline: 3px solid var(--color-accent);
+            outline-offset: -3px;
+        }
+
+        .drag-handle:active {
+            cursor: grabbing;
+        }
+
+        .list-item.is-lifted {
+            z-index: 5;
+            background: var(--color-bg-hover);
+            border-color: var(--color-accent);
+            box-shadow: var(--shadow-lg), 0 0 0 1px var(--color-accent);
+            transform: scale(1.02);
+            transition: none;
+            cursor: grabbing;
+        }
+
+        .list-item.is-lifted .drag-handle {
+            color: var(--color-accent);
+        }
+
+        .list-item.is-picked {
+            background: color-mix(in srgb, var(--color-accent) 14%, var(--color-bg-secondary));
+            border-color: var(--color-accent);
+            outline: 2px dashed var(--color-accent);
+            outline-offset: 3px;
+        }
+
+        /* Where the lifted row will land: placed by the drag code at the row's layout position. */
+        .drop-slot {
+            position: absolute;
+            left: 0;
+            right: 0;
+            border: 2px dashed var(--color-accent);
+            border-radius: var(--radius-md);
+            background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+            pointer-events: none;
+        }
+
+        .list-container.is-sorting {
+            user-select: none;
+        }
+
+        .list-container.is-sorting .list-item:not(.is-lifted) {
+            cursor: grabbing;
+        }
+
+        .list-toolbar {
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .reorder-hint {
+            margin: 0 0 var(--spacing-sm);
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+        }
+
+        /* Disabled buttons look disabled, for example Move up on the first song. */
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .lock-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .detail-view.is-editing .detail-header {
+            box-shadow: inset 0 -2px 0 var(--color-accent);
+        }
+
+        .detail-view.is-editing .list-item {
+            cursor: default;
+        }
+
+        .detail-view.is-editing .list-item:hover {
+            background: var(--color-bg-secondary);
+            border-color: var(--color-border);
+        }
+
+        .detail-view.is-editing .list-item.is-lifted,
+        .detail-view.is-editing .list-item.is-picked {
+            background: var(--color-bg-hover);
+            border-color: var(--color-accent);
+        }
+
+        .editing-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-left: var(--spacing-xs);
+            padding: 0 8px;
+            border-radius: var(--radius-sm);
+            background: var(--color-accent);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            vertical-align: 1px;
+        }
+
+        .edit-bar {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-md) var(--app-gutter);
+            background: var(--color-bg-secondary);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .edit-bar-status {
+            flex: 1;
+            min-width: 0;
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+
+        .edit-bar-status.is-dirty {
+            color: var(--color-warning);
+            font-weight: 600;
+        }
+
+        [data-theme="light"] .edit-bar-status.is-dirty {
+            color: var(--color-chords);
+        }
+
+        /* The toast container is outside the detail view, so a class on <body> moves it above the edit bar. */
+        body.setlist-editing .toast-container {
+            bottom: calc(var(--touch-target) + var(--spacing-xl) + var(--spacing-md));
+        }
+
+        .btn-danger-text,
+        .btn-danger-text:hover {
+            color: var(--color-error);
+        }
+
+        /* The ⋮ menu replaces the inline move buttons at 600px wide or less. */
+        .row-more {
+            display: none;
+        }
+
+        .row-more-wrap {
+            position: relative;
+            display: flex;
+        }
+
+        .list-item.menu-open {
+            z-index: 6;
+        }
+
+        .row-menu {
+            position: absolute;
+            right: 0;
+            top: calc(100% + 4px);
+            z-index: 10;
+            min-width: 210px;
+            padding: var(--spacing-xs);
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .row-menu button {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            width: 100%;
+            min-height: var(--touch-target);
+            padding: 0 var(--spacing-md);
+            background: none;
+            border: 0;
+            border-radius: var(--radius-sm);
+            color: var(--color-text-primary);
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .row-menu button svg {
+            width: 18px;
+            height: 18px;
+            color: var(--color-text-secondary);
+        }
+
+        .row-menu button:hover,
+        .row-menu button:focus-visible {
+            background: var(--color-bg-tertiary);
+        }
+
+        .row-menu button:focus-visible {
+            outline: 2px solid var(--color-accent);
+            outline-offset: -2px;
+        }
+
+        .row-menu button:disabled {
+            color: var(--color-text-muted);
+            cursor: not-allowed;
+            background: none;
+        }
+
+        .row-menu button.danger,
+        .row-menu button.danger svg {
+            color: var(--color-error);
+        }
+
+        .row-menu hr {
+            border: 0;
+            height: 1px;
+            background: var(--color-border);
+            margin: var(--spacing-xs) 0;
+        }
+
+        /* A draft kept from an earlier visit (screen 11). */
+        .draft-notice {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--spacing-sm) var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+            padding: var(--spacing-md);
+            background: color-mix(in srgb, var(--color-warning) 12%, var(--color-bg-secondary));
+            border: 1px solid var(--color-warning);
+            border-radius: var(--radius-md);
+        }
+
+        .draft-notice p {
+            flex: 1 1 16rem;
+            margin: 0;
+            font-size: var(--font-size-sm);
+        }
+
+        .draft-notice strong {
+            display: block;
+            font-size: var(--font-size-base);
+        }
+
+        .draft-notice-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-left: auto;
+        }
+
         /* ===== Responsive ===== */
         @media (max-width: 600px) {
             .header-content {
@@ -1485,6 +1788,14 @@
                 display: none;
             }
 
+            .row-move {
+                display: none;
+            }
+
+            .row-more {
+                display: inline-flex;
+            }
+
             .toast-container {
                 left: var(--spacing-md);
                 right: var(--spacing-md);
@@ -1516,7 +1827,7 @@
                         <circle cx="18" cy="16" r="3" />
                     </svg>
                     Songbook
-                    <span class="app-version" data-testid="app-version">v0.98</span>
+                    <span class="app-version" data-testid="app-version">v1.00</span>
                 </h1>
 
                 <div class="header-actions">
@@ -2154,33 +2465,69 @@
     <!-- Setlist Detail View -->
     <div class="detail-view" x-show="selectedSetlist" x-cloak x-transition x-ref="setlistDetail" role="dialog"
         aria-modal="true" aria-labelledby="setlist-detail-title" :inert="selectedSong || hasFormModal"
-        @keydown.tab="trapModalFocus($event)" @keydown.escape.stop.prevent="selectedSetlist = null">
+        :class="{ 'is-editing': setlistEditing }"
+        @keydown.tab="trapModalFocus($event)" @keydown.escape.stop.prevent="onSetlistEscape()">
         <div class="detail-header">
-            <button class="btn btn-ghost btn-icon" @click="selectedSetlist = null" aria-label="Back from setlist">
+            <button class="btn btn-ghost btn-icon" @click="requestCloseSetlist()" aria-label="Back from setlist">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M19 12H5" />
                     <polyline points="12 19 5 12 12 5" />
                 </svg>
             </button>
             <div class="detail-title">
-                <h1 id="setlist-detail-title" x-text="selectedSetlist?.name"></h1>
-                <p x-text="songCountLabel(selectedSetlist?.songIds?.length || 0)"></p>
+                <h1 id="setlist-detail-title" x-text="setlistTitle"></h1>
+                <p><span class="setlist-song-count" x-text="songCountLabel(setlistTotal)"></span>
+                    <span class="editing-badge" x-show="setlistEditing">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"
+                            style="width: 12px; height: 12px;">
+                            <rect x="4" y="11" width="16" height="10" rx="2" />
+                            <path d="M8 11V7a4 4 0 0 1 7.75-1.4" />
+                        </svg>Editing</span>
+                </p>
             </div>
-            <button class="btn btn-ghost btn-icon" @click="openEditSetlist(selectedSetlist)" title="Edit setlist">
+            <button class="btn btn-secondary lock-btn" x-show="!setlistEditing" @click="unlockSetlist()"
+                aria-label="Unlock to edit this setlist" title="Unlock to edit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="4" y="11" width="16" height="10" rx="2" />
+                    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                </svg>
+                <span class="btn-text">Unlock</span>
+            </button>
+            <button class="btn btn-ghost btn-icon" x-show="setlistEditing" @click="openEditSetlist(selectedSetlist)"
+                title="Edit name and description" aria-label="Edit name and description">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
                     <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
                 </svg>
             </button>
         </div>
-        <div class="detail-content" tabindex="0" role="region" aria-label="Setlist songs">
-            <template x-if="selectedSetlist?.description">
-                <p class="artist-bio" style="margin-bottom: var(--spacing-lg);" x-text="selectedSetlist?.description">
+        <div class="detail-content" tabindex="0" role="region" aria-label="Setlist songs" x-ref="setlistScroller">
+            <template x-if="setlistDescription">
+                <p class="artist-bio" style="margin-bottom: var(--spacing-lg);" x-text="setlistDescription">
                 </p>
             </template>
 
-            <div style="display: flex; justify-content: flex-end; margin-bottom: var(--spacing-md);">
-                <button class="btn btn-primary" @click="openAddSongs()">
+            <div class="draft-notice" role="status" x-show="!setlistEditing && recoveredDraft">
+                <p><strong>Unsaved changes</strong><span
+                        x-text="'You were editing this setlist on ' + setlistNoticeTime + ' and didn\'t save.'"></span>
+                    <template x-if="recoveredDraftIsStale">
+                        <span> The saved setlist has changed since then. Resuming will replace those changes.</span>
+                    </template>
+                </p>
+                <div class="draft-notice-actions">
+                    <button class="btn btn-ghost btn-danger-text" @click="discardRecoveredDraft()">Discard</button>
+                    <button class="btn btn-primary" @click="resumeDraft()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <rect x="4" y="11" width="16" height="10" rx="2" />
+                            <path d="M8 11V7a4 4 0 0 1 7.75-1.4" />
+                        </svg>
+                        <span>Resume editing</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="list-toolbar" x-show="setlistEditing">
+                <button class="btn btn-primary" @click="openAddSongs()" data-add-songs>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <line x1="12" y1="5" x2="12" y2="19" />
                         <line x1="5" y1="12" x2="19" y2="12" />
@@ -2189,7 +2536,7 @@
                 </button>
             </div>
 
-            <template x-if="selectedSetlist?.songIds?.length">
+            <template x-if="!setlistEditing && selectedSetlist?.songIds?.length">
                 <fieldset class="filter-chips" aria-label="Filter songs by content">
                     <template x-for="option in contentFilterOptions" :key="option.key">
                         <label class="filter-chip" :title="option.title">
@@ -2205,36 +2552,64 @@
                     </template>
                 </fieldset>
             </template>
-            <div class="filter-result" x-show="hasContentFilter && selectedSetlist?.songIds?.length">
+            <div class="filter-result" x-show="!setlistEditing && hasContentFilter && selectedSetlist?.songIds?.length">
                 <span
-                    x-text="contentFilterSummary(setlistMatchCount(selectedSetlist), selectedSetlist?.songIds?.length || 0) + '. Reordering is off while filtered.'"></span>
+                    x-text="contentFilterSummary(setlistMatchCount(selectedSetlist), selectedSetlist?.songIds?.length || 0)"></span>
                 <button type="button" class="filter-clear" @click="clearContentFilters()">Clear filters</button>
             </div>
-            <div class="list-container">
-                <template x-for="(entry, index) in getSetlistSongs(selectedSetlist)" :key="index">
-                    <div class="list-item" @click="entry.song && viewSetlistSong(index)"
-                        x-show="matchesContentFilters(entry.song)">
-                        <button type="button" class="list-item-open" :disabled="!entry.song"
-                            :aria-label="entry.song ? 'View song: ' + entry.song.title : 'Song no longer in library'"></button>
-                        <span class="setlist-position" x-text="index + 1"></span>
-                        <template x-if="entry.song">
-                            <div class="list-item-icon song-content-icon" :class="songContentClass(entry.song)" role="img"
-                                :aria-label="songContentLabel(entry.song)" :title="songContentLabel(entry.song)" x-html="songContentIcon(entry.song)"></div>
+            <template x-if="setlistEditing">
+                <div>
+                    <p class="reorder-hint">Drag <span aria-hidden="true">⠿</span> or use the arrows to reorder.</p>
+                    <p class="sr-only" id="reorder-help">Drag the handle to move this song, or press Space to pick it up,
+                        the arrow keys to move it, and Space again to drop it. Press Escape to cancel.</p>
+                </div>
+            </template>
+            <div class="list-container" x-ref="setlistList" :class="{ 'is-sorting': dragRowKey }">
+                <div class="drop-slot" x-show="dragRowKey" aria-hidden="true"></div>
+                <template x-for="(row, index) in setlistRows" :key="row.key">
+                    <div class="list-item setlist-row" :data-row-key="row.key"
+                        :class="{ 'is-lifted': dragRowKey === row.key, 'is-picked': pickedRowKey === row.key, 'menu-open': openRowMenuKey === row.key }"
+                        @click="!setlistEditing && row.song && viewSetlistSong(index)"
+                        x-show="setlistEditing || matchesContentFilters(row.song)">
+                        <template x-if="!setlistEditing">
+                            <button type="button" class="list-item-open" :disabled="!row.song"
+                                :aria-label="row.song ? 'View song: ' + row.song.title : 'Song no longer in library'"></button>
                         </template>
-                        <template x-if="!entry.song">
+                        <template x-if="setlistEditing">
+                            <button type="button" class="drag-handle" data-control="handle"
+                                :aria-label="'Reorder ' + setlistRowTitle(row) + ', position ' + (index + 1) + ' of ' + setlistTotal"
+                                aria-describedby="reorder-help" title="Drag to reorder"
+                                @pointerdown="startRowDrag($event, row.key)" @keydown="onHandleKeydown($event, row.key)"
+                                @blur="onHandleBlur(row.key)">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <circle cx="9" cy="6" r="1.6" />
+                                    <circle cx="15" cy="6" r="1.6" />
+                                    <circle cx="9" cy="12" r="1.6" />
+                                    <circle cx="15" cy="12" r="1.6" />
+                                    <circle cx="9" cy="18" r="1.6" />
+                                    <circle cx="15" cy="18" r="1.6" />
+                                </svg>
+                            </button>
+                        </template>
+                        <span class="setlist-position" x-text="index + 1"></span>
+                        <template x-if="row.song">
+                            <div class="list-item-icon song-content-icon" :class="songContentClass(row.song)" role="img"
+                                :aria-label="songContentLabel(row.song)" :title="songContentLabel(row.song)" x-html="songContentIcon(row.song)"></div>
+                        </template>
+                        <template x-if="!row.song">
                             <div class="list-item-icon song-content-missing" aria-hidden="true"></div>
                         </template>
                         <div class="list-item-content">
-                            <template x-if="entry.song">
+                            <template x-if="row.song">
                                 <div>
-                                    <div class="list-item-title" x-text="entry.song.title"></div>
-                                    <div class="list-item-subtitle" x-text="entry.song.artist || 'Unknown Artist'">
+                                    <div class="list-item-title" x-text="row.song.title"></div>
+                                    <div class="list-item-subtitle" x-text="row.song.artist || 'Unknown Artist'">
                                     </div>
-                                    <div class="list-item-genre" x-show="entry.song.genre" x-text="entry.song.genre">
+                                    <div class="list-item-genre" x-show="row.song.genre" x-text="row.song.genre">
                                     </div>
                                 </div>
                             </template>
-                            <template x-if="!entry.song">
+                            <template x-if="!row.song">
                                 <div>
                                     <div class="list-item-title"
                                         style="color: var(--color-text-muted); font-style: italic;">Song no longer in
@@ -2243,36 +2618,78 @@
                                 </div>
                             </template>
                         </div>
-                        <div class="list-item-actions">
-                            <button class="btn btn-ghost btn-icon" @click.stop="moveSongUp(index)"
-                                :disabled="index === 0 || hasContentFilter" title="Move up">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <polyline points="18 15 12 9 6 15" />
-                                </svg>
-                            </button>
-                            <button class="btn btn-ghost btn-icon" @click.stop="moveSongDown(index)"
-                                :disabled="index >= selectedSetlist.songIds.length - 1 || hasContentFilter" title="Move down">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <polyline points="6 9 12 15 18 9" />
-                                </svg>
-                            </button>
-                            <button class="btn btn-ghost btn-icon" @click.stop="removeSongFromSetlist(index)"
-                                title="Remove">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <line x1="18" y1="6" x2="6" y2="18" />
-                                    <line x1="6" y1="6" x2="18" y2="18" />
-                                </svg>
-                            </button>
-                        </div>
+                        <template x-if="setlistEditing">
+                            <div class="list-item-actions">
+                                <button class="btn btn-ghost btn-icon row-move" data-control="up" @click.stop="moveSongUp(index)"
+                                    :disabled="index === 0" title="Move up" :aria-label="'Move ' + setlistRowTitle(row) + ' up'">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="18 15 12 9 6 15" />
+                                    </svg>
+                                </button>
+                                <button class="btn btn-ghost btn-icon row-move" data-control="down" @click.stop="moveSongDown(index)"
+                                    :disabled="index >= setlistTotal - 1" title="Move down"
+                                    :aria-label="'Move ' + setlistRowTitle(row) + ' down'">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="6 9 12 15 18 9" />
+                                    </svg>
+                                </button>
+                                <button class="btn btn-ghost btn-icon row-move" data-control="remove"
+                                    @click.stop="removeSongFromSetlist(index)" title="Remove"
+                                    :aria-label="'Remove ' + setlistRowTitle(row)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="18" y1="6" x2="6" y2="18" />
+                                        <line x1="6" y1="6" x2="18" y2="18" />
+                                    </svg>
+                                </button>
+                                <div class="row-more-wrap" @click.outside="openRowMenuKey === row.key && closeRowMenu(false)">
+                                    <button class="btn btn-ghost btn-icon row-more" data-control="more" title="More actions"
+                                        :aria-label="'More actions for ' + setlistRowTitle(row)"
+                                        :aria-expanded="openRowMenuKey === row.key ? 'true' : 'false'"
+                                        :aria-controls="'row-menu-' + row.key" @click.stop="toggleRowMenu(row.key)">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                                            <circle cx="12" cy="5" r="1.3" />
+                                            <circle cx="12" cy="12" r="1.3" />
+                                            <circle cx="12" cy="19" r="1.3" />
+                                        </svg>
+                                    </button>
+                                    <div class="row-menu" :id="'row-menu-' + row.key" x-show="openRowMenuKey === row.key">
+                                        <button type="button" :disabled="index === 0" @click.stop="moveSongToTop(index)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                <line x1="5" y1="4" x2="19" y2="4" />
+                                                <polyline points="18 15 12 9 6 15" />
+                                            </svg>Move to top</button>
+                                        <button type="button" :disabled="index === 0" @click.stop="menuMove(index, index - 1)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                <polyline points="18 15 12 9 6 15" />
+                                            </svg>Move up</button>
+                                        <button type="button" :disabled="index >= setlistTotal - 1" @click.stop="menuMove(index, index + 1)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                <polyline points="6 9 12 15 18 9" />
+                                            </svg>Move down</button>
+                                        <button type="button" :disabled="index >= setlistTotal - 1" @click.stop="moveSongToBottom(index)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                <line x1="5" y1="20" x2="19" y2="20" />
+                                                <polyline points="6 9 12 15 18 9" />
+                                            </svg>Move to bottom</button>
+                                        <hr>
+                                        <button type="button" class="danger" @click.stop="menuRemove(index)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                <line x1="18" y1="6" x2="6" y2="18" />
+                                                <line x1="6" y1="6" x2="18" y2="18" />
+                                            </svg>Remove from setlist</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
                     </div>
                 </template>
 
-                <template x-if="!selectedSetlist?.songIds?.length">
+                <template x-if="!setlistTotal">
                     <div class="empty-state">
-                        <p>This setlist is empty. Add songs to get started.</p>
+                        <p x-text="setlistEditing ? 'This setlist is empty. Add songs to get started.' : 'This setlist is empty. Select Unlock to add songs.'"></p>
                     </div>
                 </template>
-                <template x-if="hasContentFilter && selectedSetlist?.songIds?.length && setlistMatchCount(selectedSetlist) === 0">
+                <template x-if="!setlistEditing && hasContentFilter && selectedSetlist?.songIds?.length && setlistMatchCount(selectedSetlist) === 0">
                     <div class="empty-state">
                         <p>No songs match these filters.</p>
                         <button type="button" class="filter-clear" @click="clearContentFilters()">Clear filters</button>
@@ -2280,6 +2697,18 @@
                 </template>
 
             </div>
+            <p class="sr-only" role="status" aria-live="polite" x-text="reorderMessage"></p>
+        </div>
+        <div class="edit-bar" x-show="setlistEditing" role="group" aria-label="Editing setlist">
+            <p class="edit-bar-status" aria-live="polite" :class="{ 'is-dirty': setlistDirty }"
+                x-text="setlistDirty ? 'Unsaved changes' : 'No changes yet'"></p>
+            <button class="btn btn-ghost" @click="cancelSetlistEdits()">Cancel</button>
+            <button class="btn btn-primary" @click="saveSetlistEdits()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Save</span>
+            </button>
         </div>
     </div>
 
@@ -2576,7 +3005,7 @@
         <div class="modal" x-ref="setlistDialog" role="dialog" aria-modal="true" aria-labelledby="setlist-dialog-title"
             @keydown.tab="trapModalFocus($event)">
             <div class="modal-header">
-                <h2 id="setlist-dialog-title" x-text="setlistForm.id ? 'Edit Setlist' : 'New Setlist'"></h2>
+                <h2 id="setlist-dialog-title" x-text="setlistForm.id ? 'Name and description' : 'New Setlist'"></h2>
                 <button class="btn btn-ghost btn-icon" @click="showSetlistModal = false"
                     aria-label="Close setlist dialog">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -2590,7 +3019,7 @@
                     <label for="setlist-name"
                         style="display: block; margin-bottom: var(--spacing-sm); font-weight: 500;">Name</label>
                     <input id="setlist-name" type="text" class="search-input" style="padding-left: var(--spacing-md);"
-                        placeholder="e.g. Saturday Gig" x-model="setlistForm.name" @keydown.enter="saveSetlist()">
+                        placeholder="e.g. Saturday Gig" x-model="setlistForm.name" @keydown.enter="submitSetlistForm()">
                 </div>
                 <div>
                     <label for="setlist-description"
@@ -2598,13 +3027,35 @@
                             style="color: var(--color-text-muted);">(optional)</span></label>
                     <input id="setlist-description" type="text" class="search-input"
                         style="padding-left: var(--spacing-md);" placeholder="Notes about this setlist"
-                        x-model="setlistForm.description" @keydown.enter="saveSetlist()">
+                        x-model="setlistForm.description" @keydown.enter="submitSetlistForm()">
                 </div>
+                <p class="reorder-hint" style="margin: var(--spacing-md) 0 0;" x-show="setlistForm.id">Saved with your
+                    other changes when you select Save.</p>
             </div>
             <div class="modal-footer">
                 <button class="btn btn-ghost" @click="showSetlistModal = false">Cancel</button>
-                <button class="btn btn-primary" @click="saveSetlist()"
-                    :disabled="!setlistForm.name.trim()">Save</button>
+                <button class="btn btn-primary" @click="submitSetlistForm()"
+                    :disabled="!setlistForm.name.trim()" x-text="setlistForm.id ? 'Done' : 'Save'">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Unsaved changes in a setlist (#8) -->
+    <div class="modal-backdrop" x-show="showUnsavedDialog" x-cloak @click.self="resolveUnsaved('keep')"
+        @keydown.escape.stop.prevent="resolveUnsaved('keep')">
+        <div class="modal" x-ref="unsavedDialog" role="alertdialog" aria-modal="true" aria-labelledby="unsaved-dialog-title"
+            aria-describedby="unsaved-dialog-body" @keydown.tab="trapModalFocus($event)">
+            <div class="modal-header">
+                <h2 id="unsaved-dialog-title">Save your changes?</h2>
+            </div>
+            <div class="modal-body">
+                <p id="unsaved-dialog-body"
+                    x-text="'You\'ve changed \u201c' + setlistTitle + '\u201d. If you don\'t save, your changes will be lost.'"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" data-initial-focus @click="resolveUnsaved('keep')">Keep editing</button>
+                <button class="btn btn-secondary btn-danger-text" @click="resolveUnsaved('discard')">Discard</button>
+                <button class="btn btn-primary" @click="resolveUnsaved('save')">Save</button>
             </div>
         </div>
     </div>
@@ -2723,1666 +3174,8 @@
         </template>
     </div>
 
-    <script>
-        // ===== IndexedDB Helper =====
-        const DB_NAME = 'songbook-db';
-        const DB_VERSION = 2;
-
-        function openDB() {
-            return new Promise((resolve, reject) => {
-                const request = indexedDB.open(DB_NAME, DB_VERSION);
-
-                request.onerror = () => reject(request.error);
-                request.onsuccess = () => resolve(request.result);
-
-                request.onupgradeneeded = (event) => {
-                    const db = event.target.result;
-
-                    // Songs store
-                    if (!db.objectStoreNames.contains('songs')) {
-                        const songsStore = db.createObjectStore('songs', { keyPath: 'id' });
-                        songsStore.createIndex('title', 'title', { unique: false });
-                        songsStore.createIndex('artist', 'artist', { unique: false });
-                    }
-
-                    // Artists store
-                    if (!db.objectStoreNames.contains('artists')) {
-                        const artistsStore = db.createObjectStore('artists', { keyPath: 'id' });
-                        artistsStore.createIndex('name', 'name', { unique: false });
-                    }
-
-                    // Setlists store
-                    if (!db.objectStoreNames.contains('setlists')) {
-                        const setlistsStore = db.createObjectStore('setlists', { keyPath: 'id' });
-                        setlistsStore.createIndex('name', 'name', { unique: false });
-                    }
-                };
-            });
-        }
-
-        async function dbGetAll(storeName) {
-            const db = await openDB();
-            return new Promise((resolve, reject) => {
-                const transaction = db.transaction(storeName, 'readonly');
-                const store = transaction.objectStore(storeName);
-                const request = store.getAll();
-                request.onsuccess = () => resolve(request.result);
-                request.onerror = () => reject(request.error);
-            });
-        }
-
-        async function dbPut(storeName, item) {
-            const db = await openDB();
-            return new Promise((resolve, reject) => {
-                const transaction = db.transaction(storeName, 'readwrite');
-                const store = transaction.objectStore(storeName);
-                const request = store.put(item);
-                request.onsuccess = () => resolve(request.result);
-                request.onerror = () => reject(request.error);
-            });
-        }
-
-        async function dbDelete(storeName, id) {
-            const db = await openDB();
-            return new Promise((resolve, reject) => {
-                const transaction = db.transaction(storeName, 'readwrite');
-                const store = transaction.objectStore(storeName);
-                const request = store.delete(id);
-                request.onsuccess = () => resolve();
-                request.onerror = () => reject(request.error);
-            });
-        }
-
-        async function dbClear(storeName) {
-            const db = await openDB();
-            return new Promise((resolve, reject) => {
-                const transaction = db.transaction(storeName, 'readwrite');
-                const store = transaction.objectStore(storeName);
-                const request = store.clear();
-                request.onsuccess = () => resolve();
-                request.onerror = () => reject(request.error);
-            });
-        }
-
-        // ===== Markdown Parser =====
-        function parseSongMarkdown(content, filename) {
-            const lines = content.split('\n');
-            const song = {
-                id: generateId(),
-                title: '',
-                artist: '',
-                genre: '',
-                lyrics: '',
-                chords: '',
-                notes: '',
-                youtube: '',
-                filename: filename,
-                importedAt: new Date().toISOString()
-            };
-
-            // Extract title from first H1
-            const titleMatch = content.match(/^#\s+(.+)$/m);
-            if (titleMatch) {
-                song.title = titleMatch[1].trim();
-            } else {
-                // Fallback to filename
-                song.title = filename.replace(/\.md$/, '').replace(/_/g, ' ');
-            }
-
-            // Extract artist
-            const artistMatch = content.match(/\*\*Artist\*\*:\s*\[?([^\]\n\(]+)/);
-            if (artistMatch) {
-                song.artist = artistMatch[1].trim();
-            }
-
-            // Extract genre
-            const genreMatch = content.match(/\*\*Genre\*\*:\s*(.+)/);
-            if (genreMatch) {
-                song.genre = genreMatch[1].trim();
-            }
-
-            song.lyrics = parseSongSection(content, 'Lyrics');
-            song.chords = parseSongSection(content, 'Chords');
-            // Notes are Markdown, so a code block inside them is part of the notes (#112).
-            song.notes = parseSongSection(content, 'Notes', { raw: true });
-
-            // **YouTube**: a plain URL or a Markdown link.
-            const youtubeMatch = content.match(/^\*\*YouTube\*\*:[ \t]*(.*)$/im);
-            if (youtubeMatch) {
-                const value = youtubeMatch[1].trim();
-                const link = value.match(/^\[[^\]]*\]\(([^)\s]+)\)/);
-                song.youtube = link ? link[1] : value;
-            }
-
-            return song;
-        }
-
-        // With raw, the section's text is returned as written, code blocks included.
-        function parseSongSection(content, heading, { raw = false } = {}) {
-            const lines = content.replace(/\r\n?/g, '\n').split('\n');
-            const section = [];
-            let inSection = false;
-            let fence = null;
-            let payloadStart = -1;
-            let payloadEnd = -1;
-
-            // Headings only delimit sections outside a code fence. Keep payload
-            // whitespace verbatim: chord columns and blank verse lines are data.
-            for (const line of lines) {
-                if (!fence && /^##[ \t]+/.test(line)) {
-                    if (inSection) break;
-                    if (line.trimEnd() === `## ${heading}`) inSection = true;
-                    continue;
-                }
-
-                const opening = !fence && line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
-                const closing = fence && line.match(/^ {0,3}(`+|~+)[ \t]*$/);
-                if (closing && closing[1][0] === fence[0] && closing[1].length >= fence.length) {
-                    fence = null;
-                    if (inSection && payloadStart >= 0 && payloadEnd < 0) payloadEnd = section.length;
-                } else if (opening && (opening[1][0] !== '`' || !opening[2].includes('`'))) {
-                    fence = opening[1];
-                    if (inSection && payloadStart < 0) payloadStart = section.length + 1;
-                }
-                if (inSection) section.push(line);
-            }
-
-            // As before, a complete fenced block supplies the section's text.
-            // Removing delimiter lines must never trim the first/last payload line.
-            if (!raw && payloadStart >= 0 && payloadEnd >= 0) {
-                return section.slice(payloadStart, payloadEnd).join('\n');
-            }
-            while (section.length && /^[ \t]*$/.test(section[0])) section.shift();
-            while (section.length && /^[ \t]*$/.test(section[section.length - 1])) section.pop();
-            return section.join('\n');
-        }
-
-        function parseArtistMarkdown(content, filename) {
-            const artist = {
-                id: generateId(),
-                name: '',
-                bio: '',
-                bioHtml: '',
-                content: content,
-                filename: filename,
-                importedAt: new Date().toISOString()
-            };
-
-            // Extract name from first H1
-            const nameMatch = content.match(/^#\s+(.+)$/m);
-            if (nameMatch) {
-                artist.name = nameMatch[1].trim();
-            } else {
-                artist.name = filename.replace(/\.md$/, '').replace(/_/g, ' ');
-            }
-
-            // Extract about section
-            const aboutMatch = content.match(/## About\s*\n([\s\S]*?)(?=##|$)/);
-            if (aboutMatch) {
-                artist.bio = aboutMatch[1].trim();
-                // Convert markdown to HTML if marked.js is available
-                if (typeof marked !== 'undefined') {
-                    artist.bioHtml = marked.parse(aboutMatch[1].trim());
-                }
-            }
-
-            // The song count is not taken from the file's "## Songs" list.
-            // The app counts the artist's songs live (artistSongCount).
-            return artist;
-        }
-
-        // A count with its noun: "1 song", "0 songs", "2 songs".
-        // The singular is used for exactly 1; the plural for every other number.
-        function countLabel(count, singular, plural = singular + 's') {
-            return `${count} ${count === 1 ? singular : plural}`;
-        }
-
-        // True when the value is a string with something other than spaces or line breaks.
-        function hasText(value) {
-            return typeof value === 'string' && value.trim() !== '';
-        }
-
-        // Standard song shape: lyrics, chords, notes and youtube are always strings and there is no
-        // `content`. Older songs with only `content` get their sections from it.
-        // Never touches updatedAt, id or other fields; running it twice is a no-op.
-        function normalizeSong(song) {
-            const result = { ...song };
-            if (result.lyrics == null && typeof result.content === 'string') {
-                result.lyrics = parseSongSection(result.content, 'Lyrics');
-                if (typeof result.chords !== 'string') {
-                    result.chords = parseSongSection(result.content, 'Chords');
-                }
-            }
-            for (const field of SONG_STRING_FIELDS) {
-                if (typeof result[field] !== 'string') {
-                    result[field] = result[field] == null ? '' : String(result[field]);
-                }
-            }
-            delete result.content;
-            return result;
-        }
-
-        // What a song holds, for its list tile: 'both', 'lyrics', 'chords' or 'empty'.
-        function songContentState(song) {
-            const lyrics = hasText(song?.lyrics);
-            const chords = hasText(song?.chords);
-            if (lyrics && chords) return 'both';
-            if (lyrics) return 'lyrics';
-            if (chords) return 'chords';
-            return 'empty';
-        }
-
-        const SONG_CONTENT_LABELS = {
-            both: 'Lyrics and chords',
-            lyrics: 'Lyrics only',
-            chords: 'Chords only',
-            empty: 'No lyrics or chords',
-        };
-
-        // Microphone for lyrics, chord diagram for chords, faded note for neither.
-        const SONG_ICON_LYRICS = '<svg class="song-icon song-icon-lyrics" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">'
-            + '<rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0"/>'
-            + '<line x1="12" y1="17.5" x2="12" y2="22"/><line x1="8.5" y1="22" x2="15.5" y2="22"/></svg>';
-        const SONG_ICON_CHORDS = '<svg class="song-icon song-icon-chords" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">'
-            + '<rect x="5" y="2.5" width="14" height="19" rx="1"/>'
-            + '<line x1="9.67" y1="2.5" x2="9.67" y2="21.5"/><line x1="14.33" y1="2.5" x2="14.33" y2="21.5"/>'
-            + '<line x1="5" y1="8.83" x2="19" y2="8.83"/><line x1="5" y1="15.17" x2="19" y2="15.17"/>'
-            + '<circle cx="9.67" cy="5.67" r="1.6" fill="currentColor" stroke="none"/>'
-            + '<circle cx="14.33" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>';
-        const SONG_ICON_NONE = '<svg class="song-icon song-icon-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
-            + '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
-        const SONG_CONTENT_ICONS = {
-            both: SONG_ICON_LYRICS + SONG_ICON_CHORDS,
-            lyrics: SONG_ICON_LYRICS,
-            chords: SONG_ICON_CHORDS,
-            empty: SONG_ICON_NONE,
-        };
-
-        // ===== Genre icons =====
-        // 24 × 24 line icons in the style of the tab icons. Keyed by icon name.
-        const GENRE_ICON_SHAPES = {
-            bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
-            vinyl: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>'
-                + '<path d="M6.5 12a5.5 5.5 0 0 1 5.5-5.5"/><path d="M17.5 12a5.5 5.5 0 0 1-5.5 5.5"/>',
-            amp: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 8h18"/>'
-                + '<path d="M7 5.5h.01M10 5.5h.01"/><circle cx="12" cy="14.5" r="4"/><circle cx="12" cy="14.5" r="1"/>',
-            cassette: '<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/>'
-                + '<circle cx="16" cy="11" r="2"/><path d="M10 11h4"/><path d="M6 19l2-4h8l2 4"/>',
-            star: '<circle cx="12" cy="12" r="9.5"/>'
-                + '<path d="M12 6.5l1.35 3.64 3.88.16-3.04 2.41 1.04 3.74L12 14.3l-3.23 2.15 1.04-3.74-3.04-2.41 3.88-.16z"/>',
-            banjo: '<circle cx="9" cy="15" r="6.5"/><circle cx="9" cy="15" r="3.5"/>'
-                + '<path d="M13.6 10.4 19 5"/><path d="M17.5 3.5l3 3"/>',
-            harmonica: '<rect x="2" y="7" width="20" height="10" rx="2"/><path d="M2 11h20"/>'
-                + '<path d="M6 13.5v1M9 13.5v1M12 13.5v1M15 13.5v1M18 13.5v1"/>',
-            tree: '<path d="M12 2l-5 7h3l-4 6h12l-4-6h3z"/><path d="M10 15v5h4v-5"/>',
-            hat: '<path d="M8 13V7c0-1.6 1.1-2.6 2.3-2L12 6l1.7-1c1.2-.6 2.3.4 2.3 2v6"/>'
-                + '<path d="M8 10.5h8"/><path d="M2 11c0 3 4 5 10 5s10-2 10-5"/>',
-            boot: '<path d="M7 3h7v9l5 2a2 2 0 0 1 1.3 1.9V19H6l.5-7z"/><path d="M7 6.5h7"/><path d="M6 19v2h4v-2"/>',
-            horseshoe: '<path d="M5 20h3v-8a4 4 0 0 1 8 0v8h3v-8a7 7 0 0 0-14 0z"/>'
-                + '<path d="M6.5 16h.01M17.5 16h.01M6.5 12h.01M17.5 12h.01"/>',
-            guitar: '<g transform="rotate(40 12 12)">'
-                + '<path d="M9.15 12.4A5 5 0 1 0 14.85 12.4 3.6 3.6 0 1 0 9.15 12.4z"/>'
-                + '<circle cx="12" cy="15.6" r="1.4"/><path d="M12 6.6V1"/><path d="M10.7 1h2.6"/></g>',
-            tulip: '<path d="M7 3v5a5 5 0 0 0 10 0V3l-2.5 2.5L12 3 9.5 5.5z"/><path d="M12 13v9"/>'
-                + '<path d="M12 19c-3 0-5-2-5-4.5 3 0 5 2 5 4.5"/><path d="M12 20c2.5 0 4-1.5 4-3.5-2.5 0-4 1.5-4 3.5"/>',
-            campfire: '<path d="M12 3c1 3 4 4.5 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-2-1-4 0-7z"/>'
-                + '<path d="M4 21l16-4"/><path d="M4 17l16 4"/>',
-            pick: '<path d="M12 21c-3-3-8-9-8-13 0-3 4-5 8-5s8 2 8 5c0 4-5 10-8 13z"/><path d="M9.5 8.5h5"/>',
-            synth: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 13v6M12 13v6M16.5 13v6"/>'
-                + '<rect x="6.5" y="5" width="2" height="8" fill="currentColor"/>'
-                + '<rect x="15.5" y="5" width="2" height="8" fill="currentColor"/>',
-            mic: '<rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/>'
-                + '<path d="M12 18v4M8 22h8"/>',
-            sparkle: '<path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/><path d="M19 3v3M17.5 4.5h3"/>',
-            palm: '<path d="M12 22c0-5 0-8.5 1-12"/><path d="M13 10c-2-3-6-3-8-1"/><path d="M13 10c2-3 6-3 8-1"/>'
-                + '<path d="M13 10c-1-3 0-6 3-7"/><path d="M13 10c-3-1-5-3.5-4.5-7"/><path d="M7 22h10"/>',
-            heart: '<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/>'
-                + '<path d="M12 10.5v4.5"/><circle cx="10.6" cy="15" r="1.4"/>',
-            question: '<circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/>'
-                + '<path d="M12 17h.01"/>',
-            tag: '<path d="M20 13l-7 7L3 10V3h7z"/><circle cx="7.5" cy="7.5" r="1"/>',
-        };
-
-        // Genre key (lower case, trimmed) to icon name. Other genres use the tag.
-        const GENRE_ICONS = {
-            'alternative': 'cassette',
-            'alternative rock': 'amp',
-            'americana': 'star',
-            'bluegrass': 'banjo',
-            'blues': 'harmonica',
-            'christmas': 'tree',
-            'classic country': 'hat',
-            'classic rock': 'vinyl',
-            'country': 'boot',
-            'country rock': 'horseshoe',
-            'folk': 'guitar',
-            'folk pop': 'tulip',
-            'folk rock': 'campfire',
-            'guitar': 'pick',
-            'new wave': 'synth',
-            'pop': 'mic',
-            'pop rock': 'sparkle',
-            'reggae': 'palm',
-            'rock': 'bolt',
-            'soul': 'heart',
-            'unknown': 'question',
-        };
-
-        function genreIconName(key) {
-            return Object.hasOwn(GENRE_ICONS, key) ? GENRE_ICONS[key] : 'tag';
-        }
-
-        function genreIcon(key) {
-            return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"'
-                + ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-                + GENRE_ICON_SHAPES[genreIconName(key)] + '</svg>';
-        }
-
-        // The song content filters, in the order they appear.
-        const CONTENT_FILTER_OPTIONS = [
-            { key: 'lyrics', label: 'Has lyrics', icon: SONG_ICON_LYRICS },
-            { key: 'chords', label: 'Has chords', icon: SONG_ICON_CHORDS },
-            { key: 'empty', label: 'Empty', title: 'No lyrics or chords yet', icon: SONG_ICON_NONE },
-        ];
-
-        // Multi-line text fields, saved exactly as typed (#112).
-        const SONG_TEXT_FIELDS = ['lyrics', 'chords', 'notes'];
-        // Fields every saved song has as a string.
-        const SONG_STRING_FIELDS = [...SONG_TEXT_FIELDS, 'youtube'];
-        // Views the detail view can show, in the order of the switch.
-        const SONG_VIEWS = [...SONG_TEXT_FIELDS, 'youtube'];
-
-        // The views of a song that have something to show, in display order.
-        // The YouTube view needs a link to a YouTube video, not just any text.
-        function songViews(song) {
-            return SONG_VIEWS.filter(field => field === 'youtube' ? !!parseYouTubeUrl(song?.youtube) : hasText(song?.[field]));
-        }
-
-        // ===== Song video: YouTube links =====
-        const YOUTUBE_VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
-
-        // Start time from t= or start=: "90", "90s" or "1h2m3s". 0 when absent or unreadable.
-        function parseYouTubeStart(value) {
-            if (!value) return 0;
-            const parts = String(value).match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/);
-            if (!parts) return 0;
-            return (Number(parts[1]) || 0) * 3600 + (Number(parts[2]) || 0) * 60 + (Number(parts[3]) || 0);
-        }
-
-        // The video in a YouTube link, or null when the text is not a link to a YouTube video.
-        // Accepts watch, youtu.be, shorts, live and embed links, with or without https://.
-        function parseYouTubeUrl(value) {
-            const text = String(value ?? '').trim();
-            if (!text) return null;
-            let url;
-            try {
-                url = new URL(/^https?:\/\//i.test(text) ? text : 'https://' + text);
-            } catch {
-                return null;
-            }
-            if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
-            const host = url.hostname.toLowerCase().replace(/^(www|m|music)\./, '');
-            const path = url.pathname.split('/').filter(Boolean);
-            let id = '';
-            if (host === 'youtu.be') {
-                id = path[0] || '';
-            } else if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
-                if (path[0] === 'watch') id = url.searchParams.get('v') || '';
-                else if (['embed', 'shorts', 'live', 'v'].includes(path[0])) id = path[1] || '';
-            }
-            if (!YOUTUBE_VIDEO_ID.test(id)) return null;
-            const start = parseYouTubeStart(url.searchParams.get('t') || url.searchParams.get('start'));
-            // Privacy-enhanced mode: YouTube sets no tracking cookies until the video is played.
-            const embedUrl = `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1${start ? `&start=${start}` : ''}`;
-            const watchUrl = `https://www.youtube.com/watch?v=${id}${start ? `&t=${start}s` : ''}`;
-            return { id, start, embedUrl, watchUrl };
-        }
-
-        // Which view the detail view shows: 'lyrics', 'chords', 'notes', 'youtube' or 'empty'.
-        // The preferred field when it has text, otherwise the first that has text.
-        function songView(song, preferred) {
-            const views = songViews(song);
-            if (!views.length) return 'empty';
-            return views.includes(preferred) ? preferred : views[0];
-        }
-
-        function escapeHtml(text) {
-            return String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-        }
-
-        // ===== Song notes: GitHub-style Markdown, cleaned before display (#112) =====
-        // A separate Marked instance, so notes options never affect artist bios.
-        const notesMarked = typeof marked !== 'undefined' ? new marked.Marked({ gfm: true }) : null;
-
-        // Tags kept as they are. Others are dropped with their content (DROP_TAGS)
-        // or replaced by their content, so raw HTML can never run script.
-        // Images become links, so notes never load anything from the web by themselves.
-        const NOTES_ALLOWED_TAGS = new Set(['A', 'B', 'BLOCKQUOTE', 'BR', 'CODE', 'DEL', 'DETAILS', 'EM', 'H1', 'H2',
-            'H3', 'H4', 'H5', 'H6', 'HR', 'I', 'INPUT', 'KBD', 'LI', 'OL', 'P', 'PRE', 'S', 'STRONG', 'SUB',
-            'SUMMARY', 'SUP', 'TABLE', 'TBODY', 'TD', 'TH', 'THEAD', 'TR', 'UL']);
-        const NOTES_DROP_TAGS = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'TEMPLATE', 'SVG', 'MATH',
-            'FORM', 'TEXTAREA', 'SELECT', 'BUTTON', 'NOSCRIPT', 'LINK', 'META', 'BASE', 'FRAME', 'FRAMESET']);
-        const NOTES_ALLOWED_ATTRS = {
-            A: ['href', 'title'], INPUT: ['type', 'checked', 'disabled'],
-            OL: ['start'], TD: ['align'], TH: ['align'], CODE: ['class'], DETAILS: ['open']
-        };
-
-        // Links may go to a web page, an email address or a heading in the notes.
-        function isSafeUrl(url) {
-            const value = url.trim();
-            return value.startsWith('#') || /^(https?:|mailto:)/i.test(value);
-        }
-
-        function sanitizeNotesHtml(html) {
-            const template = document.createElement('template');
-            template.innerHTML = html;
-            const clean = (parent) => {
-                for (const node of [...parent.childNodes]) {
-                    if (node.nodeType === Node.COMMENT_NODE) {
-                        node.remove();
-                        continue;
-                    }
-                    if (node.nodeType !== Node.ELEMENT_NODE) continue;
-                    const tag = node.tagName.toUpperCase();
-                    if (NOTES_DROP_TAGS.has(tag)) {
-                        node.remove();
-                        continue;
-                    }
-                    if (tag === 'IMG') {
-                        const link = document.createElement('a');
-                        link.setAttribute('href', node.getAttribute('src') || '');
-                        link.textContent = node.getAttribute('alt') || 'Image';
-                        node.replaceWith(link);
-                        clean({ childNodes: [link] });
-                        continue;
-                    }
-                    clean(node);
-                    if (!NOTES_ALLOWED_TAGS.has(tag) || (tag === 'INPUT' && node.getAttribute('type') !== 'checkbox')) {
-                        node.replaceWith(...node.childNodes);
-                        continue;
-                    }
-                    const allowed = NOTES_ALLOWED_ATTRS[tag] || [];
-                    for (const attr of [...node.attributes]) {
-                        if (!allowed.includes(attr.name)) node.removeAttribute(attr.name);
-                    }
-                    if (tag === 'INPUT') node.setAttribute('disabled', '');
-                    if (tag === 'A') {
-                        const href = node.getAttribute('href');
-                        if (href && !isSafeUrl(href)) node.removeAttribute('href');
-                        if (node.getAttribute('href') && !node.getAttribute('href').trim().startsWith('#')) {
-                            node.setAttribute('target', '_blank');
-                            node.setAttribute('rel', 'noopener noreferrer');
-                        }
-                    }
-                }
-            };
-            clean(template.content);
-            return template.innerHTML;
-        }
-
-        function renderNotesHtml(text) {
-            if (!hasText(text)) return '';
-            if (!notesMarked) return `<pre>${escapeHtml(text)}</pre>`;
-            return sanitizeNotesHtml(notesMarked.parse(text));
-        }
-
-        function songKey(song) {
-            return `${(song.title || '').trim().toLowerCase()}\u0000${(song.artist || '').trim().toLowerCase()}`;
-        }
-
-        // Google search for a song's lyrics or its Ultimate Guitar chords (#106).
-        // Returns '' when there is no title, so the link is shown disabled.
-        function buildSongSearchUrl(kind, title, artist) {
-            const t = String(title ?? '').trim();
-            if (!t) return '';
-            const a = String(artist ?? '').trim();
-            const terms = [`"${t}"`];
-            if (a) terms.push(a);
-            terms.push(kind === 'chords' ? 'chords site:ultimate-guitar.com' : 'lyrics');
-            return 'https://www.google.com/search?q=' + encodeURIComponent(terms.join(' '));
-        }
-
-        const SONG_LIMITS = { title: 100, artist: 100, genre: 50, lyrics: 20000, chords: 20000, notes: 20000, youtube: 2000 };
-        const SONG_FIELD_LABELS = { title: 'Title', artist: 'Artist', genre: 'Genre', lyrics: 'Lyrics', chords: 'Chords', notes: 'Notes', youtube: 'YouTube' };
-
-        // Value as saved: line breaks normalized to LF; title, artist, genre and youtube trimmed.
-        function normalizeSongField(field, value) {
-            const text = String(value ?? '').replace(/\r\n?/g, '\n');
-            return SONG_TEXT_FIELDS.includes(field) ? text : text.trim();
-        }
-
-        // Length in Unicode code points of the value as saved.
-        function songFieldLength(field, value) {
-            let count = 0;
-            for (const _ of normalizeSongField(field, value)) count++;
-            return count;
-        }
-
-        function songFieldError(field, value) {
-            const length = songFieldLength(field, value);
-            const max = SONG_LIMITS[field];
-            if (length <= max) return '';
-            return `${SONG_FIELD_LABELS[field]} must be ${max.toLocaleString('en-US')} characters or fewer (currently ${length.toLocaleString('en-US')}).`;
-        }
-
-        function generateId() {
-            return Date.now().toString(36) + Math.random().toString(36).substr(2);
-        }
-
-        function detectFileType(content, filename) {
-            // Check for song-specific patterns
-            if (content.includes('## Lyrics') || content.includes('## Chords') || content.includes('**Genre**:')) {
-                return 'song';
-            }
-            // Check for artist-specific patterns
-            if (content.includes('## About') || content.includes('## Songs')) {
-                return 'artist';
-            }
-            // Default based on folder structure hints in filename
-            if (filename.toLowerCase().includes('artist')) {
-                return 'artist';
-            }
-            return 'song';
-        }
-
-        // ===== Alpine.js App =====
-        function songbookApp() {
-            return {
-                // Data
-                songs: [],
-                artists: [],
-                setlists: [],
-
-                // UI State
-                activeTab: 'songs',
-                searchTerm: '',
-                selectedSong: null,
-                songContentView: 'lyrics',
-                selectedArtist: null,
-                artistBioExpanded: false,
-                artistBioOverflows: false,
-                selectedGenre: null,
-                selectedSetlist: null,
-                showImportModal: false,
-                showSettingsModal: false,
-                showSetlistModal: false,
-                showAddSongsModal: false,
-                showSongModal: false,
-                showArtistModal: false,
-                setlistForm: { id: null, name: '', description: '' },
-                songForm: { id: null, title: '', artist: '', genre: '', lyrics: '', chords: '', notes: '', youtube: '' },
-                artistForm: { id: null, name: '', bio: '' },
-                addSongsSearch: '',
-                selectedSongIds: [],
-                // Song content filters, shared by every song list. Not saved, so a reload clears them.
-                contentFilters: { lyrics: false, chords: false, empty: false },
-                contentFilterOptions: CONTENT_FILTER_OPTIONS,
-                performContext: null,
-                // Whether the browser has a network connection, for the YouTube view.
-                isOnline: navigator.onLine !== false,
-                // YouTube's player needs to know the page's address, which a file:// page does not
-                // send, so it shows "Error 153" there. Only web addresses get the player.
-                canPlayVideo: /^https?:$/.test(location.protocol),
-                isDragging: false,
-                loading: false,
-                updateAvailable: false,
-                waitingWorker: null,
-                loadingMessage: '',
-
-                // Settings
-                darkMode: true,
-
-                // Toasts
-                toasts: [],
-
-                // Computed
-                // Songs matching the search box, before the content filters.
-                get searchedSongs() {
-                    if (!this.searchTerm) return this.songs;
-                    const term = this.searchTerm.toLowerCase();
-                    return this.songs.filter(song =>
-                        song.title.toLowerCase().includes(term) ||
-                        (song.artist && song.artist.toLowerCase().includes(term))
-                    );
-                },
-
-                get filteredSongs() {
-                    return this.filterByContent(this.searchedSongs);
-                },
-
-                get hasContentFilter() {
-                    return this.contentFilters.lyrics || this.contentFilters.chords || this.contentFilters.empty;
-                },
-
-                // Empty can't be combined with the other two: ticking it clears them, and the reverse.
-                setContentFilter(key, checked) {
-                    const filters = { ...this.contentFilters, [key]: checked };
-                    if (checked && key === 'empty') {
-                        filters.lyrics = false;
-                        filters.chords = false;
-                    } else if (checked) {
-                        filters.empty = false;
-                    }
-                    this.contentFilters = filters;
-                },
-
-                clearContentFilters() {
-                    this.contentFilters = { lyrics: false, chords: false, empty: false };
-                },
-
-                // Has lyrics and Has chords together mean both. A missing song matches only when no filter is on.
-                matchesContentFilters(song) {
-                    if (!this.hasContentFilter) return true;
-                    if (!song) return false;
-                    const lyrics = hasText(song.lyrics);
-                    const chords = hasText(song.chords);
-                    if (this.contentFilters.empty) return !lyrics && !chords;
-                    return (!this.contentFilters.lyrics || lyrics) && (!this.contentFilters.chords || chords);
-                },
-
-                filterByContent(songs) {
-                    return this.hasContentFilter ? songs.filter(song => this.matchesContentFilters(song)) : songs;
-                },
-
-                setlistMatchCount(setlist) {
-                    return this.getSetlistSongs(setlist).filter(entry => this.matchesContentFilters(entry.song)).length;
-                },
-
-                contentFilterSummary(shown, total) {
-                    return `Showing ${shown} of ${total} ${total === 1 ? 'song' : 'songs'}`;
-                },
-
-                get filteredArtists() {
-                    if (!this.searchTerm) return this.artists;
-                    const term = this.searchTerm.toLowerCase();
-                    return this.artists.filter(artist =>
-                        artist.name.toLowerCase().includes(term)
-                    );
-                },
-
-                // Genres stay in sync with song edits, imports, and deletions.
-                get genres() {
-                    const groups = new Map();
-                    for (const song of this.songs) {
-                        const name = (song.genre || '').trim();
-                        if (!name) continue;
-                        const key = name.toLowerCase();
-                        if (!groups.has(key)) groups.set(key, { key, name, songCount: 0 });
-                        groups.get(key).songCount++;
-                    }
-                    return [...groups.values()].sort((a, b) => a.name.localeCompare(b.name));
-                },
-
-                get filteredGenres() {
-                    const term = this.searchTerm.toLowerCase();
-                    return this.genres.filter(genre => genre.key.includes(term));
-                },
-
-                get genreSongs() {
-                    return this.songs.filter(song => (song.genre || '').trim().toLowerCase() === this.selectedGenre?.key);
-                },
-
-                get filteredSetlists() {
-                    if (!this.searchTerm) return this.setlists;
-                    const term = this.searchTerm.toLowerCase();
-                    return this.setlists.filter(setlist =>
-                        setlist.name.toLowerCase().includes(term)
-                    );
-                },
-
-                // Songs matching the Add Songs search box, before the content filters.
-                get addSongsSearched() {
-                    if (!this.addSongsSearch) return this.songs;
-                    const term = this.addSongsSearch.toLowerCase();
-                    return this.songs.filter(song =>
-                        song.title.toLowerCase().includes(term) ||
-                        (song.artist && song.artist.toLowerCase().includes(term))
-                    );
-                },
-
-                get addSongsFiltered() {
-                    return this.filterByContent(this.addSongsSearched);
-                },
-
-                focusTicket: 0,
-
-                // Lifecycle
-                async init() {
-                    window.addEventListener('online', () => { this.isOnline = true; });
-                    window.addEventListener('offline', () => { this.isOnline = false; });
-                    this.watchModalFocus('showSongModal', 'songDialog', '#song-title');
-                    this.watchModalFocus('showArtistModal', 'artistDialog', '#artist-name');
-                    this.watchModalFocus('showSetlistModal', 'setlistDialog', '#setlist-name');
-                    this.watchModalFocus('showAddSongsModal', 'addSongsDialog', 'input');
-                    this.watchModalFocus('selectedSong', 'songDetail', 'button');
-                    this.watchModalFocus('selectedArtist', 'artistDetail', 'button');
-                    this.watchModalFocus('selectedGenre', 'genreDetail', 'button');
-                    this.watchModalFocus('selectedSetlist', 'setlistDetail', 'button');
-
-                    // Load settings
-                    this.loadSettings();
-
-                    // Load data from IndexedDB
-                    this.loading = true;
-                    this.loadingMessage = 'Loading your collection...';
-
-                    try {
-                        const [songs, artists, setlists] = await Promise.all([
-                            dbGetAll('songs'),
-                            dbGetAll('artists'),
-                            dbGetAll('setlists')
-                        ]);
-
-                        this.songs = (await this.migrateSongs(songs)).sort((a, b) => a.title.localeCompare(b.title));
-                        this.artists = artists.sort((a, b) => a.name.localeCompare(b.name));
-                        this.setlists = setlists.sort((a, b) => a.name.localeCompare(b.name));
-                    } catch (error) {
-                        console.error('Error loading data:', error);
-                        this.showToast('Error loading collection', 'error');
-                    }
-
-                    this.loading = false;
-
-                    this.$watch('selectedSong || selectedArtist || selectedGenre || selectedSetlist', (value) => {
-                        document.body.classList.toggle('modal-open', !!value);
-                    });
-
-                    this.registerServiceWorker();
-                },
-
-                // Put stored songs into the standard shape. Only changed songs are
-                // written back, so a collection is migrated once. A failed write keeps
-                // the song in memory and tries again at the next start-up, so one bad
-                // write never hides the collection.
-                async migrateSongs(songs) {
-                    const result = [];
-                    let failed = 0;
-                    for (const song of songs) {
-                        const normalized = normalizeSong(song);
-                        if (JSON.stringify(normalized) !== JSON.stringify(song)) {
-                            try {
-                                await dbPut('songs', normalized);
-                            } catch (error) {
-                                failed++;
-                                console.error('Error updating saved song:', song.id, error);
-                            }
-                        }
-                        result.push(normalized);
-                    }
-                    if (failed) {
-                        this.showToast(failed === 1
-                            ? '1 saved song could not be updated to the new format. It will be tried again next time.'
-                            : `${failed} saved songs could not be updated to the new format. They will be tried again next time.`, 'error');
-                    }
-                    return result;
-                },
-
-                get currentSongView() {
-                    return songView(this.selectedSong, this.songContentView);
-                },
-
-                // List tile class, label and icon for a song's lyrics/chords content.
-                songContentClass(song) {
-                    return 'song-content-' + songContentState(song);
-                },
-
-                songContentLabel(song) {
-                    return SONG_CONTENT_LABELS[songContentState(song)];
-                },
-
-                songContentIcon(song) {
-                    return SONG_CONTENT_ICONS[songContentState(song)];
-                },
-
-                genreIconName(key) {
-                    return genreIconName(key);
-                },
-
-                genreIcon(key) {
-                    return genreIcon(key);
-                },
-
-                get songViews() {
-                    return songViews(this.selectedSong);
-                },
-
-                get showSongToggle() {
-                    return this.songViews.length > 1;
-                },
-
-                songViewLabel(view) {
-                    return SONG_FIELD_LABELS[view];
-                },
-
-                // The selected song's YouTube video, or null.
-                get songVideo() {
-                    return parseYouTubeUrl(this.selectedSong?.youtube);
-                },
-
-                renderNotes(text) {
-                    return renderNotesHtml(text);
-                },
-
-                async registerServiceWorker() {
-                    if (!('serviceWorker' in navigator)) return;
-                    try {
-                        let hadController = !!navigator.serviceWorker.controller;
-                        let refreshing = false;
-                        navigator.serviceWorker.addEventListener('controllerchange', () => {
-                            const replacingController = hadController;
-                            hadController = !!navigator.serviceWorker.controller;
-                            // First activation can claim this page without interrupting it.
-                            if (!replacingController || !hadController || refreshing) return;
-                            refreshing = true;
-                            window.location.reload();
-                        });
-
-                        const registration = await navigator.serviceWorker.register('./sw.js');
-
-                        const watch = (worker) => {
-                            worker.addEventListener('statechange', () => {
-                                if (worker.state === 'installed' && navigator.serviceWorker.controller) {
-                                    this.waitingWorker = worker;
-                                    this.updateAvailable = true;
-                                }
-                            });
-                        };
-                        if (registration.waiting && navigator.serviceWorker.controller) {
-                            this.waitingWorker = registration.waiting;
-                            this.updateAvailable = true;
-                        }
-                        if (registration.installing) watch(registration.installing);
-                        registration.addEventListener('updatefound', () => watch(registration.installing));
-
-                        // An installed app can stay open for days, so check for a new version at start-up,
-                        // on return to the foreground, and every hour while the app is visible.
-                        const checkForUpdate = () => {
-                            if (registration.active) registration.update().catch(() => { });
-                        };
-                        checkForUpdate();
-                        document.addEventListener('visibilitychange', () => {
-                            if (document.visibilityState === 'visible') checkForUpdate();
-                        });
-                        setInterval(() => {
-                            if (document.visibilityState === 'visible') checkForUpdate();
-                        }, 60 * 60 * 1000);
-                    } catch (error) {
-                        console.log('Service worker registration skipped:', error);
-                    }
-                },
-
-                applyUpdate() {
-                    this.waitingWorker?.postMessage({ type: 'SKIP_WAITING' });
-                },
-
-                get hasFormModal() {
-                    return this.showSongModal || this.showArtistModal || this.showSetlistModal || this.showAddSongsModal;
-                },
-
-                // Move focus only when an overlay opens or closes, not when its data changes.
-                watchModalFocus(property, dialogRef, initialSelector) {
-                    let opener = null;
-                    this.$watch(property, (isOpen, wasOpen) => {
-                        if (!!isOpen === !!wasOpen) return;
-                        if (isOpen) {
-                            opener = document.activeElement;
-                            // x-show may defer rendering to an animation frame, so wait until the target is renderable.
-                            const ticket = ++this.focusTicket;
-                            let frames = 0;
-                            const focusWhenRenderable = () => {
-                                if (ticket !== this.focusTicket || !this[property]) return;
-                                const target = this.$refs[dialogRef]?.querySelector(initialSelector);
-                                if (target && target.getClientRects().length && !target.closest('[inert]')) {
-                                    target.focus();
-                                } else if (++frames < 120) {
-                                    requestAnimationFrame(focusWhenRenderable);
-                                }
-                            };
-                            this.$nextTick(focusWhenRenderable);
-                        } else {
-                            this.$nextTick(() => {
-                                if (this[property]) return;
-                                if (opener?.isConnected && opener.getClientRects().length && !opener.closest('[inert]')) {
-                                    opener.focus();
-                                } else if (!this.selectedSong && !this.selectedArtist && !this.selectedGenre && !this.selectedSetlist && !this.hasFormModal) {
-                                    this.$refs.appContainer.querySelector('main button')?.focus();
-                                }
-                            });
-                        }
-                    });
-                },
-
-                trapModalFocus(event) {
-                    const controls = [...event.currentTarget.querySelectorAll(
-                        'button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled), a[href], [tabindex="0"]'
-                    )].filter(element => element.getClientRects().length > 0 && !element.closest('[inert]'));
-                    const first = controls[0];
-                    const last = controls[controls.length - 1];
-                    if (event.shiftKey && document.activeElement === first) {
-                        event.preventDefault();
-                        last.focus();
-                    } else if (!event.shiftKey && document.activeElement === last) {
-                        event.preventDefault();
-                        first.focus();
-                    }
-                },
-
-                // Settings
-                loadSettings() {
-                    const settings = localStorage.getItem('songbook-settings');
-                    if (settings) {
-                        const parsed = JSON.parse(settings);
-                        this.darkMode = parsed.darkMode ?? true;
-                    }
-                },
-
-                saveSettings() {
-                    localStorage.setItem('songbook-settings', JSON.stringify({
-                        darkMode: this.darkMode
-                    }));
-                },
-
-                // File Handling
-                async handleDrop(event) {
-                    this.isDragging = false;
-                    const files = Array.from(event.dataTransfer.files);
-                    await this.processFiles(files);
-                },
-
-                async handleFileSelect(event) {
-                    const files = Array.from(event.target.files);
-                    await this.processFiles(files);
-                    event.target.value = '';
-                },
-
-                async processFiles(files) {
-                    const mdFiles = files.filter(f =>
-                        f.name.endsWith('.md') || f.name.endsWith('.markdown')
-                    );
-
-                    if (mdFiles.length === 0) {
-                        this.showToast('No markdown files found', 'warning');
-                        return;
-                    }
-
-                    this.loading = true;
-                    this.loadingMessage = `Processing ${mdFiles.length} files...`;
-
-                    let songsAdded = 0;
-                    let artistsAdded = 0;
-                    const rejected = [];
-                    const overLimit = [];
-
-                    for (const file of mdFiles) {
-                        try {
-                            const content = await file.text();
-                            const fileType = detectFileType(content, file.name);
-
-                            if (fileType === 'song') {
-                                const song = parseSongMarkdown(content, file.name);
-                                const result = await this.importSongs([song], file.name);
-                                songsAdded += result.added + result.updated;
-                                rejected.push(...result.rejected);
-                                overLimit.push(...result.overLimit);
-                            } else {
-                                const artist = parseArtistMarkdown(content, file.name);
-                                await dbPut('artists', artist);
-                                artistsAdded++;
-                            }
-                        } catch (error) {
-                            console.error(`Error processing ${file.name}:`, error);
-                        }
-                    }
-
-                    // Reload data
-                    const [songs, artists] = await Promise.all([
-                        dbGetAll('songs'),
-                        dbGetAll('artists')
-                    ]);
-
-                    this.songs = songs.sort((a, b) => a.title.localeCompare(b.title));
-                    this.artists = artists.sort((a, b) => a.name.localeCompare(b.name));
-
-                    this.loading = false;
-                    this.showToast(`Imported ${countLabel(songsAdded, 'song')} and ${countLabel(artistsAdded, 'artist')}`, 'success');
-                    if (rejected.length) this.reportDuplicates(rejected);
-                    if (overLimit.length) this.reportOverLimit(overLimit);
-                },
-
-                // Export/Import Collection
-                async exportCollection() {
-                    const collection = {
-                        version: '1.4',
-                        exportedAt: new Date().toISOString(),
-                        songs: this.songs,
-                        // songCount is derived live, so it is left out of the export.
-                        artists: this.artists.map(({ songCount, ...artist }) => artist),
-                        setlists: this.setlists
-                    };
-
-                    const blob = new Blob([JSON.stringify(collection, null, 2)], { type: 'application/json' });
-                    const url = URL.createObjectURL(blob);
-
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = `songbook-export-${new Date().toISOString().split('T')[0]}.json`;
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
-                    URL.revokeObjectURL(url);
-
-                    this.showToast('Collection exported successfully', 'success');
-                },
-
-                async importCollection(event) {
-                    const file = event.target.files[0];
-                    if (!file) return;
-
-                    try {
-                        this.loading = true;
-                        this.loadingMessage = 'Importing collection...';
-
-                        const content = await file.text();
-                        const collection = JSON.parse(content);
-
-                        if (!Array.isArray(collection.songs)) {
-                            throw new Error('Invalid collection format');
-                        }
-
-                        // Import songs
-                        const songResult = await this.importSongs(collection.songs, file.name);
-
-                        // Import artists (backward-compatible: may be absent if export has none)
-                        if (Array.isArray(collection.artists)) {
-                            for (const artist of collection.artists) {
-                                await dbPut('artists', artist);
-                            }
-                        }
-
-                        // Import setlists (backward-compatible: may be absent in older exports)
-                        if (Array.isArray(collection.setlists)) {
-                            for (const setlist of collection.setlists) {
-                                await dbPut('setlists', setlist);
-                            }
-                        }
-
-                        // Reload data
-                        const [songs, artists, setlists] = await Promise.all([
-                            dbGetAll('songs'),
-                            dbGetAll('artists'),
-                            dbGetAll('setlists')
-                        ]);
-
-                        this.songs = songs.sort((a, b) => a.title.localeCompare(b.title));
-                        this.artists = artists.sort((a, b) => a.name.localeCompare(b.name));
-                        this.setlists = setlists.sort((a, b) => a.name.localeCompare(b.name));
-
-                        this.loading = false;
-                        const artistCount = Array.isArray(collection.artists) ? collection.artists.length : 0;
-                        this.showToast(`Imported ${countLabel(songResult.added + songResult.updated, 'song')} and ${countLabel(artistCount, 'artist')}`, 'success');
-                        if (songResult.rejected.length) this.reportDuplicates(songResult.rejected);
-                        if (songResult.overLimit.length) this.reportOverLimit(songResult.overLimit);
-                    } catch (error) {
-                        console.error('Import error:', error);
-                        this.loading = false;
-                        this.showToast('Error importing collection', 'error');
-                    }
-
-                    event.target.value = '';
-                },
-
-                // CRUD Operations
-                viewSong(song) {
-                    this.selectedSong = song;
-                    this.songContentView = 'lyrics';
-                    document.body.classList.add('modal-open');
-                },
-
-                viewArtist(artist) {
-                    this.artistBioExpanded = false;
-                    this.selectedArtist = artist;
-                    document.body.classList.add('modal-open');
-                },
-
-                // Whether the collapsed bio hides text, so "Read more" is needed.
-                // Measured after the view renders, and again on resize or edit.
-                measureArtistBio() {
-                    this.$nextTick(() => requestAnimationFrame(() => {
-                        const el = this.$refs.artistBio;
-                        if (!el || this.artistBioExpanded) return;
-                        this.artistBioOverflows = el.scrollHeight > el.clientHeight + 1;
-                    }));
-                },
-
-                async deleteSong(id) {
-                    const containing = this.setlists.filter(l => (l.songIds || []).includes(id));
-                    if (containing.length > 0) {
-                        const names = containing.map(l => `"${l.name}"`).join(', ');
-                        this.showToast(`This song is in ${containing.length === 1 ? 'a setlist' : 'setlists'} and can't be deleted. Remove it from: ${names}`, 'error');
-                        return false;
-                    }
-
-                    if (!confirm('Delete this song?')) return false;
-
-                    try {
-                        await dbDelete('songs', id);
-                        this.songs = this.songs.filter(s => s.id !== id);
-                        this.showToast('Song deleted', 'success');
-                        return true;
-                    } catch (error) {
-                        this.showToast('Error deleting song', 'error');
-                        return false;
-                    }
-                },
-
-                async deleteSelectedSong() {
-                    if (!this.selectedSong) return;
-                    if (await this.deleteSong(this.selectedSong.id)) this.closeSong();
-                },
-
-                async deleteArtist(id) {
-                    if (!confirm('Delete this artist?')) return;
-
-                    try {
-                        await dbDelete('artists', id);
-                        this.artists = this.artists.filter(a => a.id !== id);
-                        this.showToast('Artist deleted', 'success');
-                    } catch (error) {
-                        this.showToast('Error deleting artist', 'error');
-                    }
-                },
-
-                async confirmClearAll() {
-                    if (!confirm('This will delete all songs and artists. Are you sure?')) return;
-                    if (!confirm('This cannot be undone. Really delete everything?')) return;
-
-                    try {
-                        await Promise.all([
-                            dbClear('songs'),
-                            dbClear('artists'),
-                            dbClear('setlists')
-                        ]);
-
-                        this.songs = [];
-                        this.artists = [];
-                        this.setlists = [];
-                        this.showSettingsModal = false;
-                        this.showToast('All data cleared', 'success');
-                    } catch (error) {
-                        this.showToast('Error clearing data', 'error');
-                    }
-                },
-
-                getArtistSongs(artistName) {
-                    if (!artistName) return [];
-                    return this.songs.filter(s =>
-                        s.artist && s.artist.toLowerCase() === artistName.toLowerCase()
-                    );
-                },
-
-                // Live count of the songs listed on the artist's detail.
-                // Any stored songCount (from older data or imports) is ignored.
-                artistSongCount(artist) {
-                    return this.getArtistSongs(artist?.name).length;
-                },
-
-                // "1 song" for one song; "0 songs", "2 songs" and so on otherwise.
-                songCountLabel(count) {
-                    return countLabel(count, 'song');
-                },
-
-                // Song CRUD
-                openNewSong() {
-                    this.songForm = { id: null, title: '', artist: '', genre: '', lyrics: '', chords: '', notes: '', youtube: '' };
-                    this.showSongModal = true;
-                },
-
-                openEditSong(song) {
-                    if (!song) return;
-                    this.songForm = {
-                        id: song.id,
-                        title: song.title || '',
-                        artist: song.artist || '',
-                        genre: song.genre || '',
-                        lyrics: song.lyrics || '',
-                        chords: song.chords || '',
-                        notes: song.notes || '',
-                        youtube: song.youtube || ''
-                    };
-                    this.showSongModal = true;
-                },
-
-                // Only fields the user changed are checked, so an existing over-limit value can stay.
-                fieldError(field) {
-                    const editing = this.songForm.id ? this.songs.find(s => s.id === this.songForm.id) : null;
-                    if (editing && normalizeSongField(field, this.songForm[field]) === normalizeSongField(field, editing[field])) return '';
-                    const error = songFieldError(field, this.songForm[field]);
-                    if (error || field !== 'youtube') return error;
-                    const link = normalizeSongField('youtube', this.songForm.youtube);
-                    return link && !parseYouTubeUrl(link)
-                        ? 'Enter a link to a YouTube video, such as https://www.youtube.com/watch?v=… or https://youtu.be/…'
-                        : '';
-                },
-
-                songSearchUrl(kind) {
-                    return buildSongSearchUrl(kind, this.songForm.title, this.songForm.artist);
-                },
-
-                fieldCount(field) {
-                    return `${songFieldLength(field, this.songForm[field]).toLocaleString('en-US')} / ${SONG_LIMITS[field].toLocaleString('en-US')}`;
-                },
-
-                hasFieldErrors() {
-                    return Object.keys(SONG_LIMITS).some(f => this.fieldError(f));
-                },
-
-                async saveSong() {
-                    const title = this.songForm.title.trim();
-                    if (!title || this.hasFieldErrors()) return;
-
-                    const candidate = { title, artist: this.songForm.artist };
-                    const editing = this.songForm.id ? this.songs.find(s => s.id === this.songForm.id) : null;
-                    const unchanged = editing && songKey(editing) === songKey(candidate);
-                    if (!unchanged && this.songs.some(s => s.id !== this.songForm.id && songKey(s) === songKey(candidate))) {
-                        this.showToast('A song with this title and artist already exists', 'error');
-                        return;
-                    }
-
-                    try {
-                        if (this.songForm.id) {
-                            const song = editing;
-                            if (song) {
-                                song.title = title;
-                                song.artist = this.songForm.artist.trim();
-                                song.genre = this.songForm.genre.trim();
-                                song.lyrics = normalizeSongField('lyrics', this.songForm.lyrics);
-                                song.chords = normalizeSongField('chords', this.songForm.chords);
-                                song.notes = normalizeSongField('notes', this.songForm.notes);
-                                song.youtube = normalizeSongField('youtube', this.songForm.youtube);
-                                song.updatedAt = new Date().toISOString();
-                                await dbPut('songs', JSON.parse(JSON.stringify(song)));
-                                if (this.selectedSong?.id === song.id) {
-                                    this.selectedSong = song;
-                                }
-                            }
-                            this.showToast('Song updated', 'success');
-                        } else {
-                            const song = {
-                                id: generateId(),
-                                title: title,
-                                artist: this.songForm.artist.trim(),
-                                genre: this.songForm.genre.trim(),
-                                lyrics: normalizeSongField('lyrics', this.songForm.lyrics),
-                                chords: normalizeSongField('chords', this.songForm.chords),
-                                notes: normalizeSongField('notes', this.songForm.notes),
-                                youtube: normalizeSongField('youtube', this.songForm.youtube),
-                                createdAt: new Date().toISOString(),
-                                updatedAt: new Date().toISOString()
-                            };
-                            await dbPut('songs', song);
-                            this.songs.push(song);
-                            this.showToast('Song created', 'success');
-                        }
-
-                        this.songs.sort((a, b) => a.title.localeCompare(b.title));
-                        this.showSongModal = false;
-                    } catch (error) {
-                        console.error('Error saving song:', error);
-                        this.showToast('Error saving song', 'error');
-                    }
-                },
-
-                // Artist CRUD
-                openNewArtist() {
-                    this.artistForm = { id: null, name: '', bio: '' };
-                    this.showArtistModal = true;
-                },
-
-                openEditArtist(artist) {
-                    if (!artist) return;
-                    this.artistForm = {
-                        id: artist.id,
-                        name: artist.name || '',
-                        bio: artist.bio || ''
-                    };
-                    this.showArtistModal = true;
-                },
-
-                async saveArtist() {
-                    const name = this.artistForm.name.trim();
-                    if (!name) return;
-
-                    try {
-                        const bio = this.artistForm.bio.trim();
-                        const bioHtml = typeof marked !== 'undefined' ? marked.parse(bio) : bio;
-
-                        if (this.artistForm.id) {
-                            const artist = this.artists.find(a => a.id === this.artistForm.id);
-                            if (artist) {
-                                artist.name = name;
-                                artist.bio = bio;
-                                artist.bioHtml = bioHtml;
-                                artist.updatedAt = new Date().toISOString();
-                                await dbPut('artists', JSON.parse(JSON.stringify(artist)));
-                                if (this.selectedArtist?.id === artist.id) {
-                                    this.selectedArtist = artist;
-                                }
-                            }
-                            this.showToast('Artist updated', 'success');
-                        } else {
-                            const artist = {
-                                id: generateId(),
-                                name: name,
-                                bio: bio,
-                                bioHtml: bioHtml,
-                                createdAt: new Date().toISOString(),
-                                updatedAt: new Date().toISOString()
-                            };
-                            await dbPut('artists', artist);
-                            this.artists.push(artist);
-                            this.showToast('Artist created', 'success');
-                        }
-
-                        this.artists.sort((a, b) => a.name.localeCompare(b.name));
-                        this.showArtistModal = false;
-                    } catch (error) {
-                        console.error('Error saving artist:', error);
-                        this.showToast('Error saving artist', 'error');
-                    }
-                },
-
-                // Setlist CRUD
-                openNewSetlist() {
-                    this.setlistForm = { id: null, name: '', description: '' };
-                    this.showSetlistModal = true;
-                },
-
-                openEditSetlist(setlist) {
-                    if (!setlist) return;
-                    this.setlistForm = {
-                        id: setlist.id,
-                        name: setlist.name,
-                        description: setlist.description || ''
-                    };
-                    this.showSetlistModal = true;
-                },
-
-                async saveSetlist() {
-                    const name = this.setlistForm.name.trim();
-                    if (!name) return;
-
-                    try {
-                        if (this.setlistForm.id) {
-                            const setlist = this.setlists.find(s => s.id === this.setlistForm.id);
-                            if (setlist) {
-                                setlist.name = name;
-                                setlist.description = this.setlistForm.description.trim();
-                                setlist.updatedAt = new Date().toISOString();
-                                await dbPut('setlists', JSON.parse(JSON.stringify(setlist)));
-                            }
-                            this.showToast('Setlist updated', 'success');
-                        } else {
-                            const setlist = {
-                                id: generateId(),
-                                name: name,
-                                description: this.setlistForm.description.trim(),
-                                songIds: [],
-                                createdAt: new Date().toISOString(),
-                                updatedAt: new Date().toISOString()
-                            };
-                            await dbPut('setlists', setlist);
-                            this.setlists.push(setlist);
-                            this.showToast('Setlist created', 'success');
-                            this.viewSetlist(setlist);
-                        }
-
-                        this.setlists.sort((a, b) => a.name.localeCompare(b.name));
-                        this.showSetlistModal = false;
-                    } catch (error) {
-                        console.error('Error saving setlist:', error);
-                        this.showToast('Error saving setlist', 'error');
-                    }
-                },
-
-                async deleteSetlist(id) {
-                    if (!confirm('Delete this setlist?')) return;
-
-                    try {
-                        await dbDelete('setlists', id);
-                        this.setlists = this.setlists.filter(s => s.id !== id);
-                        if (this.selectedSetlist?.id === id) this.selectedSetlist = null;
-                        this.showToast('Setlist deleted', 'success');
-                    } catch (error) {
-                        this.showToast('Error deleting setlist', 'error');
-                    }
-                },
-
-                viewSetlist(setlist) {
-                    this.selectedSetlist = setlist;
-                    document.body.classList.add('modal-open');
-                },
-
-                // Resolve ordered songIds to song objects (null entry = missing song)
-                getSetlistSongs(setlist) {
-                    if (!setlist || !setlist.songIds) return [];
-                    return setlist.songIds.map(id => ({
-                        id,
-                        song: this.songs.find(s => s.id === id) || null
-                    }));
-                },
-
-                async persistSetlist(setlist) {
-                    setlist.updatedAt = new Date().toISOString();
-                    await dbPut('setlists', JSON.parse(JSON.stringify(setlist)));
-                },
-
-                // Add Songs picker
-                openAddSongs() {
-                    this.addSongsSearch = '';
-                    this.selectedSongIds = [...(this.selectedSetlist?.songIds || [])];
-                    this.showAddSongsModal = true;
-                },
-
-                toggleSongSelection(id) {
-                    if (this.selectedSongIds.includes(id)) {
-                        this.selectedSongIds = this.selectedSongIds.filter(sid => sid !== id);
-                    } else {
-                        this.selectedSongIds.push(id);
-                    }
-                },
-
-                async confirmAddSongs() {
-                    if (!this.selectedSetlist) return;
-                    // Preserve existing order for kept songs, append newly added ones
-                    const kept = this.selectedSetlist.songIds.filter(id => this.selectedSongIds.includes(id));
-                    const added = this.selectedSongIds.filter(id => !this.selectedSetlist.songIds.includes(id));
-                    this.selectedSetlist.songIds = [...kept, ...added];
-
-                    try {
-                        await this.persistSetlist(this.selectedSetlist);
-                        this.showAddSongsModal = false;
-                        this.showToast('Setlist updated', 'success');
-                    } catch (error) {
-                        this.showToast('Error updating setlist', 'error');
-                    }
-                },
-
-                async removeSongFromSetlist(index) {
-                    if (!this.selectedSetlist) return;
-                    this.selectedSetlist.songIds.splice(index, 1);
-                    try {
-                        await this.persistSetlist(this.selectedSetlist);
-                    } catch (error) {
-                        this.showToast('Error updating setlist', 'error');
-                    }
-                },
-
-                async moveSongUp(index) {
-                    if (!this.selectedSetlist || index <= 0) return;
-                    const ids = this.selectedSetlist.songIds;
-                    [ids[index - 1], ids[index]] = [ids[index], ids[index - 1]];
-                    try {
-                        await this.persistSetlist(this.selectedSetlist);
-                    } catch (error) {
-                        this.showToast('Error reordering', 'error');
-                    }
-                },
-
-                async moveSongDown(index) {
-                    if (!this.selectedSetlist || index >= this.selectedSetlist.songIds.length - 1) return;
-                    const ids = this.selectedSetlist.songIds;
-                    [ids[index], ids[index + 1]] = [ids[index + 1], ids[index]];
-                    try {
-                        await this.persistSetlist(this.selectedSetlist);
-                    } catch (error) {
-                        this.showToast('Error reordering', 'error');
-                    }
-                },
-
-                // Perform mode
-                viewSetlistSong(index) {
-                    if (!this.selectedSetlist) return;
-                    const entries = this.getSetlistSongs(this.selectedSetlist);
-                    const entry = entries[index];
-                    if (!entry || !entry.song) return;
-                    this.performContext = {
-                        setlistId: this.selectedSetlist.id,
-                        name: this.selectedSetlist.name,
-                        index,
-                        total: entries.length
-                    };
-                    this.selectedSong = entry.song;
-                    this.songContentView = 'lyrics';
-                    document.body.classList.add('modal-open');
-                },
-
-                performNext() {
-                    this.performStep(1);
-                },
-
-                performPrev() {
-                    this.performStep(-1);
-                },
-
-                performStep(direction) {
-                    if (!this.performContext) return;
-                    const setlist = this.setlists.find(s => s.id === this.performContext.setlistId);
-                    if (!setlist) return;
-                    const entries = this.getSetlistSongs(setlist);
-                    let next = this.performContext.index + direction;
-                    // Skip over missing songs
-                    while (next >= 0 && next < entries.length && !entries[next].song) {
-                        next += direction;
-                    }
-                    if (next < 0 || next >= entries.length) return;
-                    this.performContext = { ...this.performContext, index: next, total: entries.length };
-                    this.selectedSong = entries[next].song;
-                    this.songContentView = 'lyrics';
-                    // At either end, move off the navigation button that just became disabled.
-                    const focusedControl = document.activeElement;
-                    this.$nextTick(() => {
-                        if (focusedControl?.disabled) this.$refs.songDetail.querySelector('button').focus();
-                    });
-                },
-
-                closeSong() {
-                    this.selectedSong = null;
-                    this.performContext = null;
-                },
-
-                // Toast Notifications
-                showToast(message, type = 'success', action = null, actionLabel = '') {
-                    const id = Date.now() + Math.random();
-                    this.toasts.push({ id, message, type, visible: true, action, actionLabel });
-
-                    setTimeout(() => {
-                        this.removeToast(id);
-                    }, action ? 15000 : (type === 'error' ? 10000 : 4000));
-                },
-
-                downloadImportReport(rejected) {
-                    const report = {
-                        generatedAt: new Date().toISOString(),
-                        reason: 'Songs were rejected as duplicates (same title and artist, ignoring case and surrounding spaces) or because a field is over its length limit (see "fields")',
-                        rejected
-                    };
-                    const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = `songbook-import-errors-${new Date().toISOString().split('T')[0]}.json`;
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
-                    URL.revokeObjectURL(url);
-                },
-
-                // Import songs, rejecting duplicates. Returns { added, updated, rejected }.
-                async importSongs(incoming, source) {
-                    const keys = new Map();
-                    const byId = new Map();
-                    for (const s of await dbGetAll('songs')) {
-                        byId.set(s.id, s);
-                        keys.set(songKey(s), s.id);
-                    }
-                    const result = { added: 0, updated: 0, rejected: [], overLimit: [] };
-                    for (const raw of incoming) {
-                        const song = normalizeSong(raw);
-                        const fields = Object.keys(SONG_LIMITS).filter(f => songFieldError(f, song[f]));
-                        if (fields.length) {
-                            result.overLimit.push({ id: song.id, title: song.title, artist: song.artist || '', source, fields });
-                            continue;
-                        }
-                        const key = songKey(song);
-                        const existing = byId.get(song.id);
-                        if (existing) {
-                            const newer = !existing.updatedAt || (song.updatedAt && song.updatedAt > existing.updatedAt);
-                            if (!newer) continue;
-                            const owner = keys.get(key);
-                            if (owner && owner !== song.id) {
-                                result.rejected.push({ id: song.id, title: song.title, artist: song.artist || '', source });
-                                continue;
-                            }
-                            if (songKey(existing) !== key) keys.delete(songKey(existing));
-                            result.updated++;
-                        } else {
-                            if (keys.has(key)) {
-                                result.rejected.push({ id: song.id, title: song.title, artist: song.artist || '', source });
-                                continue;
-                            }
-                            result.added++;
-                        }
-                        await dbPut('songs', song);
-                        byId.set(song.id, song);
-                        keys.set(key, song.id);
-                    }
-                    return result;
-                },
-
-                reportOverLimit(overLimit) {
-                    const names = overLimit.map(r => `"${r.title}" (${r.fields.map(f => SONG_FIELD_LABELS[f]).join(', ')})`).join(', ');
-                    this.showToast(`Songs over the length limits not imported: ${names}`, 'error',
-                        () => this.downloadImportReport(overLimit), 'Download report');
-                },
-
-                reportDuplicates(rejected) {
-                    const names = rejected.map(r => r.artist ? `"${r.title}" by ${r.artist}` : `"${r.title}"`).join(', ');
-                    this.showToast(`Duplicate songs not imported: ${names}`, 'error',
-                        () => this.downloadImportReport(rejected), 'Download report');
-                },
-
-                removeToast(id) {
-                    const toast = this.toasts.find(t => t.id === id);
-                    if (toast) {
-                        toast.visible = false;
-                        setTimeout(() => {
-                            this.toasts = this.toasts.filter(t => t.id !== id);
-                        }, 300);
-                    }
-                }
-            };
-        }
-    </script>
+    <!-- The app code: built from src/ by `npm run build`. -->
+    <script src="./dist/app.js"></script>
 
 </body>
 

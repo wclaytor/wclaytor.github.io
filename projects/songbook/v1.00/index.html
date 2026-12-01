@@ -1,0 +1,3182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="description" content="Personal songbook PWA for offline access to your music collection">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Songbook">
+    <title>Songbook</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+    <link rel="icon" href="./icons/icon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+
+    <!-- Vendored Alpine.js -->
+    <script defer src="./vendor/alpinejs/3.17.5/cdn.min.js"></script>
+
+    <!-- Vendored Marked.js for markdown parsing -->
+    <script src="./vendor/marked/15.0.12/marked.min.js"></script>
+
+    <style>
+        /* ===== CSS Custom Properties (Dark Mode Default) ===== */
+        :root {
+            /* Colors */
+            --color-bg-page: #08080f;
+            --color-bg-primary: #0f0f1a;
+            --color-bg-secondary: #1a1a2e;
+            --color-bg-tertiary: #252542;
+            --color-bg-hover: #2d2d4a;
+            --color-text-primary: #e8e8f0;
+            --color-text-secondary: #a0a0b8;
+            --color-text-muted: #6a6a82;
+            --color-accent: #6c5ce7;
+            --color-accent-hover: #7d6ef0;
+            --color-success: #00b894;
+            --color-warning: #fdcb6e;
+            --color-error: #e74c3c;
+            --color-border: #3a3a5c;
+            --color-lyrics: #74b9ff;
+            --color-chords: #fdcb6e;
+
+            /* Spacing */
+            --spacing-xs: 0.25rem;
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+
+            /* Typography */
+            --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            --font-mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+            --font-size-sm: 0.875rem;
+            --font-size-base: 1rem;
+            --font-size-lg: 1.25rem;
+            --font-size-xl: 1.5rem;
+            --font-size-2xl: 2rem;
+
+            /* Layout */
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.5);
+
+            /* Touch targets */
+            --touch-target: 44px;
+
+            /* Transitions */
+            --transition-fast: 150ms ease;
+            --transition-normal: 250ms ease;
+        }
+
+        /* Light mode override */
+        [data-theme="light"] {
+            --color-bg-page: #e4e4ec;
+            --color-bg-primary: #f5f5f8;
+            --color-bg-secondary: #ffffff;
+            --color-bg-tertiary: #e8e8f0;
+            --color-bg-hover: #dcdce8;
+            --color-text-primary: #1a1a2e;
+            --color-text-secondary: #4a4a6a;
+            --color-text-muted: #8a8aa8;
+            --color-border: #d0d0e0;
+            --color-lyrics: #1f6fd1;
+            --color-chords: #a86a00;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ===== Reset & Base ===== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: var(--color-bg-page);
+            color: var(--color-text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+        }
+
+        /* Prevent body scroll when modal open */
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        [x-cloak] {
+            display: none !important;
+        }
+
+        /* ===== App Layout ===== */
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+
+        /* ===== Framed app column (#112) =====
+           The main screen and every detail screen sit in one centred
+           column. Above that width the column gets a border and shadow
+           against the darker page backdrop; below it, it fills the window.
+           Every part uses the same side padding so their edges line up. */
+        :root {
+            --app-max-width: 1200px;
+            --app-gutter: clamp(var(--spacing-md), 3vw, var(--spacing-xl));
+        }
+
+        .app-container,
+        .detail-view {
+            width: 100%;
+            max-width: var(--app-max-width);
+            margin-inline: auto;
+            background: var(--color-bg-primary);
+        }
+
+        @media (min-width: 1201px) {
+            .app-container,
+            .detail-view {
+                border-inline: 1px solid var(--color-border);
+                box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
+            }
+        }
+
+        /* ===== Header ===== */
+        .app-header {
+            background: var(--color-bg-secondary);
+            border-bottom: 1px solid var(--color-border);
+            padding: var(--spacing-md);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--spacing-md);
+        }
+
+        .app-title {
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            color: var(--color-accent);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .app-title svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .app-version {
+            font-size: var(--font-size-sm, 0.75rem);
+            font-weight: 400;
+            opacity: 0.7;
+            align-self: flex-end;
+            margin-bottom: 2px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        /* ===== Buttons ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            min-height: var(--touch-target);
+            min-width: var(--touch-target);
+            padding: var(--spacing-sm) var(--spacing-md);
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: var(--font-size-base);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--color-accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--color-accent-hover);
+        }
+
+        .btn-secondary {
+            background: var(--color-bg-tertiary);
+            color: var(--color-text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-bg-hover);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--color-text-secondary);
+        }
+
+        .btn-ghost:hover {
+            background: var(--color-bg-tertiary);
+            color: var(--color-text-primary);
+        }
+
+        .btn-icon {
+            padding: var(--spacing-sm);
+        }
+
+        .btn svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        /* ===== Search Bar ===== */
+        .search-container {
+            padding: var(--spacing-md);
+            background: var(--color-bg-secondary);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .search-wrapper {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+
+        .search-input-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            height: var(--touch-target);
+            padding: var(--spacing-sm) var(--spacing-md);
+            padding-left: 44px;
+            background: var(--color-bg-tertiary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            color: var(--color-text-primary);
+            font-size: var(--font-size-base);
+            transition: border-color var(--transition-fast);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--color-accent);
+        }
+
+        .search-input::placeholder {
+            color: var(--color-text-muted);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: var(--spacing-md);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--color-text-muted);
+            width: 20px;
+            height: 20px;
+            pointer-events: none;
+        }
+
+        /* ===== Tab Navigation ===== */
+        .tab-nav {
+            display: flex;
+            background: var(--color-bg-secondary);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .tab-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-md);
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-base);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            min-height: var(--touch-target);
+        }
+
+        .tab-btn:hover {
+            color: var(--color-text-primary);
+            background: var(--color-bg-tertiary);
+        }
+
+        .tab-btn.active {
+            color: var(--color-accent);
+            border-bottom-color: var(--color-accent);
+        }
+
+        .tab-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .tab-count {
+            background: var(--color-bg-tertiary);
+            padding: 2px 8px;
+            border-radius: var(--radius-sm);
+            font-size: var(--font-size-sm);
+        }
+
+        .tab-btn.active .tab-count {
+            background: var(--color-accent);
+            color: white;
+        }
+
+        /* ===== Main Content ===== */
+        .main-content {
+            flex: 1;
+            padding: var(--spacing-md);
+        }
+
+        /* ===== Empty State ===== */
+        .empty-state {
+            text-align: center;
+            padding: var(--spacing-xl) var(--spacing-md);
+            color: var(--color-text-secondary);
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: var(--spacing-md);
+            opacity: 0.5;
+        }
+
+        .empty-state h2 {
+            font-size: var(--font-size-xl);
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-text-primary);
+        }
+
+        .empty-state p {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        /* ===== Drop Zone ===== */
+        .drop-zone {
+            border: 2px dashed var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            text-align: center;
+            transition: all var(--transition-fast);
+            cursor: pointer;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .drop-zone:hover,
+        .drop-zone.drag-over {
+            border-color: var(--color-accent);
+            background: rgba(108, 92, 231, 0.1);
+        }
+
+        .drop-zone svg {
+            width: 48px;
+            height: 48px;
+            margin-bottom: var(--spacing-md);
+            color: var(--color-text-muted);
+        }
+
+        .drop-zone h3 {
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-text-primary);
+        }
+
+        .drop-zone p {
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-sm);
+        }
+
+        /* ===== List Items ===== */
+        .list-container {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .list-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md);
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            min-height: var(--touch-target);
+        }
+
+        .list-item:hover,
+        .list-item:has(> .list-item-open:focus-visible) {
+            background: var(--color-bg-hover);
+            border-color: var(--color-accent);
+        }
+
+        .list-item-icon {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-bg-tertiary);
+            border-radius: var(--radius-md);
+            flex-shrink: 0;
+        }
+
+        .list-item-icon svg {
+            width: 24px;
+            height: 24px;
+            color: var(--color-accent);
+        }
+
+        /* Song tiles show whether the song has lyrics, chords, both or neither. */
+        .song-content-icon {
+            gap: 3px;
+        }
+
+        .song-content-glyphs {
+            display: contents;
+        }
+
+        .list-item-icon svg.song-icon {
+            width: 30px;
+            height: 30px;
+        }
+
+        .list-item-icon svg.song-icon-lyrics {
+            color: var(--color-lyrics);
+        }
+
+        .list-item-icon svg.song-icon-chords {
+            color: var(--color-chords);
+        }
+
+        .song-content-both {
+            background: color-mix(in srgb, var(--color-accent) 22%, var(--color-bg-tertiary));
+        }
+
+        .list-item-icon.song-content-both svg.song-icon {
+            width: 17px;
+            height: 17px;
+        }
+
+        .song-content-empty,
+        .song-content-missing {
+            background: transparent;
+            border: 1px dashed var(--color-border);
+        }
+
+        .list-item-icon svg.song-icon-none {
+            color: var(--color-text-muted);
+            opacity: 0.4;
+        }
+
+        /* A genre with no icon of its own keeps the tag, in a quieter colour. */
+        .genre-icon[data-genre-icon="tag"] svg {
+            color: var(--color-text-muted);
+        }
+
+        .setlist-position {
+            min-width: 1ch;
+            margin-right: calc(-1 * var(--spacing-sm));
+            text-align: right;
+            font-weight: 700;
+            color: var(--color-accent);
+            flex-shrink: 0;
+        }
+
+        /* Song content filters: checkboxes styled as chips above each song list. */
+        .filter-chips {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--spacing-sm);
+            min-width: 0;
+            margin: 0 0 var(--spacing-md);
+            padding: 0;
+            border: 0;
+        }
+
+        .search-container .filter-chips {
+            margin: var(--spacing-sm) 0 0;
+        }
+
+        .filter-chip {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 36px;
+            padding: 0 var(--spacing-md) 0 10px;
+            background: var(--color-bg-tertiary);
+            border: 1px solid var(--color-border);
+            border-radius: 9999px;
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .filter-chip input {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .filter-chip svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .filter-chip .song-icon-lyrics {
+            color: var(--color-lyrics);
+        }
+
+        .filter-chip .song-icon-chords {
+            color: var(--color-chords);
+        }
+
+        .filter-chip .song-icon-none {
+            color: var(--color-text-muted);
+        }
+
+        .filter-chip-glyph {
+            display: inline-flex;
+        }
+
+        .filter-chip-tick {
+            display: none;
+            color: var(--color-accent);
+        }
+
+        .filter-chip:has(input:checked) {
+            background: color-mix(in srgb, var(--color-accent) 22%, var(--color-bg-tertiary));
+            border-color: var(--color-accent);
+            color: var(--color-text-primary);
+        }
+
+        .filter-chip:has(input:checked) .filter-chip-tick {
+            display: block;
+        }
+
+        .filter-chip:has(input:checked) .filter-chip-glyph {
+            display: none;
+        }
+
+        .filter-chip:has(input:focus-visible) {
+            outline: 2px solid var(--color-accent);
+            outline-offset: 2px;
+        }
+
+        .filter-clear {
+            margin-left: auto;
+            min-height: 36px;
+            padding: var(--spacing-xs) var(--spacing-sm);
+            background: transparent;
+            border: 0;
+            border-radius: var(--radius-md);
+            color: var(--color-accent);
+            font: inherit;
+            font-size: var(--font-size-sm);
+            cursor: pointer;
+        }
+
+        .filter-clear:hover,
+        .filter-clear:focus-visible {
+            text-decoration: underline;
+        }
+
+        .filter-result {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0 var(--spacing-sm);
+            margin-bottom: var(--spacing-sm);
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+        }
+
+        .list-item-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .list-item-title {
+            font-weight: 500;
+            color: var(--color-text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .list-item-subtitle {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .list-item-genre {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .list-item-actions {
+            position: relative;
+            display: flex;
+            gap: var(--spacing-xs);
+        }
+
+        /* The row's primary action comes before its independent action buttons. */
+        .list-item-open {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            border: 0;
+            border-radius: inherit;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .list-item-open:focus-visible {
+            outline: 3px solid var(--color-accent);
+            outline-offset: 2px;
+        }
+
+        /* ===== Detail View ===== */
+        .detail-view {
+            position: fixed;
+            inset: 0;
+            background: var(--color-bg-primary);
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .detail-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md);
+            background: var(--color-bg-secondary);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .detail-title {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .detail-title h1 {
+            font-size: var(--font-size-lg);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .detail-title p {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+
+        .detail-title .detail-genre {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            overflow-wrap: anywhere;
+        }
+
+        .detail-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: var(--spacing-md);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* ===== Perform Bar ===== */
+        .perform-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md);
+            background: var(--color-bg-secondary);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .perform-position {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .perform-position span:first-child {
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+
+        .perform-position span:last-child {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+
+        .lyrics-content {
+            font-family: var(--font-mono);
+            font-size: var(--font-size-base);
+            line-height: 1.8;
+            white-space: pre-wrap;
+            background: var(--color-bg-secondary);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+        }
+
+        .song-content-toggle {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        /* ===== Song video: YouTube embed ===== */
+        .youtube-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #000;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .youtube-frame iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .youtube-offline {
+            background: var(--color-bg-secondary);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+            color: var(--color-text-muted);
+        }
+
+        .youtube-watch-link {
+            display: inline-block;
+            margin-top: var(--spacing-sm);
+            color: var(--color-accent);
+            font-size: var(--font-size-sm);
+        }
+
+        /* ===== Song notes (#112): Markdown styled like GitHub ===== */
+        .notes-content {
+            background: var(--color-bg-secondary);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .markdown> :first-child {
+            margin-top: 0;
+        }
+
+        .markdown> :last-child {
+            margin-bottom: 0;
+        }
+
+        .markdown p,
+        .markdown ul,
+        .markdown ol,
+        .markdown table,
+        .markdown blockquote,
+        .markdown pre,
+        .markdown details {
+            margin: 0 0 1em;
+        }
+
+        .markdown h1,
+        .markdown h2,
+        .markdown h3,
+        .markdown h4,
+        .markdown h5,
+        .markdown h6 {
+            margin: 1.5em 0 0.75em;
+            line-height: 1.25;
+            font-weight: 600;
+        }
+
+        .markdown h1 {
+            font-size: 1.6em;
+            padding-bottom: 0.3em;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .markdown h2 {
+            font-size: 1.3em;
+            padding-bottom: 0.3em;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .markdown h3 {
+            font-size: 1.1em;
+        }
+
+        .markdown h4,
+        .markdown h5,
+        .markdown h6 {
+            font-size: 1em;
+        }
+
+        .markdown ul,
+        .markdown ol {
+            padding-left: 2em;
+        }
+
+        .markdown li+li {
+            margin-top: 0.25em;
+        }
+
+        .markdown li:has(> input[type="checkbox"]) {
+            list-style: none;
+            margin-left: -1.4em;
+        }
+
+        .markdown input[type="checkbox"] {
+            margin-right: 0.5em;
+            accent-color: var(--color-accent);
+            vertical-align: -1px;
+        }
+
+        .markdown a {
+            color: var(--color-accent);
+        }
+
+        .markdown img {
+            max-width: 100%;
+        }
+
+        .markdown code {
+            font-family: var(--font-mono);
+            font-size: 0.85em;
+            padding: 0.15em 0.4em;
+            background: var(--color-bg-tertiary);
+            border-radius: var(--radius-sm);
+        }
+
+        .markdown pre {
+            padding: var(--spacing-md);
+            background: var(--color-bg-tertiary);
+            border-radius: var(--radius-md);
+            overflow-x: auto;
+        }
+
+        .markdown pre code {
+            padding: 0;
+            background: none;
+            font-size: 0.9em;
+        }
+
+        .markdown blockquote {
+            padding: 0 1em;
+            color: var(--color-text-secondary);
+            border-left: 0.25em solid var(--color-border);
+        }
+
+        .markdown table {
+            display: block;
+            width: max-content;
+            max-width: 100%;
+            overflow-x: auto;
+            border-collapse: collapse;
+        }
+
+        .markdown th,
+        .markdown td {
+            padding: 6px 13px;
+            border: 1px solid var(--color-border);
+            overflow-wrap: normal;
+        }
+
+        .markdown th {
+            font-weight: 600;
+            background: var(--color-bg-tertiary);
+        }
+
+        .markdown hr {
+            height: 2px;
+            margin: 1.5em 0;
+            border: 0;
+            background: var(--color-border);
+        }
+
+        .artist-bio {
+            line-height: 1.8;
+        }
+
+        .artist-bio h2 {
+            font-size: var(--font-size-lg);
+            margin: var(--spacing-lg) 0 var(--spacing-md);
+            color: var(--color-accent);
+        }
+
+        .artist-bio h2:first-child {
+            margin-top: 0;
+        }
+
+        /* ===== Artist bio card (artist detail only) =====
+           The setlist detail reuses .artist-bio for its description,
+           so these rules are scoped to .artist-bio-card. */
+        .artist-bio-card {
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-md) var(--spacing-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .artist-bio-card.has-toggle {
+            padding-bottom: var(--spacing-sm);
+        }
+
+        .artist-bio-label {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-sm);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+        }
+
+        .artist-bio-label svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .artist-bio-card .artist-bio {
+            position: relative;
+            line-height: 1.75;
+            color: var(--color-text-secondary);
+            overflow-wrap: anywhere;
+        }
+
+        .artist-bio-card .artist-bio p + p,
+        .artist-bio-card .artist-bio ul,
+        .artist-bio-card .artist-bio ol {
+            margin-top: 0.85em;
+        }
+
+        .artist-bio-card .artist-bio ul,
+        .artist-bio-card .artist-bio ol {
+            padding-left: 1.25rem;
+        }
+
+        .artist-bio-card .artist-bio strong,
+        .artist-bio-card .artist-bio em {
+            color: var(--color-text-primary);
+        }
+
+        .artist-bio-card .artist-bio a {
+            color: var(--color-accent);
+        }
+
+        .artist-bio-card .artist-bio.is-empty {
+            color: var(--color-text-muted);
+            font-style: italic;
+        }
+
+        /* Long bios show five lines until "Read more" is pressed. */
+        .artist-bio-card .artist-bio.is-collapsed {
+            max-height: calc(1.75em * 5);
+            overflow: hidden;
+        }
+
+        .artist-bio-card .artist-bio.is-clipped::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 3.5em;
+            background: linear-gradient(to bottom, transparent, var(--color-bg-secondary));
+            pointer-events: none;
+        }
+
+        .artist-bio-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            min-height: var(--touch-target);
+            margin: var(--spacing-xs) 0 0 calc(var(--spacing-sm) * -1);
+            padding: 0 var(--spacing-sm);
+            background: none;
+            border: none;
+            border-radius: var(--radius-md);
+            color: var(--color-accent);
+            font: inherit;
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .artist-bio-toggle:hover {
+            background: var(--color-bg-tertiary);
+        }
+
+        .artist-bio-toggle:focus-visible {
+            outline: 2px solid var(--color-accent);
+            outline-offset: 2px;
+        }
+
+        .artist-bio-toggle svg {
+            width: 16px;
+            height: 16px;
+            transition: transform var(--transition-fast);
+        }
+
+        .artist-bio-toggle[aria-expanded="true"] svg {
+            transform: rotate(180deg);
+        }
+
+        .artist-songs-list {
+            margin-top: var(--spacing-lg);
+        }
+
+        /* ===== Artist detail (#112) =====
+           On wide screens the bio card gets a little more room. */
+        @media (min-width: 900px) {
+            .artist-detail .artist-bio-card {
+                padding: var(--spacing-lg) var(--spacing-xl) var(--spacing-md);
+            }
+
+            .artist-detail .artist-bio-card.has-toggle {
+                padding-bottom: var(--spacing-sm);
+            }
+        }
+
+        /* Shared side padding inside the app column (#112). */
+        .app-header,
+        .search-container,
+        .main-content,
+        .detail-header,
+        .detail-content {
+            padding-inline: var(--app-gutter);
+        }
+
+        /* ===== Modal ===== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 300;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-md);
+        }
+
+        .modal {
+            background: var(--color-bg-secondary);
+            border-radius: var(--radius-lg);
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--spacing-md) var(--spacing-lg);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .modal-header h2 {
+            font-size: var(--font-size-lg);
+        }
+
+        .modal-body {
+            padding: var(--spacing-lg);
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-md) var(--spacing-lg);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .field-limit {
+            display: flex;
+            justify-content: space-between;
+            gap: var(--spacing-sm);
+            margin-top: 4px;
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+        }
+
+        .field-limit-over {
+            color: var(--color-error);
+        }
+
+        /* Label row with a web search link (#106) */
+        .field-label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .field-label-row label {
+            font-weight: 500;
+        }
+
+        .search-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            min-height: 32px;
+            padding: 4px 6px;
+            margin-right: -6px;
+            border-radius: var(--radius-sm);
+            color: var(--color-accent);
+            font-size: var(--font-size-sm);
+            font-weight: 500;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .search-link svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+        }
+
+        .search-link[href]:hover {
+            background: var(--color-bg-tertiary);
+            text-decoration: underline;
+        }
+
+        .search-link:focus-visible {
+            outline: 2px solid var(--color-accent);
+            outline-offset: 2px;
+        }
+
+        .search-hint,
+        .markdown-hint {
+            margin-left: auto;
+        }
+
+        .markdown-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .markdown-hint svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        .search-link[aria-disabled="true"] {
+            color: var(--color-text-muted);
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .form-textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: var(--spacing-sm) var(--spacing-md);
+            background: var(--color-bg-tertiary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            color: var(--color-text-primary);
+            font-size: var(--font-size-base);
+            font-family: inherit;
+            resize: vertical;
+            transition: border-color var(--transition-fast);
+        }
+
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--color-accent);
+        }
+
+        .form-textarea::placeholder {
+            color: var(--color-text-muted);
+        }
+
+        /* ===== Toast Notifications ===== */
+        .update-banner {
+            position: fixed;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1100;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 1rem;
+            background: var(--bg-secondary, #fff);
+            color: var(--text-primary, #000);
+            border: 1px solid var(--border-color, #ccc);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .toast-container {
+            position: fixed;
+            bottom: var(--spacing-lg);
+            right: var(--spacing-lg);
+            z-index: 400;
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .toast {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md) var(--spacing-lg);
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            animation: slideIn 0.3s ease;
+            max-width: 350px;
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--color-success);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--color-error);
+        }
+
+        .toast.warning {
+            border-left: 4px solid var(--color-warning);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* ===== Stats Bar ===== */
+        .stats-bar {
+            display: flex;
+            gap: var(--spacing-lg);
+            padding: var(--spacing-md);
+            background: var(--color-bg-tertiary);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            color: var(--color-accent);
+        }
+
+        .stat-label {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+
+        /* ===== Settings Panel ===== */
+        .settings-section {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .settings-section h3 {
+            font-size: var(--font-size-base);
+            margin-bottom: var(--spacing-md);
+            color: var(--color-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .settings-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--spacing-md);
+            background: var(--color-bg-tertiary);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .settings-row label {
+            font-weight: 500;
+        }
+
+        /* Toggle Switch */
+        .toggle {
+            position: relative;
+            width: 52px;
+            height: 28px;
+            cursor: pointer;
+        }
+
+        .toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            inset: 0;
+            background: var(--color-bg-hover);
+            border-radius: 28px;
+            transition: background var(--transition-fast);
+        }
+
+        .toggle-slider::before {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: transform var(--transition-fast);
+        }
+
+        .toggle input:checked+.toggle-slider {
+            background: var(--color-accent);
+        }
+
+        .toggle input:checked+.toggle-slider::before {
+            transform: translateX(24px);
+        }
+
+        /* ===== Loading State ===== */
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--color-bg-tertiary);
+            border-top-color: var(--color-accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ===== Setlist editing (#8): locked by default, unlock to edit ===== */
+        .list-container {
+            position: relative;
+        }
+
+        .setlist-row {
+            touch-action: pan-y;
+        }
+
+        /* Drags start only from the handle, which sits above .list-item-open. */
+        .drag-handle {
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            align-self: stretch;
+            width: var(--touch-target);
+            min-height: var(--touch-target);
+            margin: calc(-1 * var(--spacing-md)) calc(-1 * var(--spacing-sm)) calc(-1 * var(--spacing-md)) calc(-1 * var(--spacing-md));
+            padding: 0;
+            background: none;
+            border: 0;
+            border-radius: var(--radius-md) 0 0 var(--radius-md);
+            color: var(--color-text-muted);
+            cursor: grab;
+            /* A drag on the handle never scrolls, selects text or opens the iOS long-press menu. */
+            touch-action: none;
+            -webkit-touch-callout: none;
+            user-select: none;
+            flex-shrink: 0;
+        }
+
+        .drag-handle svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .drag-handle:hover {
+            color: var(--color-text-primary);
+            background: var(--color-bg-tertiary);
+        }
+
+        .drag-handle:focus-visible {
+            outline: 3px solid var(--color-accent);
+            outline-offset: -3px;
+        }
+
+        .drag-handle:active {
+            cursor: grabbing;
+        }
+
+        .list-item.is-lifted {
+            z-index: 5;
+            background: var(--color-bg-hover);
+            border-color: var(--color-accent);
+            box-shadow: var(--shadow-lg), 0 0 0 1px var(--color-accent);
+            transform: scale(1.02);
+            transition: none;
+            cursor: grabbing;
+        }
+
+        .list-item.is-lifted .drag-handle {
+            color: var(--color-accent);
+        }
+
+        .list-item.is-picked {
+            background: color-mix(in srgb, var(--color-accent) 14%, var(--color-bg-secondary));
+            border-color: var(--color-accent);
+            outline: 2px dashed var(--color-accent);
+            outline-offset: 3px;
+        }
+
+        /* Where the lifted row will land: placed by the drag code at the row's layout position. */
+        .drop-slot {
+            position: absolute;
+            left: 0;
+            right: 0;
+            border: 2px dashed var(--color-accent);
+            border-radius: var(--radius-md);
+            background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+            pointer-events: none;
+        }
+
+        .list-container.is-sorting {
+            user-select: none;
+        }
+
+        .list-container.is-sorting .list-item:not(.is-lifted) {
+            cursor: grabbing;
+        }
+
+        .list-toolbar {
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .reorder-hint {
+            margin: 0 0 var(--spacing-sm);
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+        }
+
+        /* Disabled buttons look disabled, for example Move up on the first song. */
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .lock-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .detail-view.is-editing .detail-header {
+            box-shadow: inset 0 -2px 0 var(--color-accent);
+        }
+
+        .detail-view.is-editing .list-item {
+            cursor: default;
+        }
+
+        .detail-view.is-editing .list-item:hover {
+            background: var(--color-bg-secondary);
+            border-color: var(--color-border);
+        }
+
+        .detail-view.is-editing .list-item.is-lifted,
+        .detail-view.is-editing .list-item.is-picked {
+            background: var(--color-bg-hover);
+            border-color: var(--color-accent);
+        }
+
+        .editing-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-left: var(--spacing-xs);
+            padding: 0 8px;
+            border-radius: var(--radius-sm);
+            background: var(--color-accent);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            vertical-align: 1px;
+        }
+
+        .edit-bar {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-md) var(--app-gutter);
+            background: var(--color-bg-secondary);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .edit-bar-status {
+            flex: 1;
+            min-width: 0;
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+
+        .edit-bar-status.is-dirty {
+            color: var(--color-warning);
+            font-weight: 600;
+        }
+
+        [data-theme="light"] .edit-bar-status.is-dirty {
+            color: var(--color-chords);
+        }
+
+        /* The toast container is outside the detail view, so a class on <body> moves it above the edit bar. */
+        body.setlist-editing .toast-container {
+            bottom: calc(var(--touch-target) + var(--spacing-xl) + var(--spacing-md));
+        }
+
+        .btn-danger-text,
+        .btn-danger-text:hover {
+            color: var(--color-error);
+        }
+
+        /* The ⋮ menu replaces the inline move buttons at 600px wide or less. */
+        .row-more {
+            display: none;
+        }
+
+        .row-more-wrap {
+            position: relative;
+            display: flex;
+        }
+
+        .list-item.menu-open {
+            z-index: 6;
+        }
+
+        .row-menu {
+            position: absolute;
+            right: 0;
+            top: calc(100% + 4px);
+            z-index: 10;
+            min-width: 210px;
+            padding: var(--spacing-xs);
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .row-menu button {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            width: 100%;
+            min-height: var(--touch-target);
+            padding: 0 var(--spacing-md);
+            background: none;
+            border: 0;
+            border-radius: var(--radius-sm);
+            color: var(--color-text-primary);
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .row-menu button svg {
+            width: 18px;
+            height: 18px;
+            color: var(--color-text-secondary);
+        }
+
+        .row-menu button:hover,
+        .row-menu button:focus-visible {
+            background: var(--color-bg-tertiary);
+        }
+
+        .row-menu button:focus-visible {
+            outline: 2px solid var(--color-accent);
+            outline-offset: -2px;
+        }
+
+        .row-menu button:disabled {
+            color: var(--color-text-muted);
+            cursor: not-allowed;
+            background: none;
+        }
+
+        .row-menu button.danger,
+        .row-menu button.danger svg {
+            color: var(--color-error);
+        }
+
+        .row-menu hr {
+            border: 0;
+            height: 1px;
+            background: var(--color-border);
+            margin: var(--spacing-xs) 0;
+        }
+
+        /* A draft kept from an earlier visit (screen 11). */
+        .draft-notice {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--spacing-sm) var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+            padding: var(--spacing-md);
+            background: color-mix(in srgb, var(--color-warning) 12%, var(--color-bg-secondary));
+            border: 1px solid var(--color-warning);
+            border-radius: var(--radius-md);
+        }
+
+        .draft-notice p {
+            flex: 1 1 16rem;
+            margin: 0;
+            font-size: var(--font-size-sm);
+        }
+
+        .draft-notice strong {
+            display: block;
+            font-size: var(--font-size-base);
+        }
+
+        .draft-notice-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-left: auto;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 600px) {
+            .header-content {
+                flex-wrap: wrap;
+            }
+
+            .app-title {
+                font-size: var(--font-size-lg);
+            }
+
+            .tab-nav {
+                padding: 0;
+            }
+
+            .tab-btn {
+                min-width: 0;
+                flex-direction: column;
+                gap: 2px;
+                padding: var(--spacing-sm) 2px;
+                font-size: var(--font-size-sm);
+            }
+
+            .tab-btn svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            .tab-count {
+                padding: 0 6px;
+            }
+
+            .btn-text {
+                display: none;
+            }
+
+            .row-move {
+                display: none;
+            }
+
+            .row-more {
+                display: inline-flex;
+            }
+
+            .toast-container {
+                left: var(--spacing-md);
+                right: var(--spacing-md);
+            }
+
+            .toast {
+                max-width: 100%;
+            }
+
+            .stats-bar {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body x-data="songbookApp()" :data-theme="darkMode ? 'dark' : 'light'">
+
+    <div class="app-container" x-ref="appContainer"
+        :inert="selectedSong || selectedArtist || selectedGenre || selectedSetlist || hasFormModal">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 18V5l12-2v13" />
+                        <circle cx="6" cy="18" r="3" />
+                        <circle cx="18" cy="16" r="3" />
+                    </svg>
+                    Songbook
+                    <span class="app-version" data-testid="app-version">v1.00</span>
+                </h1>
+
+                <div class="header-actions">
+                    <!-- Import Files Button -->
+                    <button class="btn btn-secondary" @click="showImportModal = true" title="Import Files">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="17 8 12 3 7 8" />
+                            <line x1="12" y1="3" x2="12" y2="15" />
+                        </svg>
+                        <span class="btn-text">Import</span>
+                    </button>
+
+                    <!-- Export Button -->
+                    <button class="btn btn-secondary" @click="exportCollection()"
+                        :disabled="songs.length === 0 && artists.length === 0" title="Export Collection">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        <span class="btn-text">Export</span>
+                    </button>
+
+                    <!-- Settings Button -->
+                    <button class="btn btn-ghost btn-icon" @click="showSettingsModal = true" title="Settings">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3" />
+                            <path
+                                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Search Bar -->
+        <div class="search-container" x-show="songs.length > 0 || artists.length > 0">
+            <div class="search-wrapper">
+                <div class="search-input-wrapper">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.35-4.35" />
+                    </svg>
+                    <input type="search" class="search-input" placeholder="Search songs and artists..."
+                        :placeholder="activeTab === 'genres' ? 'Search genres...' : 'Search songs and artists...'"
+                        x-model="searchTerm">
+                </div>
+            </div>
+            <template x-if="activeTab === 'songs'">
+                <fieldset class="filter-chips" aria-label="Filter songs by content">
+                    <template x-for="option in contentFilterOptions" :key="option.key">
+                        <label class="filter-chip" :title="option.title">
+                            <input type="checkbox" :checked="contentFilters[option.key]"
+                                @change="setContentFilter(option.key, $event.target.checked)">
+                            <svg class="filter-chip-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            <span class="filter-chip-glyph" x-html="option.icon"></span>
+                            <span x-text="option.label"></span>
+                        </label>
+                    </template>
+                </fieldset>
+            </template>
+        </div>
+
+        <!-- Tab Navigation -->
+        <nav class="tab-nav" x-show="songs.length > 0 || artists.length > 0">
+            <button class="tab-btn" :class="{ active: activeTab === 'songs' }" @click="activeTab = 'songs'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 18V5l12-2v13" />
+                    <circle cx="6" cy="18" r="3" />
+                    <circle cx="18" cy="16" r="3" />
+                </svg>
+                Songs
+                <span class="tab-count" x-text="filteredSongs.length"></span>
+            </button>
+            <button class="tab-btn" :class="{ active: activeTab === 'artists' }" @click="activeTab = 'artists'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+                Artists
+                <span class="tab-count" x-text="filteredArtists.length"></span>
+            </button>
+            <button class="tab-btn" :class="{ active: activeTab === 'genres' }" @click="activeTab = 'genres'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 13l-7 7L3 10V3h7z" />
+                    <circle cx="7.5" cy="7.5" r="1" />
+                </svg>
+                Genres
+                <span class="tab-count" x-text="filteredGenres.length"></span>
+            </button>
+            <button class="tab-btn" :class="{ active: activeTab === 'setlists' }" @click="activeTab = 'setlists'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="8" y1="6" x2="21" y2="6" />
+                    <line x1="8" y1="12" x2="21" y2="12" />
+                    <line x1="8" y1="18" x2="21" y2="18" />
+                    <line x1="3" y1="6" x2="3.01" y2="6" />
+                    <line x1="3" y1="12" x2="3.01" y2="12" />
+                    <line x1="3" y1="18" x2="3.01" y2="18" />
+                </svg>
+                Setlists
+                <span class="tab-count" x-text="filteredSetlists.length"></span>
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Empty State -->
+            <template x-if="songs.length === 0 && artists.length === 0 && !loading">
+                <div class="empty-state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M9 18V5l12-2v13" />
+                        <circle cx="6" cy="18" r="3" />
+                        <circle cx="18" cy="16" r="3" />
+                    </svg>
+                    <h2>Welcome to Songbook</h2>
+                    <p>Import your song and artist markdown files to get started, or create your first song by hand.</p>
+                    <button class="btn btn-primary" @click="openNewSong()" style="margin-bottom: var(--spacing-lg);">
+                        <span class="btn-text">New Song</span>
+                    </button>
+
+                    <!-- Drop Zone -->
+                    <div class="drop-zone" :class="{ 'drag-over': isDragging }" @dragover.prevent="isDragging = true"
+                        @dragleave.prevent="isDragging = false" @drop.prevent="handleDrop($event)"
+                        @click="$refs.fileInput.click()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="17 8 12 3 7 8" />
+                            <line x1="12" y1="3" x2="12" y2="15" />
+                        </svg>
+                        <h3>Drop files here</h3>
+                        <p>or click to select markdown files</p>
+                    </div>
+
+                    <input type="file" x-ref="fileInput" @change="handleFileSelect($event)" multiple
+                        accept=".md,.markdown" style="display: none;">
+
+                    <p style="margin-top: var(--spacing-lg); color: var(--color-text-muted);">
+                        Or import a previously exported collection
+                    </p>
+                    <button class="btn btn-primary" @click="$refs.importJsonInput.click()"
+                        style="margin-top: var(--spacing-sm);">
+                        Import Collection File
+                    </button>
+                    <input type="file" x-ref="importJsonInput" @change="importCollection($event)" accept=".json"
+                        style="display: none;">
+                </div>
+            </template>
+
+            <!-- Loading State -->
+            <template x-if="loading">
+                <div class="empty-state">
+                    <div class="loading-spinner"></div>
+                    <p style="margin-top: var(--spacing-md);" x-text="loadingMessage"></p>
+                </div>
+            </template>
+
+            <!-- Songs List -->
+            <template x-if="!loading && (songs.length > 0 || artists.length > 0) && activeTab === 'songs'">
+                <div>
+                    <div style="display: flex; justify-content: flex-end; margin-bottom: var(--spacing-md);">
+                        <button class="btn btn-primary" @click="openNewSong()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19" />
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                            </svg>
+                            <span class="btn-text">New Song</span>
+                        </button>
+                    </div>
+
+                    <div class="filter-result" x-show="hasContentFilter">
+                        <span x-text="contentFilterSummary(filteredSongs.length, searchedSongs.length)"></span>
+                        <button type="button" class="filter-clear" @click="clearContentFilters()">Clear filters</button>
+                    </div>
+                    <div class="list-container">
+                        <template x-for="song in filteredSongs" :key="song.id">
+                            <div class="list-item" @click="viewSong(song)">
+                                <button type="button" class="list-item-open"
+                                    :aria-label="'View song: ' + song.title"></button>
+                                <div class="list-item-icon song-content-icon" :class="songContentClass(song)" role="img"
+                                    :aria-label="songContentLabel(song)" :title="songContentLabel(song)" x-html="songContentIcon(song)"></div>
+                                <div class="list-item-content">
+                                    <div class="list-item-title" x-text="song.title"></div>
+                                    <div class="list-item-subtitle" x-text="song.artist || 'Unknown Artist'"></div>
+                                    <div class="list-item-genre" x-show="song.genre" x-text="song.genre"></div>
+                                </div>
+                                <div class="list-item-actions">
+                                    <button class="btn btn-ghost btn-icon" @click.stop="openEditSong(song)"
+                                        title="Edit">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                        </svg>
+                                    </button>
+                                    <button class="btn btn-ghost btn-icon" @click.stop="deleteSong(song.id)"
+                                        title="Delete">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="3 6 5 6 21 6" />
+                                            <path
+                                                d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </template>
+
+                        <template x-if="filteredSongs.length === 0 && (searchTerm || hasContentFilter)">
+                            <div class="empty-state">
+                                <p x-text="hasContentFilter ? 'No songs match these filters.' : 'No songs match your search.'"></p>
+                                <button type="button" class="filter-clear" x-show="hasContentFilter"
+                                    @click="clearContentFilters()">Clear filters</button>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Artists List -->
+            <template x-if="!loading && (songs.length > 0 || artists.length > 0) && activeTab === 'artists'">
+                <div>
+                    <div style="display: flex; justify-content: flex-end; margin-bottom: var(--spacing-md);">
+                        <button class="btn btn-primary" @click="openNewArtist()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19" />
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                            </svg>
+                            <span class="btn-text">New Artist</span>
+                        </button>
+                    </div>
+
+                    <div class="list-container">
+                        <template x-for="artist in filteredArtists" :key="artist.id">
+                            <div class="list-item" @click="viewArtist(artist)">
+                                <button type="button" class="list-item-open"
+                                    :aria-label="'View artist: ' + artist.name"></button>
+                                <div class="list-item-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                        <circle cx="9" cy="7" r="4" />
+                                    </svg>
+                                </div>
+                                <div class="list-item-content">
+                                    <div class="list-item-title" x-text="artist.name"></div>
+                                    <div class="list-item-subtitle" x-text="songCountLabel(artistSongCount(artist))"></div>
+                                </div>
+                                <div class="list-item-actions">
+                                    <button class="btn btn-ghost btn-icon" @click.stop="openEditArtist(artist)"
+                                        title="Edit">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                        </svg>
+                                    </button>
+                                    <button class="btn btn-ghost btn-icon" @click.stop="deleteArtist(artist.id)"
+                                        title="Delete">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="3 6 5 6 21 6" />
+                                            <path
+                                                d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </template>
+
+                        <template x-if="filteredArtists.length === 0 && searchTerm">
+                            <div class="empty-state">
+                                <p>No artists match your search.</p>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Genres List -->
+            <template x-if="!loading && (songs.length > 0 || artists.length > 0) && activeTab === 'genres'">
+                <div class="list-container">
+                    <template x-for="genre in filteredGenres" :key="genre.key">
+                        <div class="list-item" @click="selectedGenre = genre">
+                            <button type="button" class="list-item-open"
+                                :aria-label="'View genre: ' + genre.name"></button>
+                            <div class="list-item-icon genre-icon" :data-genre-icon="genreIconName(genre.key)"
+                                x-html="genreIcon(genre.key)"></div>
+                            <div class="list-item-content">
+                                <div class="list-item-title" x-text="genre.name"></div>
+                                <div class="list-item-subtitle"
+                                    x-text="genre.songCount + (genre.songCount === 1 ? ' song' : ' songs')"></div>
+                            </div>
+                        </div>
+                    </template>
+                    <template x-if="filteredGenres.length === 0">
+                        <div class="empty-state">
+                            <p
+                                x-text="searchTerm ? 'No genres match your search.' : 'No genres yet. Add a genre when editing a song.'">
+                            </p>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <!-- Setlists List -->
+            <template x-if="!loading && (songs.length > 0 || artists.length > 0) && activeTab === 'setlists'">
+                <div>
+                    <div style="display: flex; justify-content: flex-end; margin-bottom: var(--spacing-md);">
+                        <button class="btn btn-primary" @click="openNewSetlist()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19" />
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                            </svg>
+                            <span class="btn-text">New Setlist</span>
+                        </button>
+                    </div>
+
+                    <div class="list-container">
+                        <template x-for="setlist in filteredSetlists" :key="setlist.id">
+                            <div class="list-item" @click="viewSetlist(setlist)">
+                                <button type="button" class="list-item-open"
+                                    :aria-label="'View setlist: ' + setlist.name"></button>
+                                <div class="list-item-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="8" y1="6" x2="21" y2="6" />
+                                        <line x1="8" y1="12" x2="21" y2="12" />
+                                        <line x1="8" y1="18" x2="21" y2="18" />
+                                        <line x1="3" y1="6" x2="3.01" y2="6" />
+                                        <line x1="3" y1="12" x2="3.01" y2="12" />
+                                        <line x1="3" y1="18" x2="3.01" y2="18" />
+                                    </svg>
+                                </div>
+                                <div class="list-item-content">
+                                    <div class="list-item-title" x-text="setlist.name"></div>
+                                    <div class="list-item-subtitle" x-text="songCountLabel(setlist.songIds?.length || 0)">
+                                    </div>
+                                </div>
+                                <div class="list-item-actions">
+                                    <button class="btn btn-ghost btn-icon" @click.stop="deleteSetlist(setlist.id)"
+                                        title="Delete">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="3 6 5 6 21 6" />
+                                            <path
+                                                d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </template>
+
+                        <template x-if="setlists.length === 0">
+                            <div class="empty-state">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <line x1="8" y1="6" x2="21" y2="6" />
+                                    <line x1="8" y1="12" x2="21" y2="12" />
+                                    <line x1="8" y1="18" x2="21" y2="18" />
+                                    <line x1="3" y1="6" x2="3.01" y2="6" />
+                                    <line x1="3" y1="12" x2="3.01" y2="12" />
+                                    <line x1="3" y1="18" x2="3.01" y2="18" />
+                                </svg>
+                                <h2>No setlists yet</h2>
+                                <p>Create a setlist to build custom lists of songs for specific occasions.</p>
+                            </div>
+                        </template>
+
+                        <template x-if="setlists.length > 0 && filteredSetlists.length === 0 && searchTerm">
+                            <div class="empty-state">
+                                <p>No setlists match your search.</p>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </template>
+        </main>
+    </div>
+
+    <!-- Song Detail View -->
+    <div class="detail-view" x-show="selectedSong" x-cloak x-transition style="z-index: 250;" x-ref="songDetail"
+        role="dialog" aria-modal="true" aria-labelledby="song-detail-title" :inert="hasFormModal"
+        @keydown.tab="trapModalFocus($event)" @keydown.escape.stop.prevent="closeSong()">
+        <div class="detail-header">
+            <button class="btn btn-ghost btn-icon" @click="closeSong()" aria-label="Back from song">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5" />
+                    <polyline points="12 19 5 12 12 5" />
+                </svg>
+            </button>
+            <div class="detail-title">
+                <h1 id="song-detail-title" x-text="selectedSong?.title"></h1>
+                <p x-text="selectedSong?.artist || 'Unknown Artist'"></p>
+                <div class="detail-genre" x-show="selectedSong?.genre" x-text="selectedSong?.genre"></div>
+            </div>
+            <button class="btn btn-ghost btn-icon" @click="openEditSong(selectedSong)" title="Edit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                </svg>
+            </button>
+            <button class="btn btn-ghost btn-icon" x-show="!performContext" @click="deleteSelectedSong()" title="Delete"
+                aria-label="Delete">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="3 6 5 6 21 6" />
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                </svg>
+            </button>
+        </div>
+        <div class="detail-content">
+            <!-- One button per field with text, shown when two or more have text (#112). -->
+            <div class="song-content-toggle" x-show="showSongToggle" role="group" aria-label="Song content view">
+                <template x-for="view in songViews" :key="view">
+                    <button class="btn" :class="currentSongView === view ? 'btn-primary' : 'btn-secondary'"
+                        @click="songContentView = view" :aria-pressed="currentSongView === view"
+                        x-text="songViewLabel(view)"></button>
+                </template>
+            </div>
+            <div tabindex="0" role="region"
+                :aria-label="{ lyrics: 'Song lyrics', chords: 'Song chords', notes: 'Song notes', youtube: 'Song video', empty: 'Song lyrics, chords and notes' }[currentSongView]">
+                <div class="lyrics-content" x-show="currentSongView !== 'notes' && currentSongView !== 'youtube'"
+                    x-text="{ lyrics: selectedSong?.lyrics, chords: selectedSong?.chords, notes: '', youtube: '', empty: 'No lyrics, chords or notes yet' }[currentSongView]">
+                </div>
+                <div class="notes-content markdown" x-show="currentSongView === 'notes'"
+                    x-html="currentSongView === 'notes' ? renderNotes(selectedSong?.notes) : ''"></div>
+                <!-- The player is only created while the YouTube view is open, so it loads
+                     nothing from the web until then and stops when the view changes. -->
+                <template x-if="currentSongView === 'youtube' && songVideo">
+                    <div class="youtube-content">
+                        <div class="youtube-frame" x-show="canPlayVideo && isOnline">
+                            <template x-if="canPlayVideo && isOnline">
+                                <iframe :src="songVideo.embedUrl" :title="`YouTube video: ${selectedSong?.title}`"
+                                    allow="encrypted-media; picture-in-picture; fullscreen; web-share"
+                                    allowfullscreen referrerpolicy="strict-origin-when-cross-origin"
+                                    loading="lazy"></iframe>
+                            </template>
+                        </div>
+                        <p class="youtube-offline" x-show="!canPlayVideo" role="status">
+                            YouTube can't play videos in Songbook when it is opened as a file on your computer.
+                            Open Songbook from a web address instead, such as http://localhost:8080, or use the
+                            link below.
+                        </p>
+                        <p class="youtube-offline" x-show="canPlayVideo && !isOnline" role="status">
+                            You're offline. Connect to the internet to watch this video.
+                        </p>
+                        <a class="youtube-watch-link" :href="songVideo.watchUrl" target="_blank"
+                            rel="noopener noreferrer">Watch on YouTube (opens in a new tab)</a>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <!-- Perform Bar (only when playing through a setlist) -->
+        <template x-if="performContext">
+            <div class="perform-bar">
+                <button class="btn btn-secondary" @click="performPrev()" :disabled="performContext.index === 0">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15 18 9 12 15 6" />
+                    </svg>
+                    <span class="btn-text">Prev</span>
+                </button>
+                <div class="perform-position">
+                    <span x-text="performContext.name"></span>
+                    <span x-text="(performContext.index + 1) + ' / ' + performContext.total"></span>
+                </div>
+                <button class="btn btn-secondary" @click="performNext()"
+                    :disabled="performContext.index >= performContext.total - 1">
+                    <span class="btn-text">Next</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                </button>
+            </div>
+        </template>
+    </div>
+
+    <!-- Artist Detail View -->
+    <div class="detail-view artist-detail" x-show="selectedArtist" x-cloak x-transition x-ref="artistDetail" role="dialog"
+        aria-modal="true" aria-labelledby="artist-detail-title" :inert="selectedSong || hasFormModal"
+        @keydown.tab="trapModalFocus($event)" @keydown.escape.stop.prevent="selectedArtist = null">
+        <div class="detail-header">
+            <button class="btn btn-ghost btn-icon" @click="selectedArtist = null" aria-label="Back from artist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5" />
+                    <polyline points="12 19 5 12 12 5" />
+                </svg>
+            </button>
+            <div class="detail-title">
+                <h1 id="artist-detail-title" x-text="selectedArtist?.name"></h1>
+                <p x-text="songCountLabel(artistSongCount(selectedArtist))"></p>
+            </div>
+            <button class="btn btn-ghost btn-icon" @click="openEditArtist(selectedArtist)" title="Edit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                </svg>
+            </button>
+        </div>
+        <div class="detail-content" tabindex="0" role="region" aria-label="Artist information and songs">
+            <section class="artist-bio-card" :class="{ 'has-toggle': artistBioOverflows || artistBioExpanded }"
+                aria-labelledby="artist-bio-label" @resize.window.debounce.150ms="measureArtistBio()">
+                <h2 class="artist-bio-label" id="artist-bio-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
+                    </svg>
+                    About
+                </h2>
+                <div class="artist-bio" id="artist-bio-text" x-ref="artistBio"
+                    :class="{ 'is-empty': !(selectedArtist?.bioHtml || selectedArtist?.bio), 'is-collapsed': !artistBioExpanded, 'is-clipped': !artistBioExpanded && artistBioOverflows }"
+                    x-html="selectedArtist?.bioHtml || selectedArtist?.bio || 'No biography available'"
+                    x-effect="selectedArtist?.bioHtml; selectedArtist?.bio; measureArtistBio()">
+                </div>
+                <button type="button" class="artist-bio-toggle" x-show="artistBioOverflows || artistBioExpanded"
+                    aria-controls="artist-bio-text" :aria-expanded="artistBioExpanded.toString()"
+                    @click="artistBioExpanded = !artistBioExpanded; measureArtistBio()">
+                    <span x-text="artistBioExpanded ? 'Show less' : 'Read more'"></span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                </button>
+            </section>
+
+            <template x-if="getArtistSongs(selectedArtist?.name).length > 0">
+                <div class="artist-songs-list">
+                    <h2 style="color: var(--color-accent); margin-bottom: var(--spacing-md);">Songs</h2>
+                    <fieldset class="filter-chips" aria-label="Filter songs by content">
+                        <template x-for="option in contentFilterOptions" :key="option.key">
+                            <label class="filter-chip" :title="option.title">
+                                <input type="checkbox" :checked="contentFilters[option.key]"
+                                    @change="setContentFilter(option.key, $event.target.checked)">
+                                <svg class="filter-chip-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg>
+                                <span class="filter-chip-glyph" x-html="option.icon"></span>
+                                <span x-text="option.label"></span>
+                            </label>
+                        </template>
+                    </fieldset>
+                    <div class="filter-result" x-show="hasContentFilter">
+                        <span x-text="contentFilterSummary(filterByContent(getArtistSongs(selectedArtist?.name)).length, getArtistSongs(selectedArtist?.name).length)"></span>
+                        <button type="button" class="filter-clear" @click="clearContentFilters()">Clear filters</button>
+                    </div>
+                    <div class="list-container">
+                        <template x-for="song in filterByContent(getArtistSongs(selectedArtist?.name))" :key="song.id">
+                            <div class="list-item" @click="viewSong(song)">
+                                <button type="button" class="list-item-open"
+                                    :aria-label="'View song: ' + song.title"></button>
+                                <div class="list-item-icon song-content-icon" :class="songContentClass(song)" role="img"
+                                    :aria-label="songContentLabel(song)" :title="songContentLabel(song)" x-html="songContentIcon(song)"></div>
+                                <div class="list-item-content">
+                                    <div class="list-item-title" x-text="song.title"></div>
+                                    <div class="list-item-genre" x-show="song.genre" x-text="song.genre"></div>
+                                </div>
+                            </div>
+                        </template>
+                        <template x-if="hasContentFilter && filterByContent(getArtistSongs(selectedArtist?.name)).length === 0">
+                            <div class="empty-state">
+                                <p>No songs match these filters.</p>
+                                <button type="button" class="filter-clear" @click="clearContentFilters()">Clear filters</button>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
+
+    <!-- Genre Detail View -->
+    <div class="detail-view" x-show="selectedGenre" x-cloak x-transition x-ref="genreDetail" role="dialog"
+        aria-modal="true" aria-labelledby="genre-detail-title" :inert="selectedSong || hasFormModal"
+        @keydown.tab="trapModalFocus($event)" @keydown.escape.stop.prevent="selectedGenre = null">
+        <div class="detail-header">
+            <button class="btn btn-ghost btn-icon" @click="selectedGenre = null" aria-label="Back from genre">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5" />
+                    <polyline points="12 19 5 12 12 5" />
+                </svg>
+            </button>
+            <div class="detail-title">
+                <h1 id="genre-detail-title" x-text="selectedGenre?.name"></h1>
+                <p x-text="genreSongs.length + (genreSongs.length === 1 ? ' song' : ' songs')"></p>
+            </div>
+        </div>
+        <div class="detail-content" tabindex="0" role="region" aria-label="Genre songs">
+            <template x-if="genreSongs.length > 0">
+                <fieldset class="filter-chips" aria-label="Filter songs by content">
+                    <template x-for="option in contentFilterOptions" :key="option.key">
+                        <label class="filter-chip" :title="option.title">
+                            <input type="checkbox" :checked="contentFilters[option.key]"
+                                @change="setContentFilter(option.key, $event.target.checked)">
+                            <svg class="filter-chip-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            <span class="filter-chip-glyph" x-html="option.icon"></span>
+                            <span x-text="option.label"></span>
+                        </label>
+                    </template>
+                </fieldset>
+            </template>
+            <div class="filter-result" x-show="hasContentFilter">
+                <span x-text="contentFilterSummary(filterByContent(genreSongs).length, genreSongs.length)"></span>
+                <button type="button" class="filter-clear" @click="clearContentFilters()">Clear filters</button>
+            </div>
+            <div class="list-container">
+                <template x-for="song in filterByContent(genreSongs)" :key="song.id">
+                    <div class="list-item" @click="viewSong(song)">
+                        <button type="button" class="list-item-open" :aria-label="'View song: ' + song.title"></button>
+                        <div class="list-item-icon song-content-icon" :class="songContentClass(song)" role="img"
+                            :aria-label="songContentLabel(song)" :title="songContentLabel(song)" x-html="songContentIcon(song)"></div>
+                        <div class="list-item-content">
+                            <div class="list-item-title" x-text="song.title"></div>
+                            <div class="list-item-subtitle" x-text="song.artist || 'Unknown Artist'"></div>
+                            <div class="list-item-genre" x-show="song.genre" x-text="song.genre"></div>
+                        </div>
+                    </div>
+                </template>
+                <template x-if="genreSongs.length === 0">
+                    <div class="empty-state">
+                        <p>No songs in this genre.</p>
+                    </div>
+                </template>
+                <template x-if="hasContentFilter && genreSongs.length > 0 && filterByContent(genreSongs).length === 0">
+                    <div class="empty-state">
+                        <p>No songs match these filters.</p>
+                        <button type="button" class="filter-clear" @click="clearContentFilters()">Clear filters</button>
+                    </div>
+                </template>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Setlist Detail View -->
+    <div class="detail-view" x-show="selectedSetlist" x-cloak x-transition x-ref="setlistDetail" role="dialog"
+        aria-modal="true" aria-labelledby="setlist-detail-title" :inert="selectedSong || hasFormModal"
+        :class="{ 'is-editing': setlistEditing }"
+        @keydown.tab="trapModalFocus($event)" @keydown.escape.stop.prevent="onSetlistEscape()">
+        <div class="detail-header">
+            <button class="btn btn-ghost btn-icon" @click="requestCloseSetlist()" aria-label="Back from setlist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5" />
+                    <polyline points="12 19 5 12 12 5" />
+                </svg>
+            </button>
+            <div class="detail-title">
+                <h1 id="setlist-detail-title" x-text="setlistTitle"></h1>
+                <p><span class="setlist-song-count" x-text="songCountLabel(setlistTotal)"></span>
+                    <span class="editing-badge" x-show="setlistEditing">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"
+                            style="width: 12px; height: 12px;">
+                            <rect x="4" y="11" width="16" height="10" rx="2" />
+                            <path d="M8 11V7a4 4 0 0 1 7.75-1.4" />
+                        </svg>Editing</span>
+                </p>
+            </div>
+            <button class="btn btn-secondary lock-btn" x-show="!setlistEditing" @click="unlockSetlist()"
+                aria-label="Unlock to edit this setlist" title="Unlock to edit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="4" y="11" width="16" height="10" rx="2" />
+                    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                </svg>
+                <span class="btn-text">Unlock</span>
+            </button>
+            <button class="btn btn-ghost btn-icon" x-show="setlistEditing" @click="openEditSetlist(selectedSetlist)"
+                title="Edit name and description" aria-label="Edit name and description">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                </svg>
+            </button>
+        </div>
+        <div class="detail-content" tabindex="0" role="region" aria-label="Setlist songs" x-ref="setlistScroller">
+            <template x-if="setlistDescription">
+                <p class="artist-bio" style="margin-bottom: var(--spacing-lg);" x-text="setlistDescription">
+                </p>
+            </template>
+
+            <div class="draft-notice" role="status" x-show="!setlistEditing && recoveredDraft">
+                <p><strong>Unsaved changes</strong><span
+                        x-text="'You were editing this setlist on ' + setlistNoticeTime + ' and didn\'t save.'"></span>
+                    <template x-if="recoveredDraftIsStale">
+                        <span> The saved setlist has changed since then. Resuming will replace those changes.</span>
+                    </template>
+                </p>
+                <div class="draft-notice-actions">
+                    <button class="btn btn-ghost btn-danger-text" @click="discardRecoveredDraft()">Discard</button>
+                    <button class="btn btn-primary" @click="resumeDraft()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <rect x="4" y="11" width="16" height="10" rx="2" />
+                            <path d="M8 11V7a4 4 0 0 1 7.75-1.4" />
+                        </svg>
+                        <span>Resume editing</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="list-toolbar" x-show="setlistEditing">
+                <button class="btn btn-primary" @click="openAddSongs()" data-add-songs>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19" />
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                    <span class="btn-text">Add Songs</span>
+                </button>
+            </div>
+
+            <template x-if="!setlistEditing && selectedSetlist?.songIds?.length">
+                <fieldset class="filter-chips" aria-label="Filter songs by content">
+                    <template x-for="option in contentFilterOptions" :key="option.key">
+                        <label class="filter-chip" :title="option.title">
+                            <input type="checkbox" :checked="contentFilters[option.key]"
+                                @change="setContentFilter(option.key, $event.target.checked)">
+                            <svg class="filter-chip-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            <span class="filter-chip-glyph" x-html="option.icon"></span>
+                            <span x-text="option.label"></span>
+                        </label>
+                    </template>
+                </fieldset>
+            </template>
+            <div class="filter-result" x-show="!setlistEditing && hasContentFilter && selectedSetlist?.songIds?.length">
+                <span
+                    x-text="contentFilterSummary(setlistMatchCount(selectedSetlist), selectedSetlist?.songIds?.length || 0)"></span>
+                <button type="button" class="filter-clear" @click="clearContentFilters()">Clear filters</button>
+            </div>
+            <template x-if="setlistEditing">
+                <div>
+                    <p class="reorder-hint">Drag <span aria-hidden="true">⠿</span> or use the arrows to reorder.</p>
+                    <p class="sr-only" id="reorder-help">Drag the handle to move this song, or press Space to pick it up,
+                        the arrow keys to move it, and Space again to drop it. Press Escape to cancel.</p>
+                </div>
+            </template>
+            <div class="list-container" x-ref="setlistList" :class="{ 'is-sorting': dragRowKey }">
+                <div class="drop-slot" x-show="dragRowKey" aria-hidden="true"></div>
+                <template x-for="(row, index) in setlistRows" :key="row.key">
+                    <div class="list-item setlist-row" :data-row-key="row.key"
+                        :class="{ 'is-lifted': dragRowKey === row.key, 'is-picked': pickedRowKey === row.key, 'menu-open': openRowMenuKey === row.key }"
+                        @click="!setlistEditing && row.song && viewSetlistSong(index)"
+                        x-show="setlistEditing || matchesContentFilters(row.song)">
+                        <template x-if="!setlistEditing">
+                            <button type="button" class="list-item-open" :disabled="!row.song"
+                                :aria-label="row.song ? 'View song: ' + row.song.title : 'Song no longer in library'"></button>
+                        </template>
+                        <template x-if="setlistEditing">
+                            <button type="button" class="drag-handle" data-control="handle"
+                                :aria-label="'Reorder ' + setlistRowTitle(row) + ', position ' + (index + 1) + ' of ' + setlistTotal"
+                                aria-describedby="reorder-help" title="Drag to reorder"
+                                @pointerdown="startRowDrag($event, row.key)" @keydown="onHandleKeydown($event, row.key)"
+                                @blur="onHandleBlur(row.key)">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <circle cx="9" cy="6" r="1.6" />
+                                    <circle cx="15" cy="6" r="1.6" />
+                                    <circle cx="9" cy="12" r="1.6" />
+                                    <circle cx="15" cy="12" r="1.6" />
+                                    <circle cx="9" cy="18" r="1.6" />
+                                    <circle cx="15" cy="18" r="1.6" />
+                                </svg>
+                            </button>
+                        </template>
+                        <span class="setlist-position" x-text="index + 1"></span>
+                        <template x-if="row.song">
+                            <div class="list-item-icon song-content-icon" :class="songContentClass(row.song)" role="img"
+                                :aria-label="songContentLabel(row.song)" :title="songContentLabel(row.song)" x-html="songContentIcon(row.song)"></div>
+                        </template>
+                        <template x-if="!row.song">
+                            <div class="list-item-icon song-content-missing" aria-hidden="true"></div>
+                        </template>
+                        <div class="list-item-content">
+                            <template x-if="row.song">
+                                <div>
+                                    <div class="list-item-title" x-text="row.song.title"></div>
+                                    <div class="list-item-subtitle" x-text="row.song.artist || 'Unknown Artist'">
+                                    </div>
+                                    <div class="list-item-genre" x-show="row.song.genre" x-text="row.song.genre">
+                                    </div>
+                                </div>
+                            </template>
+                            <template x-if="!row.song">
+                                <div>
+                                    <div class="list-item-title"
+                                        style="color: var(--color-text-muted); font-style: italic;">Song no longer in
+                                        library</div>
+                                    <div class="list-item-subtitle">Remove this entry</div>
+                                </div>
+                            </template>
+                        </div>
+                        <template x-if="setlistEditing">
+                            <div class="list-item-actions">
+                                <button class="btn btn-ghost btn-icon row-move" data-control="up" @click.stop="moveSongUp(index)"
+                                    :disabled="index === 0" title="Move up" :aria-label="'Move ' + setlistRowTitle(row) + ' up'">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="18 15 12 9 6 15" />
+                                    </svg>
+                                </button>
+                                <button class="btn btn-ghost btn-icon row-move" data-control="down" @click.stop="moveSongDown(index)"
+                                    :disabled="index >= setlistTotal - 1" title="Move down"
+                                    :aria-label="'Move ' + setlistRowTitle(row) + ' down'">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="6 9 12 15 18 9" />
+                                    </svg>
+                                </button>
+                                <button class="btn btn-ghost btn-icon row-move" data-control="remove"
+                                    @click.stop="removeSongFromSetlist(index)" title="Remove"
+                                    :aria-label="'Remove ' + setlistRowTitle(row)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="18" y1="6" x2="6" y2="18" />
+                                        <line x1="6" y1="6" x2="18" y2="18" />
+                                    </svg>
+                                </button>
+                                <div class="row-more-wrap" @click.outside="openRowMenuKey === row.key && closeRowMenu(false)">
+                                    <button class="btn btn-ghost btn-icon row-more" data-control="more" title="More actions"
+                                        :aria-label="'More actions for ' + setlistRowTitle(row)"
+                                        :aria-expanded="openRowMenuKey === row.key ? 'true' : 'false'"
+                                        :aria-controls="'row-menu-' + row.key" @click.stop="toggleRowMenu(row.key)">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                                            <circle cx="12" cy="5" r="1.3" />
+                                            <circle cx="12" cy="12" r="1.3" />
+                                            <circle cx="12" cy="19" r="1.3" />
+                                        </svg>
+                                    </button>
+                                    <div class="row-menu" :id="'row-menu-' + row.key" x-show="openRowMenuKey === row.key">
+                                        <button type="button" :disabled="index === 0" @click.stop="moveSongToTop(index)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                <line x1="5" y1="4" x2="19" y2="4" />
+                                                <polyline points="18 15 12 9 6 15" />
+                                            </svg>Move to top</button>
+                                        <button type="button" :disabled="index === 0" @click.stop="menuMove(index, index - 1)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                <polyline points="18 15 12 9 6 15" />
+                                            </svg>Move up</button>
+                                        <button type="button" :disabled="index >= setlistTotal - 1" @click.stop="menuMove(index, index + 1)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                <polyline points="6 9 12 15 18 9" />
+                                            </svg>Move down</button>
+                                        <button type="button" :disabled="index >= setlistTotal - 1" @click.stop="moveSongToBottom(index)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                <line x1="5" y1="20" x2="19" y2="20" />
+                                                <polyline points="6 9 12 15 18 9" />
+                                            </svg>Move to bottom</button>
+                                        <hr>
+                                        <button type="button" class="danger" @click.stop="menuRemove(index)">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                <line x1="18" y1="6" x2="6" y2="18" />
+                                                <line x1="6" y1="6" x2="18" y2="18" />
+                                            </svg>Remove from setlist</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+
+                <template x-if="!setlistTotal">
+                    <div class="empty-state">
+                        <p x-text="setlistEditing ? 'This setlist is empty. Add songs to get started.' : 'This setlist is empty. Select Unlock to add songs.'"></p>
+                    </div>
+                </template>
+                <template x-if="!setlistEditing && hasContentFilter && selectedSetlist?.songIds?.length && setlistMatchCount(selectedSetlist) === 0">
+                    <div class="empty-state">
+                        <p>No songs match these filters.</p>
+                        <button type="button" class="filter-clear" @click="clearContentFilters()">Clear filters</button>
+                    </div>
+                </template>
+
+            </div>
+            <p class="sr-only" role="status" aria-live="polite" x-text="reorderMessage"></p>
+        </div>
+        <div class="edit-bar" x-show="setlistEditing" role="group" aria-label="Editing setlist">
+            <p class="edit-bar-status" aria-live="polite" :class="{ 'is-dirty': setlistDirty }"
+                x-text="setlistDirty ? 'Unsaved changes' : 'No changes yet'"></p>
+            <button class="btn btn-ghost" @click="cancelSetlistEdits()">Cancel</button>
+            <button class="btn btn-primary" @click="saveSetlistEdits()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Save</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Import Modal -->
+    <div class="modal-backdrop" x-show="showImportModal" x-cloak @click.self="showImportModal = false">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Import Files</h2>
+                <button class="btn btn-ghost btn-icon" @click="showImportModal = false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="drop-zone" :class="{ 'drag-over': isDragging }" @dragover.prevent="isDragging = true"
+                    @dragleave.prevent="isDragging = false" @drop.prevent="handleDrop($event); showImportModal = false"
+                    @click="$refs.modalFileInput.click()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="17 8 12 3 7 8" />
+                        <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                    <h3>Drop markdown files here</h3>
+                    <p>or click to select files</p>
+                </div>
+                <input type="file" x-ref="modalFileInput" @change="handleFileSelect($event); showImportModal = false"
+                    multiple accept=".md,.markdown" style="display: none;">
+
+                <div style="text-align: center; margin-top: var(--spacing-lg);">
+                    <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-sm);">Or import a collection
+                        file</p>
+                    <button class="btn btn-secondary" @click="$refs.modalJsonInput.click()">
+                        Import JSON Collection
+                    </button>
+                    <input type="file" x-ref="modalJsonInput"
+                        @change="importCollection($event); showImportModal = false" accept=".json"
+                        style="display: none;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-backdrop" x-show="showSettingsModal" x-cloak @click.self="showSettingsModal = false">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button class="btn btn-ghost btn-icon" @click="showSettingsModal = false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-section">
+                    <h3>Appearance</h3>
+                    <div class="settings-row">
+                        <label>Dark Mode</label>
+                        <label class="toggle">
+                            <input type="checkbox" x-model="darkMode" @change="saveSettings()">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Collection</h3>
+                    <div class="stats-bar">
+                        <div class="stat-item">
+                            <div class="stat-value" x-text="songs.length"></div>
+                            <div class="stat-label">Songs</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" x-text="artists.length"></div>
+                            <div class="stat-label">Artists</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Data Management</h3>
+                    <button class="btn btn-secondary" style="width: 100%; margin-bottom: var(--spacing-sm);"
+                        @click="exportCollection()">
+                        Export Collection
+                    </button>
+                    <button class="btn btn-secondary" style="width: 100%; color: var(--color-error);"
+                        @click="confirmClearAll()">
+                        Clear All Data
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- New/Edit Song Modal -->
+    <div class="modal-backdrop" x-show="showSongModal" x-cloak @click.self="showSongModal = false"
+        @keydown.escape.stop.prevent="showSongModal = false">
+        <div class="modal" x-ref="songDialog" role="dialog" aria-modal="true" aria-labelledby="song-dialog-title"
+            @keydown.tab="trapModalFocus($event)">
+            <div class="modal-header">
+                <h2 id="song-dialog-title" x-text="songForm.id ? 'Edit Song' : 'New Song'"></h2>
+                <button class="btn btn-ghost btn-icon" @click="showSongModal = false" aria-label="Close song dialog">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div style="margin-bottom: var(--spacing-md);">
+                    <label for="song-title"
+                        style="display: block; margin-bottom: var(--spacing-sm); font-weight: 500;">Title</label>
+                    <input id="song-title" type="text" class="search-input" style="padding-left: var(--spacing-md);"
+                        placeholder="Song title" x-model="songForm.title" :aria-invalid="!!fieldError('title')"
+                        aria-describedby="song-title-count song-title-error">
+                    <div class="field-limit" :class="{ 'field-limit-over': !!fieldError('title') }">
+                        <span id="song-title-count" x-text="fieldCount('title')"></span>
+                        <span id="song-title-error" role="alert" x-text="fieldError('title')"></span>
+                    </div>
+                </div>
+                <div style="margin-bottom: var(--spacing-md);">
+                    <label for="song-artist"
+                        style="display: block; margin-bottom: var(--spacing-sm); font-weight: 500;">Artist <span
+                            style="color: var(--color-text-muted);">(optional)</span></label>
+                    <input id="song-artist" type="text" class="search-input" style="padding-left: var(--spacing-md);"
+                        placeholder="Artist name" x-model="songForm.artist" :aria-invalid="!!fieldError('artist')"
+                        aria-describedby="song-artist-count song-artist-error">
+                    <div class="field-limit" :class="{ 'field-limit-over': !!fieldError('artist') }">
+                        <span id="song-artist-count" x-text="fieldCount('artist')"></span>
+                        <span id="song-artist-error" role="alert" x-text="fieldError('artist')"></span>
+                    </div>
+                </div>
+                <div style="margin-bottom: var(--spacing-md);">
+                    <label for="song-genre"
+                        style="display: block; margin-bottom: var(--spacing-sm); font-weight: 500;">Genre <span
+                            style="color: var(--color-text-muted);">(optional)</span></label>
+                    <input id="song-genre" type="text" class="search-input" style="padding-left: var(--spacing-md);"
+                        placeholder="e.g. Folk" x-model="songForm.genre" :aria-invalid="!!fieldError('genre')"
+                        aria-describedby="song-genre-count song-genre-error">
+                    <div class="field-limit" :class="{ 'field-limit-over': !!fieldError('genre') }">
+                        <span id="song-genre-count" x-text="fieldCount('genre')"></span>
+                        <span id="song-genre-error" role="alert" x-text="fieldError('genre')"></span>
+                    </div>
+                </div>
+                <div style="margin-bottom: var(--spacing-md);">
+                    <div class="field-label-row">
+                        <label for="song-lyrics">Lyrics</label>
+                        <a class="search-link" role="link" target="_blank" rel="noopener noreferrer"
+                            :href="songSearchUrl('lyrics') || null"
+                            :aria-disabled="songSearchUrl('lyrics') ? null : 'true'"
+                            :title="songSearchUrl('lyrics') ? null : 'Add a title to search'"
+                            :aria-label="songSearchUrl('lyrics') ? 'Search lyrics on Google (opens in a new tab)' : 'Search lyrics'"
+                            :aria-describedby="songSearchUrl('lyrics') ? null : 'song-lyrics-search-hint'">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <circle cx="11" cy="11" r="7" />
+                                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                            </svg>
+                            <span>Search lyrics</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                <polyline points="15 3 21 3 21 9" />
+                                <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg>
+                        </a>
+                    </div>
+                    <textarea id="song-lyrics" class="form-textarea" placeholder="Enter song lyrics"
+                        x-model="songForm.lyrics" :aria-invalid="!!fieldError('lyrics')"
+                        aria-describedby="song-lyrics-count song-lyrics-error"></textarea>
+                    <div class="field-limit" :class="{ 'field-limit-over': !!fieldError('lyrics') }">
+                        <span id="song-lyrics-count" x-text="fieldCount('lyrics')"></span>
+                        <span id="song-lyrics-search-hint" class="search-hint"
+                            x-show="!songSearchUrl('lyrics') && !fieldError('lyrics')">Add a title to search</span>
+                        <span id="song-lyrics-error" role="alert" x-text="fieldError('lyrics')"></span>
+                    </div>
+                </div>
+                <div>
+                    <div class="field-label-row">
+                        <label for="song-chords">Chords</label>
+                        <a class="search-link" role="link" target="_blank" rel="noopener noreferrer"
+                            :href="songSearchUrl('chords') || null"
+                            :aria-disabled="songSearchUrl('chords') ? null : 'true'"
+                            :title="songSearchUrl('chords') ? null : 'Add a title to search'"
+                            :aria-label="songSearchUrl('chords') ? 'Search chords on Google (opens in a new tab)' : 'Search chords'"
+                            :aria-describedby="songSearchUrl('chords') ? null : 'song-chords-search-hint'">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <circle cx="11" cy="11" r="7" />
+                                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                            </svg>
+                            <span>Search chords</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                <polyline points="15 3 21 3 21 9" />
+                                <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg>
+                        </a>
+                    </div>
+                    <textarea id="song-chords" class="form-textarea" placeholder="Enter song chords"
+                        x-model="songForm.chords" :aria-invalid="!!fieldError('chords')"
+                        aria-describedby="song-chords-count song-chords-error"></textarea>
+                    <div class="field-limit" :class="{ 'field-limit-over': !!fieldError('chords') }">
+                        <span id="song-chords-count" x-text="fieldCount('chords')"></span>
+                        <span id="song-chords-search-hint" class="search-hint"
+                            x-show="!songSearchUrl('chords') && !fieldError('chords')">Add a title to search</span>
+                        <span id="song-chords-error" role="alert" x-text="fieldError('chords')"></span>
+                    </div>
+                </div>
+                <div style="margin-top: var(--spacing-md);">
+                    <label for="song-notes"
+                        style="display: block; margin-bottom: var(--spacing-sm); font-weight: 500;">Notes <span
+                            style="color: var(--color-text-muted);">(optional)</span></label>
+                    <textarea id="song-notes" class="form-textarea"
+                        placeholder="Add notes: key, capo, tempo, structure, reminders…"
+                        x-model="songForm.notes" :aria-invalid="!!fieldError('notes')"
+                        aria-describedby="song-notes-count song-notes-hint song-notes-error"></textarea>
+                    <div class="field-limit" :class="{ 'field-limit-over': !!fieldError('notes') }">
+                        <span id="song-notes-count" x-text="fieldCount('notes')"></span>
+                        <span id="song-notes-hint" class="markdown-hint" x-show="!fieldError('notes')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <rect x="2" y="5" width="20" height="14" rx="2" />
+                                <path d="M6 15V9l2.5 3L11 9v6" />
+                                <path d="M16 9v6m-2-2 2 2 2-2" />
+                            </svg>
+                            <span>Markdown supported</span>
+                        </span>
+                        <span id="song-notes-error" role="alert" x-text="fieldError('notes')"></span>
+                    </div>
+                </div>
+                <div style="margin-top: var(--spacing-md);">
+                    <label for="song-youtube"
+                        style="display: block; margin-bottom: var(--spacing-sm); font-weight: 500;">YouTube <span
+                            style="color: var(--color-text-muted);">(optional)</span></label>
+                    <input id="song-youtube" type="url" inputmode="url" class="search-input"
+                        style="padding-left: var(--spacing-md);" placeholder="https://www.youtube.com/watch?v=…"
+                        autocomplete="off" spellcheck="false" x-model="songForm.youtube"
+                        :aria-invalid="!!fieldError('youtube')"
+                        aria-describedby="song-youtube-hint song-youtube-error">
+                    <div class="field-limit" :class="{ 'field-limit-over': !!fieldError('youtube') }">
+                        <span id="song-youtube-hint" x-show="!fieldError('youtube')">Paste a link to a YouTube video</span>
+                        <span id="song-youtube-error" role="alert" x-text="fieldError('youtube')"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" @click="showSongModal = false">Cancel</button>
+                <button class="btn btn-primary" @click="saveSong()"
+                    :disabled="!songForm.title.trim() || hasFieldErrors()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- New/Edit Artist Modal -->
+    <div class="modal-backdrop" x-show="showArtistModal" x-cloak @click.self="showArtistModal = false"
+        @keydown.escape.stop.prevent="showArtistModal = false">
+        <div class="modal" x-ref="artistDialog" role="dialog" aria-modal="true" aria-labelledby="artist-dialog-title"
+            @keydown.tab="trapModalFocus($event)">
+            <div class="modal-header">
+                <h2 id="artist-dialog-title" x-text="artistForm.id ? 'Edit Artist' : 'New Artist'"></h2>
+                <button class="btn btn-ghost btn-icon" @click="showArtistModal = false"
+                    aria-label="Close artist dialog">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div style="margin-bottom: var(--spacing-md);">
+                    <label for="artist-name"
+                        style="display: block; margin-bottom: var(--spacing-sm); font-weight: 500;">Name</label>
+                    <input id="artist-name" type="text" class="search-input" style="padding-left: var(--spacing-md);"
+                        placeholder="e.g. The Beatles" x-model="artistForm.name">
+                </div>
+                <div>
+                    <label for="artist-bio"
+                        style="display: block; margin-bottom: var(--spacing-sm); font-weight: 500;">Bio <span
+                            style="color: var(--color-text-muted);">(optional)</span></label>
+                    <textarea id="artist-bio" class="form-textarea" placeholder="Enter artist biography"
+                        x-model="artistForm.bio"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" @click="showArtistModal = false">Cancel</button>
+                <button class="btn btn-primary" @click="saveArtist()" :disabled="!artistForm.name.trim()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- New/Edit Setlist Modal -->
+    <div class="modal-backdrop" x-show="showSetlistModal" x-cloak @click.self="showSetlistModal = false"
+        @keydown.escape.stop.prevent="showSetlistModal = false">
+        <div class="modal" x-ref="setlistDialog" role="dialog" aria-modal="true" aria-labelledby="setlist-dialog-title"
+            @keydown.tab="trapModalFocus($event)">
+            <div class="modal-header">
+                <h2 id="setlist-dialog-title" x-text="setlistForm.id ? 'Name and description' : 'New Setlist'"></h2>
+                <button class="btn btn-ghost btn-icon" @click="showSetlistModal = false"
+                    aria-label="Close setlist dialog">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div style="margin-bottom: var(--spacing-md);">
+                    <label for="setlist-name"
+                        style="display: block; margin-bottom: var(--spacing-sm); font-weight: 500;">Name</label>
+                    <input id="setlist-name" type="text" class="search-input" style="padding-left: var(--spacing-md);"
+                        placeholder="e.g. Saturday Gig" x-model="setlistForm.name" @keydown.enter="submitSetlistForm()">
+                </div>
+                <div>
+                    <label for="setlist-description"
+                        style="display: block; margin-bottom: var(--spacing-sm); font-weight: 500;">Description <span
+                            style="color: var(--color-text-muted);">(optional)</span></label>
+                    <input id="setlist-description" type="text" class="search-input"
+                        style="padding-left: var(--spacing-md);" placeholder="Notes about this setlist"
+                        x-model="setlistForm.description" @keydown.enter="submitSetlistForm()">
+                </div>
+                <p class="reorder-hint" style="margin: var(--spacing-md) 0 0;" x-show="setlistForm.id">Saved with your
+                    other changes when you select Save.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" @click="showSetlistModal = false">Cancel</button>
+                <button class="btn btn-primary" @click="submitSetlistForm()"
+                    :disabled="!setlistForm.name.trim()" x-text="setlistForm.id ? 'Done' : 'Save'">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Unsaved changes in a setlist (#8) -->
+    <div class="modal-backdrop" x-show="showUnsavedDialog" x-cloak @click.self="resolveUnsaved('keep')"
+        @keydown.escape.stop.prevent="resolveUnsaved('keep')">
+        <div class="modal" x-ref="unsavedDialog" role="alertdialog" aria-modal="true" aria-labelledby="unsaved-dialog-title"
+            aria-describedby="unsaved-dialog-body" @keydown.tab="trapModalFocus($event)">
+            <div class="modal-header">
+                <h2 id="unsaved-dialog-title">Save your changes?</h2>
+            </div>
+            <div class="modal-body">
+                <p id="unsaved-dialog-body"
+                    x-text="'You\'ve changed \u201c' + setlistTitle + '\u201d. If you don\'t save, your changes will be lost.'"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" data-initial-focus @click="resolveUnsaved('keep')">Keep editing</button>
+                <button class="btn btn-secondary btn-danger-text" @click="resolveUnsaved('discard')">Discard</button>
+                <button class="btn btn-primary" @click="resolveUnsaved('save')">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Songs to Setlist Modal -->
+    <div class="modal-backdrop" x-show="showAddSongsModal" x-cloak @click.self="showAddSongsModal = false"
+        @keydown.escape.stop.prevent="showAddSongsModal = false">
+        <div class="modal" x-ref="addSongsDialog" role="dialog" aria-modal="true"
+            aria-labelledby="add-songs-dialog-title" @keydown.tab="trapModalFocus($event)">
+            <div class="modal-header">
+                <h2 id="add-songs-dialog-title">Add Songs</h2>
+                <button class="btn btn-ghost btn-icon" @click="showAddSongsModal = false"
+                    aria-label="Close add songs dialog">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="search-input-wrapper" style="margin-bottom: var(--spacing-md);">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.35-4.35" />
+                    </svg>
+                    <input type="search" class="search-input" placeholder="Search songs to add..."
+                        x-model="addSongsSearch">
+                </div>
+                <template x-if="songs.length > 0">
+                    <div>
+                        <fieldset class="filter-chips" aria-label="Filter songs by content">
+                            <template x-for="option in contentFilterOptions" :key="option.key">
+                                <label class="filter-chip" :title="option.title">
+                                    <input type="checkbox" :checked="contentFilters[option.key]"
+                                        @change="setContentFilter(option.key, $event.target.checked)">
+                                    <svg class="filter-chip-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg>
+                                    <span class="filter-chip-glyph" x-html="option.icon"></span>
+                                    <span x-text="option.label"></span>
+                                </label>
+                            </template>
+                        </fieldset>
+                        <div class="filter-result" x-show="hasContentFilter">
+                            <span x-text="contentFilterSummary(addSongsFiltered.length, addSongsSearched.length)"></span>
+                            <button type="button" class="filter-clear" @click="clearContentFilters()">Clear filters</button>
+                        </div>
+                    </div>
+                </template>
+
+                <div class="list-container" style="max-height: 50vh; overflow-y: auto;">
+                    <template x-for="song in addSongsFiltered" :key="song.id">
+                        <div class="list-item" @click="toggleSongSelection(song.id)" style="cursor: pointer;">
+                            <button type="button" class="list-item-open" :aria-label="'Select song: ' + song.title"
+                                :aria-pressed="selectedSongIds.includes(song.id)"></button>
+                            <div class="list-item-icon song-content-icon"
+                                :class="selectedSongIds.includes(song.id) ? '' : songContentClass(song)"
+                                :style="selectedSongIds.includes(song.id) ? 'background: var(--color-accent);' : ''"
+                                role="img" :aria-label="songContentLabel(song)" :title="songContentLabel(song)">
+                                <svg x-show="selectedSongIds.includes(song.id)" viewBox="0 0 24 24" fill="none"
+                                    stroke="white" stroke-width="2" aria-hidden="true">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg>
+                                <span class="song-content-glyphs" x-show="!selectedSongIds.includes(song.id)"
+                                    x-html="songContentIcon(song)"></span>
+                            </div>
+                            <div class="list-item-content">
+                                <div class="list-item-title" x-text="song.title"></div>
+                                <div class="list-item-subtitle" x-text="song.artist || 'Unknown Artist'"></div>
+                            </div>
+                        </div>
+                    </template>
+
+                    <template x-if="addSongsFiltered.length === 0">
+                        <div class="empty-state">
+                            <p
+                                x-text="songs.length === 0 ? 'No songs in your library yet.' : hasContentFilter ? 'No songs match these filters.' : 'No songs match your search.'">
+                            </p>
+                            <button type="button" class="filter-clear" x-show="songs.length > 0 && hasContentFilter"
+                                @click="clearContentFilters()">Clear filters</button>
+                        </div>
+                    </template>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" @click="showAddSongsModal = false">Cancel</button>
+                <button class="btn btn-primary" @click="confirmAddSongs()">
+                    <span x-text="'Save (' + selectedSongIds.length + ')'"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="update-banner" x-show="updateAvailable" x-cloak role="status" data-testid="update-banner">
+        <span>Update available</span>
+        <button class="btn btn-primary" @click="applyUpdate()" data-testid="update-banner-btn">Reload to update</button>
+    </div>
+
+    <div class="toast-container">
+        <template x-for="toast in toasts" :key="toast.id">
+            <div class="toast" :class="toast.type" :role="toast.type === 'error' ? 'alert' : 'status'"
+                x-show="toast.visible" x-transition>
+                <span x-text="toast.message"></span>
+                <button class="btn btn-ghost" x-show="toast.action" x-text="toast.actionLabel"
+                    @click="toast.action()"></button>
+                <button class="btn btn-ghost btn-icon" @click="removeToast(toast.id)" style="margin-left: auto;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        style="width: 16px; height: 16px;">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+        </template>
+    </div>
+
+    <!-- The app code: built from src/ by `npm run build`. -->
+    <script src="./dist/app.js"></script>
+
+</body>
+
+</html>

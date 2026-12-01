@@ -1,0 +1,69 @@
+{
+  "name": "songbook-demo",
+  "durationSeconds": 55.1,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "marks": [
+    {
+      "label": "start",
+      "seconds": 0
+    },
+    {
+      "label": "poster",
+      "seconds": 14.71
+    },
+    {
+      "label": "end",
+      "seconds": 55.13
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.01,
+      "end": 3.21,
+      "text": "Songbook\nYour songs, chords and setlists in one place, even offline."
+    },
+    {
+      "start": 3.68,
+      "end": 7.9,
+      "text": "Start by importing your collection\nOr add songs one at a time. No account needed."
+    },
+    {
+      "start": 7.9,
+      "end": 12.22,
+      "text": "Find any song as you type"
+    },
+    {
+      "start": 12.23,
+      "end": 19.73,
+      "text": "Lyrics, chords and notes for every song\nSwitch between them with one tap."
+    },
+    {
+      "start": 19.73,
+      "end": 25.6,
+      "text": "Get to know your artists\nBios, plus every song you have by them."
+    },
+    {
+      "start": 25.61,
+      "end": 36.58,
+      "text": "Build setlists, then drag songs into order"
+    },
+    {
+      "start": 36.58,
+      "end": 44.94,
+      "text": "Perform mode: play straight through the set"
+    },
+    {
+      "start": 44.94,
+      "end": 50.92,
+      "text": "Light or dark, your choice"
+    },
+    {
+      "start": 50.93,
+      "end": 55.13,
+      "text": "Songbook\nWorks offline. Install it on your phone, tablet or laptop. Your data stays on your device.\nSongs & chords · Markdown notes · Setlists · Perform mode · Import & export"
+    }
+  ]
+}
