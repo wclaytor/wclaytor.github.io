@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "exam": {
+    "id": "demo-urban-beekeeping",
+    "title": "Urban Beekeeping Foundations",
+    "code": "UBF-101",
+    "description": "An invented practice exam for the Exam Prep demo. It covers how a honey bee colony works, how to inspect a hive, and how to care for bees through the year.",
+    "format": {
+      "questionCount": 40,
+      "timeLimitMinutes": 60,
+      "passPercent": 70
+    },
+    "categories": [
+      { "id": "colony", "name": "Colony biology", "weight": 40 },
+      { "id": "inspections", "name": "Hive inspections", "weight": 35 },
+      { "id": "seasons", "name": "Seasonal care", "weight": 25 }
+    ],
+    "questions": [
+      {
+        "id": "ubf-01",
+        "categoryId": "colony",
+        "type": "single",
+        "prompt": "Which bee in a honey bee colony lays the eggs?",
+        "options": [
+          { "id": "a", "text": "The queen" },
+          { "id": "b", "text": "A drone" },
+          { "id": "c", "text": "A forager" },
+          { "id": "d", "text": "A guard bee" }
+        ],
+        "answer": ["a"],
+        "explanation": "A colony normally has one queen, and she lays the eggs. Drones mate with queens, and workers do every other job."
+      },
+      {
+        "id": "ubf-02",
+        "categoryId": "colony",
+        "type": "single",
+        "prompt": "What are male honey bees called?",
+        "options": [
+          { "id": "a", "text": "Workers" },
+          { "id": "b", "text": "Scouts" },
+          { "id": "c", "text": "Drones" },
+          { "id": "d", "text": "Nurses" }
+        ],
+        "answer": ["c"],
+        "explanation": "Male honey bees are drones. All worker bees, including scouts and nurse bees, are female."
+      },
+      {
+        "id": "ubf-03",
+        "categoryId": "colony",
+        "type": "single",
+        "prompt": "About how long does a worker bee live in the busy summer months?",
+        "options": [
+          { "id": "a", "text": "Two days" },
+          { "id": "b", "text": "Five to six weeks" },
+          { "id": "c", "text": "One year" },
+          { "id": "d", "text": "Five years" }
+        ],
+        "answer": ["b"],
+        "explanation": "Summer workers wear themselves out foraging and live for around five to six weeks. Bees raised in autumn live much longer, to carry the colony through winter."
+      },
+      {
+        "id": "ubf-04",
+        "categoryId": "colony",
+        "type": "multiple",
+        "prompt": "Which two things do forager bees collect from flowers? (Choose two.)",
+        "options": [
+          { "id": "a", "text": "Nectar" },
+          { "id": "b", "text": "Beeswax" },
+          { "id": "c", "text": "Pollen" },
+          { "id": "d", "text": "Royal jelly" },
+          { "id": "e", "text": "Honey" }
+        ],
+        "answer": ["a", "c"],
+        "explanation": "Foragers bring back nectar, which the colony turns into honey, and pollen, which feeds the young. Bees make beeswax and royal jelly themselves."
+      },
+      {
+        "id": "ubf-05",
+        "categoryId": "colony",
+        "type": "single",
+        "prompt": "Where do worker bees make beeswax?",
+        "options": [
+          { "id": "a", "text": "They gather it from tree bark" },
+          { "id": "b", "text": "From glands on the underside of their abdomen" },
+          { "id": "c", "text": "The queen produces it for the colony" },
+          { "id": "d", "text": "It forms when honey dries out" }
+        ],
+        "answer": ["b"],
+        "explanation": "Young workers make small wax flakes from glands under their abdomen, then chew and shape them into comb."
+      },
+      {
+        "id": "ubf-06",
+        "categoryId": "inspections",
+        "type": "single",
+        "prompt": "Why do beekeepers puff a little smoke at the entrance before opening a hive?",
+        "options": [
+          { "id": "a", "text": "It keeps the brood warm" },
+          { "id": "b", "text": "It calms the bees and masks their alarm scent" },
+          { "id": "c", "text": "It clears pests out of the hive" },
+          { "id": "d", "text": "It helps the honey set" }
+        ],
+        "answer": ["b"],
+        "explanation": "Smoke masks the alarm scent that guard bees release, so the colony stays calmer while you work. Use only a little."
+      },
+      {
+        "id": "ubf-07",
+        "categoryId": "inspections",
+        "type": "single",
+        "prompt": "Which tool do beekeepers use to prise apart frames stuck together with propolis?",
+        "options": [
+          { "id": "a", "text": "A hive tool" },
+          { "id": "b", "text": "A bee brush" },
+          { "id": "c", "text": "A queen excluder" },
+          { "id": "d", "text": "A smoker" }
+        ],
+        "answer": ["a"],
+        "explanation": "A hive tool is a small flat metal lever. It loosens frames and boxes that the bees have glued together with propolis."
+      },
+      {
+        "id": "ubf-08",
+        "categoryId": "inspections",
+        "type": "single",
+        "prompt": "You spot fresh eggs during an inspection. What does that tell you?",
+        "options": [
+          { "id": "a", "text": "The honey is ready to harvest" },
+          { "id": "b", "text": "The colony is about to swarm" },
+          { "id": "c", "text": "A queen has been laying in the last few days" },
+          { "id": "d", "text": "The hive has no mites" }
+        ],
+        "answer": ["c"],
+        "explanation": "Eggs hatch after about three days, so fresh eggs show that a queen was laying very recently, even if you do not see her."
+      },
+      {
+        "id": "ubf-09",
+        "categoryId": "inspections",
+        "type": "single",
+        "prompt": "Several new queen cells hang from the bottom of the frames in late spring. What is the most likely reason?",
+        "options": [
+          { "id": "a", "text": "The colony is getting ready to swarm" },
+          { "id": "b", "text": "The colony has too much space" },
+          { "id": "c", "text": "The bees are storing extra honey" },
+          { "id": "d", "text": "The weather is turning cold" }
+        ],
+        "answer": ["a"],
+        "explanation": "Queen cells along the lower edges of frames are a classic sign of swarm preparation. Act quickly, for example by splitting the colony."
+      },
+      {
+        "id": "ubf-10",
+        "categoryId": "inspections",
+        "type": "single",
+        "prompt": "When is the best time to open a hive for an inspection?",
+        "options": [
+          { "id": "a", "text": "Early on a cold, wet morning" },
+          { "id": "b", "text": "On a warm, calm day around midday" },
+          { "id": "c", "text": "Late at night, when all the bees are home" },
+          { "id": "d", "text": "Just before a thunderstorm" }
+        ],
+        "answer": ["b"],
+        "explanation": "On a warm, calm day many foragers are out, the brood does not chill, and the colony is usually at its gentlest."
+      },
+      {
+        "id": "ubf-11",
+        "categoryId": "seasons",
+        "type": "single",
+        "prompt": "How can you tell that a frame of honey is ready to harvest?",
+        "options": [
+          { "id": "a", "text": "Most of the cells are capped with wax" },
+          { "id": "b", "text": "The cells are still open and runny" },
+          { "id": "c", "text": "The frame also holds plenty of brood" },
+          { "id": "d", "text": "The bees have left the frame empty" }
+        ],
+        "answer": ["a"],
+        "explanation": "Bees cap honey once they have dried it enough. Capped honey keeps well; uncapped honey may still hold too much water."
+      },
+      {
+        "id": "ubf-12",
+        "categoryId": "seasons",
+        "type": "single",
+        "prompt": "Why should you leave plenty of honey on the hive in autumn?",
+        "options": [
+          { "id": "a", "text": "It keeps the hive waterproof" },
+          { "id": "b", "text": "It is the colony's food for the winter" },
+          { "id": "c", "text": "It stops the queen from laying" },
+          { "id": "d", "text": "It attracts more bees in spring" }
+        ],
+        "answer": ["b"],
+        "explanation": "Bees cannot forage in cold weather. The honey they stored is what keeps the cluster fed and warm until spring."
+      },
+      {
+        "id": "ubf-13",
+        "categoryId": "seasons",
+        "type": "single",
+        "prompt": "What does a mouse guard do?",
+        "options": [
+          { "id": "a", "text": "It narrows the entrance so mice cannot get in over winter" },
+          { "id": "b", "text": "It catches mice that are already inside the hive" },
+          { "id": "c", "text": "It stops bees from leaving in cold weather" },
+          { "id": "d", "text": "It keeps the hive roof in place" }
+        ],
+        "answer": ["a"],
+        "explanation": "A mouse guard is a strip with bee-sized holes. Bees can still come and go, but mice cannot move in for the winter."
+      },
+      {
+        "id": "ubf-14",
+        "categoryId": "seasons",
+        "type": "single",
+        "prompt": "What is varroa?",
+        "options": [
+          { "id": "a", "text": "A type of nectar plant" },
+          { "id": "b", "text": "A calm breed of honey bee" },
+          { "id": "c", "text": "A parasitic mite that weakens bees" },
+          { "id": "d", "text": "A tool for checking frames" }
+        ],
+        "answer": ["c"],
+        "explanation": "Varroa mites feed on bees and spread viruses. Most beekeepers check mite levels through the year and treat when needed."
+      },
+      {
+        "id": "ubf-15",
+        "categoryId": "seasons",
+        "type": "single",
+        "prompt": "A strong colony is running out of room in spring. What should you do?",
+        "options": [
+          { "id": "a", "text": "Close the entrance for a week" },
+          { "id": "b", "text": "Add another box to give the bees space" },
+          { "id": "c", "text": "Remove the queen" },
+          { "id": "d", "text": "Stop inspecting until summer" }
+        ],
+        "answer": ["b"],
+        "explanation": "Adding a box in good time gives the colony room to grow and store nectar, and makes swarming less likely."
+      }
+    ]
+  }
+}

@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Exam Prep PWA">
+  <title>Exam Prep PWA</title>
+  
+  <!-- Bootstrap Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  
+  <!-- Theme Initialization - Prevent FOUC -->
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  
+  <style>
+    /* CSS Variables for Theme */
+    :root {
+      /* Light theme colors */
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8f9fa;
+      --bg-code: #f5f5f5;
+      --text-primary: #1a202c;
+      --text-secondary: #4a5568;
+      --text-muted: #718096;
+      --border-color: #e2e8f0;
+      --link-color: #3b82f6;
+      --link-hover: #2563eb;
+      --shadow: rgba(0, 0, 0, 0.1);
+      --code-text: #d63384;
+      --blockquote-border: #3b82f6;
+      --blockquote-bg: #eff6ff;
+      --table-header-bg: #f1f5f9;
+      --highlight-bg: #fef3c7;
+    }
+    
+    [data-theme="dark"] {
+      /* Dark theme colors */
+      --bg-primary: #1a202c;
+      --bg-secondary: #2d3748;
+      --bg-code: #2d3748;
+      --text-primary: #f7fafc;
+      --text-secondary: #e2e8f0;
+      --text-muted: #a0aec0;
+      --border-color: #4a5568;
+      --link-color: #60a5fa;
+      --link-hover: #93c5fd;
+      --shadow: rgba(0, 0, 0, 0.3);
+      --code-text: #f687b3;
+      --blockquote-border: #60a5fa;
+      --blockquote-bg: #1e3a5f;
+      --table-header-bg: #374151;
+      --highlight-bg: #7c2d12;
+    }
+    
+    /* Prevent FOUC */
+    [x-cloak] { display: none !important; }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background-color: var(--bg-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+    
+    /* Header Styling */
+    header {
+      background-color: var(--bg-primary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 4px var(--shadow);
+    }
+    
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .header-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    /* Theme Toggle Button */
+    .theme-toggle {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      border-radius: 0.375rem;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      font-size: 1.25rem;
+    }
+    
+    .theme-toggle:hover {
+      background-color: var(--bg-secondary);
+    }
+    
+    .theme-toggle:active {
+      transform: scale(0.95);
+    }
+    
+    .theme-toggle i {
+      transition: transform 0.3s ease;
+    }
+    
+    /* Main Content Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    
+    @media (max-width: 768px) {
+      .container {
+        padding: 1rem;
+      }
+    }
+    
+    /* Content Styling */
+    .content {
+      background-color: var(--bg-primary);
+      border-radius: 0.5rem;
+      padding: 2rem;
+      box-shadow: 0 1px 3px var(--shadow);
+    }
+    
+    @media (max-width: 768px) {
+      .content {
+        padding: 1.5rem;
+      }
+    }
+    
+    /* Typography */
+    h1, h2, h3, h4, h5, h6 {
+      color: var(--text-primary);
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    
+    h1 { font-size: 2.5rem; margin-top: 0; }
+    h2 { font-size: 2rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; }
+    h3 { font-size: 1.5rem; }
+    h4 { font-size: 1.25rem; }
+    h5 { font-size: 1.125rem; }
+    h6 { font-size: 1rem; }
+    
+    @media (max-width: 768px) {
+      h1 { font-size: 2rem; }
+      h2 { font-size: 1.75rem; }
+      h3 { font-size: 1.375rem; }
+    }
+    
+    p {
+      margin-bottom: 1rem;
+      color: var(--text-secondary);
+    }
+    
+    /* Links */
+    a {
+      color: var(--link-color);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    
+    a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+    
+    /* Lists */
+    ul, ol {
+      margin-bottom: 1rem;
+      padding-left: 2rem;
+      color: var(--text-secondary);
+    }
+    
+    li {
+      margin-bottom: 0.5rem;
+    }
+    
+    ul ul, ol ol, ul ol, ol ul {
+      margin-top: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    /* Code */
+    code {
+      background-color: var(--bg-code);
+      color: var(--code-text);
+      padding: 0.2rem 0.4rem;
+      border-radius: 0.25rem;
+      font-family: 'Monaco', 'Courier New', monospace;
+      font-size: 0.875rem;
+    }
+    
+    pre {
+      background-color: var(--bg-code);
+      border: 1px solid var(--border-color);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      overflow-x: auto;
+      margin-bottom: 1rem;
+    }
+    
+    pre code {
+      background: none;
+      padding: 0;
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+    
+    /* Blockquotes */
+    blockquote {
+      border-left: 4px solid var(--blockquote-border);
+      background-color: var(--blockquote-bg);
+      padding: 1rem 1.5rem;
+      margin: 1rem 0;
+      border-radius: 0.25rem;
+    }
+    
+    blockquote p {
+      margin-bottom: 0;
+      color: var(--text-primary);
+    }
+    
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+      overflow-x: auto;
+      display: block;
+    }
+    
+    @media (min-width: 768px) {
+      table {
+        display: table;
+      }
+    }
+    
+    thead {
+      background-color: var(--table-header-bg);
+    }
+    
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    th {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    td {
+      color: var(--text-secondary);
+    }
+    
+    tr:hover {
+      background-color: var(--bg-secondary);
+    }
+    
+    /* Horizontal Rule */
+    hr {
+      border: none;
+      border-top: 2px solid var(--border-color);
+      margin: 2rem 0;
+    }
+    
+    /* Images */
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 0.5rem;
+      margin: 1rem 0;
+    }
+    
+    /* Strong and Emphasis */
+    strong {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    em {
+      font-style: italic;
+    }
+    
+    /* Smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Respect reduced motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    
+    /* Print styles */
+    @media print {
+      body {
+        background: white;
+        color: black;
+      }
+      
+      header {
+        position: static;
+        box-shadow: none;
+      }
+      
+      .theme-toggle {
+        display: none;
+      }
+      
+      a {
+        color: #0066cc;
+        text-decoration: underline;
+      }
+      
+      pre, blockquote {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header with Theme Toggle -->
+  <header>
+    <div class="header-content">
+      <h1 class="header-title">Exam Prep PWA</h1>
+      <button 
+        class="theme-toggle" 
+        onclick="toggleTheme()"
+        aria-label="Toggle theme"
+        title="Toggle light/dark theme">
+        <i class="bi bi-sun-fill" id="theme-icon-light" style="display: none;"></i>
+        <i class="bi bi-moon-stars-fill" id="theme-icon-dark" style="display: none;"></i>
+      </button>
+    </div>
+  </header>
+  
+  <!-- Main Content -->
+  <div class="container">
+    <div class="content">
+      <h1 id="exam-prep-pwa">Exam Prep PWA</h1>
+<p>A progressive web app (PWA) for taking practice exams. Import an exam as a JSON file, take timed or untimed tests, and review your results. Everything runs in your browser, and your data stays on your device.</p>
+<p>Live site: <a href="https://wclaytor.github.io/projects/exam-prep-pwa/index.html">https://wclaytor.github.io/projects/exam-prep-pwa/index.html</a></p>
+<h2 id="see-it-in-action">See it in action</h2>
+<p>This 54-second demo shows you how to import an exam, build a short custom test, take it, review your mistakes and save the result.</p>
+<p><img alt="Exam Prep demo: import an exam, take a custom test, review answers and save the result" src="docs/demo/exam-prep-demo.gif" /></p>
+<ul>
+<li>Watch the full-quality video: <a href="docs/demo/exam-prep-demo.mp4">docs/demo/exam-prep-demo.mp4</a> (no sound; captions are on screen and in <a href="docs/demo/exam-prep-demo.vtt">exam-prep-demo.vtt</a>).</li>
+<li>All the exams and results in the demo are invented.</li>
+<li>To see what each scene shows, or to re-record the demo after the app changes, read <a href="docs/demo/README.md">docs/demo/README.md</a>.</li>
+</ul>
+<blockquote>
+<p><strong>Status:</strong> in development (issue #1), version 0.1.0. The commands and the file list below were checked against a real build on 2026-11-15. The plan is in <code>.github/issues/issue-0001/exam-prep-pwa-ticket/implementation-plan-v2.md</code>.</p>
+</blockquote>
+<h2 id="your-data">Your data</h2>
+<ul>
+<li>Your exams and results are saved only in your browser on your device. Nothing is uploaded or synced, and nothing is stored on GitHub.</li>
+<li>Each browser and device has its own separate library.</li>
+<li>To move your data to another device, use <strong>Export library</strong> to download a JSON file, then import that file on the other device. The export file is also your backup.</li>
+</ul>
+<h2 id="build-and-test-locally">Build and test locally</h2>
+<p>The project is set up for a VS Code Dev Container, which has Node.js, npm and the Playwright browsers. Run these commands in the container's terminal:</p>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>install
+npm<span class="w"> </span>run<span class="w"> </span>build:watch<span class="w">    </span><span class="c1"># builds the app into dist/ and rebuilds it every time you save</span>
+</code></pre></div>
+
+<p>In a second terminal:</p>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>run<span class="w"> </span>preview<span class="w">        </span><span class="c1"># serves dist/ at http://localhost:4173</span>
+</code></pre></div>
+
+<p>Open <a href="http://localhost:4173">http://localhost:4173</a> in the browser on your computer. VS Code forwards port 4173 from the container, so the address works on the host. Every feature works there, including installing, offline use and updates.</p>
+<p>After each rebuild, the open page offers an update when you switch back to its tab (or within an hour). Select <strong>Reload</strong> to load the new build.</p>
+<p>You can also open <code>dist/index.html</code> straight from disk, using the repo folder's path on your computer. Installing, offline use and updates are switched off that way, because browsers only allow them on HTTPS or <code>localhost</code>. If your saved data doesn't stay after a reload when opened from disk, use the local server instead.</p>
+<p>Do not open the <code>index.html</code> in the repo root. It loads the TypeScript source, which only works through the build.</p>
+<h2 id="deploy-to-github-pages">Deploy to GitHub Pages</h2>
+<p>The app is hosted in the <code>projects/exam-prep-pwa/</code> folder of the portfolio site repo. There is no build step on the portfolio side: you build here and copy the files across.</p>
+<ol>
+<li>Set the new version. Every deploy needs a new version, which appears next to the app name.</li>
+</ol>
+<p><code>bash
+   npm version patch --no-git-tag-version   # or minor or major</code></p>
+<p>This changes only <code>package.json</code>; commit it yourself. Versions are <code>0.x.y</code> while the app is in development, and the first public release is <code>1.0.0</code>.<br />
+2. Build and check the output:</p>
+<p><code>bash
+   npm run build
+   npm run check:build</code></p>
+<ol start="3">
+<li>In the portfolio repo, delete everything in <code>projects/exam-prep-pwa/</code>. This stops old files from building up, because the asset file names change with every build.</li>
+<li>Copy <strong>everything inside <code>dist/</code></strong> into <code>projects/exam-prep-pwa/</code>, keeping the folder structure.</li>
+<li>Commit and push the portfolio repo. Installed copies of the app offer the update the next time they are opened or brought back to the foreground.</li>
+</ol>
+<h3 id="files-to-copy">Files to copy</h3>
+<p>All of these come from <code>dist/</code> (16 files). <code>&lt;hash&gt;</code> is a code that changes with each build.</p>
+<table>
+<thead>
+<tr>
+<th>File or folder</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>index.html</code></td>
+<td>The app page</td>
+</tr>
+<tr>
+<td><code>assets/index-&lt;hash&gt;.js</code></td>
+<td>All the app's code, in one file</td>
+</tr>
+<tr>
+<td><code>assets/style-&lt;hash&gt;.css</code></td>
+<td>All the app's styles</td>
+</tr>
+<tr>
+<td><code>sw.js</code></td>
+<td>The service worker, which handles offline use and updates. It must sit in the app folder, next to <code>index.html</code></td>
+</tr>
+<tr>
+<td><code>manifest.webmanifest</code></td>
+<td>The app's name, colours and icons, used when it is installed</td>
+</tr>
+<tr>
+<td><code>icons/</code></td>
+<td>App icons: <code>icon-192.png</code>, <code>icon-512.png</code>, <code>icon-maskable-512.png</code>, <code>apple-touch-icon.png</code> and <code>icon.svg</code></td>
+</tr>
+<tr>
+<td><code>fonts/</code></td>
+<td>IBM Plex Sans and IBM Plex Mono font files (five <code>.woff2</code> files) and their licence, <code>OFL.txt</code></td>
+</tr>
+</tbody>
+</table>
+<p>Copy nothing else. In particular, don't copy <code>node_modules/</code>, <code>src/</code> or the repo-root <code>index.html</code>.</p>
+<h2 id="development">Development</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>npm run dev</code></td>
+<td>Starts the Vite development server</td>
+</tr>
+<tr>
+<td><code>npm run preview</code></td>
+<td>Serves the built app in <code>dist/</code> at <a href="http://localhost:4173">http://localhost:4173</a> for testing</td>
+</tr>
+<tr>
+<td><code>npm run typecheck</code></td>
+<td>Checks the TypeScript types</td>
+</tr>
+<tr>
+<td><code>npm test</code></td>
+<td>Runs the unit tests (Vitest)</td>
+</tr>
+<tr>
+<td><code>npm run test:coverage</code></td>
+<td>Runs the unit tests and checks coverage</td>
+</tr>
+<tr>
+<td><code>npm run e2e</code></td>
+<td>Runs the end-to-end tests (Playwright). In the dev container, run one project at a time with one worker, for example <code>npm run e2e -- --project=tablet-landscape --workers=1</code>, or the container can run out of memory</td>
+</tr>
+<tr>
+<td><code>npm run e2e:a11y</code></td>
+<td>Runs the accessibility tests (Axe)</td>
+</tr>
+<tr>
+<td><code>npm run e2e:lighthouse</code></td>
+<td>Runs the Lighthouse performance checks</td>
+</tr>
+<tr>
+<td><code>npm run check:deps</code></td>
+<td>Fails if the app has runtime dependencies</td>
+</tr>
+<tr>
+<td><code>npm run check:build</code></td>
+<td>Fails if the built files would not work on GitHub Pages or from disk</td>
+</tr>
+<tr>
+<td><code>node scripts/build/render-icons.mjs</code></td>
+<td>Renders the app icon PNGs in <code>public/icons/</code> from the SVGs in <code>design/icon/</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="quality">Quality</h2>
+<p>The requirements traceability matrix is in <code>docs/qa/rtm/rtm.csv</code>. To regenerate its HTML and Markdown reports:</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>--directory<span class="w"> </span>./scripts/qa/rtm-generate-report<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>rtm-generate-report<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/docs/qa/rtm/rtm.csv"</span>
+</code></pre></div>
+    </div>
+  </div>
+  
+  <!-- Theme Toggle Script -->
+  <script>
+    // Initialize theme icons on page load
+    function updateThemeIcon() {
+      const theme = document.documentElement.getAttribute('data-theme');
+      const lightIcon = document.getElementById('theme-icon-light');
+      const darkIcon = document.getElementById('theme-icon-dark');
+      
+      if (theme === 'dark') {
+        lightIcon.style.display = 'block';
+        darkIcon.style.display = 'none';
+      } else {
+        lightIcon.style.display = 'none';
+        darkIcon.style.display = 'block';
+      }
+    }
+    
+    // Toggle theme function
+    function toggleTheme() {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateThemeIcon();
+    }
+    
+    // Update icon on load
+    updateThemeIcon();
+    
+    // Listen for system theme changes
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      if (!localStorage.getItem('theme')) {
+        const newTheme = e.matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', newTheme);
+        updateThemeIcon();
+      }
+    });
+  </script>
+</body>
+</html>

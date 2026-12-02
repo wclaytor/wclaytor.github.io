@@ -1,0 +1,620 @@
+{
+  "app": "exam-prep-pwa",
+  "exportVersion": 1,
+  "exportedAt": "2026-11-28T10:00:00.000Z",
+  "appVersion": "0.1.0",
+  "exams": [
+    {
+      "id": "demo-home-espresso",
+      "title": "Home Espresso Fundamentals",
+      "code": "HEF-110",
+      "description": "An invented practice exam for the Exam Prep demo, about making espresso at home.",
+      "format": {
+        "questionCount": 30,
+        "timeLimitMinutes": 45,
+        "passPercent": 75
+      },
+      "categories": [
+        {
+          "id": "grind",
+          "name": "Grinding and dosing",
+          "weight": 40
+        },
+        {
+          "id": "extract",
+          "name": "Extraction",
+          "weight": 35
+        },
+        {
+          "id": "milk",
+          "name": "Milk and steaming",
+          "weight": 25
+        }
+      ],
+      "questions": [
+        {
+          "id": "hef-01",
+          "categoryId": "grind",
+          "type": "single",
+          "prompt": "Your shot runs very fast and tastes sour. What should you change first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Grind finer"
+            },
+            {
+              "id": "b",
+              "text": "Grind coarser"
+            },
+            {
+              "id": "c",
+              "text": "Use colder water"
+            },
+            {
+              "id": "d",
+              "text": "Use less pressure"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "A finer grind slows the flow, so the water extracts more flavour."
+        },
+        {
+          "id": "hef-02",
+          "categoryId": "grind",
+          "type": "single",
+          "prompt": "Why weigh the coffee dose instead of using a scoop?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Scales are quieter"
+            },
+            {
+              "id": "b",
+              "text": "Weight gives a repeatable dose"
+            },
+            {
+              "id": "c",
+              "text": "Scoops change the flavour"
+            },
+            {
+              "id": "d",
+              "text": "It makes the grind finer"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "Beans vary in size and density, so weighing gives the same dose every time."
+        },
+        {
+          "id": "hef-03",
+          "categoryId": "extract",
+          "type": "single",
+          "prompt": "Roughly how long does a typical espresso shot take to pour?",
+          "options": [
+            {
+              "id": "a",
+              "text": "5 seconds"
+            },
+            {
+              "id": "b",
+              "text": "25 to 30 seconds"
+            },
+            {
+              "id": "c",
+              "text": "2 minutes"
+            },
+            {
+              "id": "d",
+              "text": "5 minutes"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "Most recipes aim for about 25 to 30 seconds, then adjust to taste."
+        },
+        {
+          "id": "hef-04",
+          "categoryId": "extract",
+          "type": "single",
+          "prompt": "What does \"channelling\" mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Water finds a weak path through the puck"
+            },
+            {
+              "id": "b",
+              "text": "Steam escapes from the wand"
+            },
+            {
+              "id": "c",
+              "text": "Coffee drips from both spouts"
+            },
+            {
+              "id": "d",
+              "text": "Milk separates in the jug"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "Water rushes through cracks in the puck, so parts of the coffee are under-extracted."
+        },
+        {
+          "id": "hef-05",
+          "categoryId": "milk",
+          "type": "single",
+          "prompt": "Where should the steam wand tip sit when you start stretching milk?",
+          "options": [
+            {
+              "id": "a",
+              "text": "At the bottom of the jug"
+            },
+            {
+              "id": "b",
+              "text": "Just below the surface"
+            },
+            {
+              "id": "c",
+              "text": "Above the milk"
+            },
+            {
+              "id": "d",
+              "text": "Against the side, deep down"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "Just below the surface lets the wand draw in a little air to make foam."
+        },
+        {
+          "id": "hef-06",
+          "categoryId": "milk",
+          "type": "single",
+          "prompt": "Why tap and swirl the jug after steaming?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To cool the milk"
+            },
+            {
+              "id": "b",
+              "text": "To break large bubbles and keep the texture smooth"
+            },
+            {
+              "id": "c",
+              "text": "To add sweetness"
+            },
+            {
+              "id": "d",
+              "text": "To clean the wand"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "Tapping pops big bubbles and swirling keeps the foam and milk mixed."
+        }
+      ]
+    },
+    {
+      "id": "demo-night-sky",
+      "title": "Night Sky Navigation",
+      "code": "NSN-200",
+      "description": "An invented practice exam for the Exam Prep demo, about finding your way by the stars.",
+      "format": {
+        "questionCount": 25,
+        "timeLimitMinutes": 30,
+        "passPercent": 70
+      },
+      "categories": [
+        {
+          "id": "stars",
+          "name": "Stars and constellations",
+          "weight": 60
+        },
+        {
+          "id": "kit",
+          "name": "Tools and planning",
+          "weight": 40
+        }
+      ],
+      "questions": [
+        {
+          "id": "nsn-01",
+          "categoryId": "stars",
+          "type": "single",
+          "prompt": "In the northern hemisphere, which star stays almost still while others turn around it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Polaris"
+            },
+            {
+              "id": "b",
+              "text": "Sirius"
+            },
+            {
+              "id": "c",
+              "text": "Vega"
+            },
+            {
+              "id": "d",
+              "text": "Betelgeuse"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "Polaris sits very close to the north celestial pole."
+        },
+        {
+          "id": "nsn-02",
+          "categoryId": "stars",
+          "type": "single",
+          "prompt": "Which way do the stars appear to move across the sky during the night?",
+          "options": [
+            {
+              "id": "a",
+              "text": "From west to east"
+            },
+            {
+              "id": "b",
+              "text": "From east to west"
+            },
+            {
+              "id": "c",
+              "text": "Straight up"
+            },
+            {
+              "id": "d",
+              "text": "They do not move"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "Earth turns from west to east, so the stars appear to move from east to west."
+        },
+        {
+          "id": "nsn-03",
+          "categoryId": "stars",
+          "type": "single",
+          "prompt": "Why do your eyes need time outdoors before faint stars appear?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They adapt to the dark"
+            },
+            {
+              "id": "b",
+              "text": "The stars warm up"
+            },
+            {
+              "id": "c",
+              "text": "The air clears"
+            },
+            {
+              "id": "d",
+              "text": "The Moon sets"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation": "Eyes take around 20 minutes to adapt fully to the dark."
+        },
+        {
+          "id": "nsn-04",
+          "categoryId": "kit",
+          "type": "single",
+          "prompt": "Why use a red torch when stargazing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is brighter"
+            },
+            {
+              "id": "b",
+              "text": "It protects your night vision"
+            },
+            {
+              "id": "c",
+              "text": "It shows more stars"
+            },
+            {
+              "id": "d",
+              "text": "It keeps insects away"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "Dim red light disturbs dark-adapted eyes far less than white light."
+        },
+        {
+          "id": "nsn-05",
+          "categoryId": "kit",
+          "type": "single",
+          "prompt": "What does a planisphere show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Tomorrow's weather"
+            },
+            {
+              "id": "b",
+              "text": "Which stars are visible at a chosen date and time"
+            },
+            {
+              "id": "c",
+              "text": "The phases of the Moon only"
+            },
+            {
+              "id": "d",
+              "text": "Your exact position"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation": "You turn the dial to the date and time to see which stars are up."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "demo-result-1",
+      "examId": "demo-home-espresso",
+      "takenAt": "2026-11-18T19:05:00.000Z",
+      "config": {
+        "mode": "custom",
+        "questionCount": 6,
+        "timeLimitMinutes": 9,
+        "categoryIds": [
+          "grind",
+          "extract",
+          "milk"
+        ]
+      },
+      "durationSeconds": 412,
+      "correct": 4,
+      "total": 6,
+      "percent": 67,
+      "passed": false,
+      "byCategory": [
+        {
+          "categoryId": "grind",
+          "correct": 1,
+          "total": 2
+        },
+        {
+          "categoryId": "extract",
+          "correct": 1,
+          "total": 2
+        },
+        {
+          "categoryId": "milk",
+          "correct": 2,
+          "total": 2
+        }
+      ],
+      "answers": [
+        {
+          "questionId": "hef-01",
+          "selected": [
+            "a"
+          ],
+          "correct": true,
+          "flagged": false
+        },
+        {
+          "questionId": "hef-02",
+          "selected": [
+            "d"
+          ],
+          "correct": false,
+          "flagged": false
+        },
+        {
+          "questionId": "hef-03",
+          "selected": [
+            "b"
+          ],
+          "correct": true,
+          "flagged": false
+        },
+        {
+          "questionId": "hef-04",
+          "selected": [
+            "d"
+          ],
+          "correct": false,
+          "flagged": false
+        },
+        {
+          "questionId": "hef-05",
+          "selected": [
+            "b"
+          ],
+          "correct": true,
+          "flagged": false
+        },
+        {
+          "questionId": "hef-06",
+          "selected": [
+            "b"
+          ],
+          "correct": true,
+          "flagged": false
+        }
+      ]
+    },
+    {
+      "id": "demo-result-2",
+      "examId": "demo-home-espresso",
+      "takenAt": "2026-11-24T18:40:00.000Z",
+      "config": {
+        "mode": "custom",
+        "questionCount": 6,
+        "timeLimitMinutes": 9,
+        "categoryIds": [
+          "grind",
+          "extract",
+          "milk"
+        ]
+      },
+      "durationSeconds": 355,
+      "correct": 5,
+      "total": 6,
+      "percent": 83,
+      "passed": true,
+      "byCategory": [
+        {
+          "categoryId": "grind",
+          "correct": 2,
+          "total": 2
+        },
+        {
+          "categoryId": "extract",
+          "correct": 1,
+          "total": 2
+        },
+        {
+          "categoryId": "milk",
+          "correct": 2,
+          "total": 2
+        }
+      ],
+      "answers": [
+        {
+          "questionId": "hef-01",
+          "selected": [
+            "a"
+          ],
+          "correct": true,
+          "flagged": false
+        },
+        {
+          "questionId": "hef-02",
+          "selected": [
+            "b"
+          ],
+          "correct": true,
+          "flagged": false
+        },
+        {
+          "questionId": "hef-03",
+          "selected": [
+            "b"
+          ],
+          "correct": true,
+          "flagged": false
+        },
+        {
+          "questionId": "hef-04",
+          "selected": [
+            "d"
+          ],
+          "correct": false,
+          "flagged": true
+        },
+        {
+          "questionId": "hef-05",
+          "selected": [
+            "b"
+          ],
+          "correct": true,
+          "flagged": false
+        },
+        {
+          "questionId": "hef-06",
+          "selected": [
+            "b"
+          ],
+          "correct": true,
+          "flagged": false
+        }
+      ]
+    },
+    {
+      "id": "demo-result-3",
+      "examId": "demo-night-sky",
+      "takenAt": "2026-11-26T21:15:00.000Z",
+      "config": {
+        "mode": "custom",
+        "questionCount": 5,
+        "timeLimitMinutes": null,
+        "categoryIds": [
+          "stars",
+          "kit"
+        ]
+      },
+      "durationSeconds": 268,
+      "correct": 3,
+      "total": 5,
+      "percent": 60,
+      "passed": false,
+      "byCategory": [
+        {
+          "categoryId": "stars",
+          "correct": 2,
+          "total": 3
+        },
+        {
+          "categoryId": "kit",
+          "correct": 1,
+          "total": 2
+        }
+      ],
+      "answers": [
+        {
+          "questionId": "nsn-01",
+          "selected": [
+            "a"
+          ],
+          "correct": true,
+          "flagged": false
+        },
+        {
+          "questionId": "nsn-02",
+          "selected": [
+            "b"
+          ],
+          "correct": true,
+          "flagged": false
+        },
+        {
+          "questionId": "nsn-03",
+          "selected": [
+            "d"
+          ],
+          "correct": false,
+          "flagged": false
+        },
+        {
+          "questionId": "nsn-04",
+          "selected": [
+            "b"
+          ],
+          "correct": true,
+          "flagged": false
+        },
+        {
+          "questionId": "nsn-05",
+          "selected": [
+            "d"
+          ],
+          "correct": false,
+          "flagged": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "name": "alpine-resume-demo",
+  "durationSeconds": 47.23,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "marks": [
+    {
+      "label": "start",
+      "seconds": 0
+    },
+    {
+      "label": "poster",
+      "seconds": 21.36
+    },
+    {
+      "label": "end",
+      "seconds": 47.24
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.01,
+      "end": 3.62,
+      "text": "Alpine Resume\nTurn a Markdown resume into a polished web app."
+    },
+    {
+      "start": 4.08,
+      "end": 8.59,
+      "text": "Start with a plain Markdown file\nNo account and no server: just choose your .md file"
+    },
+    {
+      "start": 8.59,
+      "end": 17.17,
+      "text": "It becomes a clean, readable resume\nHeadings, roles and lists are styled for you"
+    },
+    {
+      "start": 17.18,
+      "end": 24.82,
+      "text": "Find any skill or role as you type\nEvery match is highlighted and counted"
+    },
+    {
+      "start": 24.82,
+      "end": 30.33,
+      "text": "Jump straight to any section\nThe menu lists every heading in your resume"
+    },
+    {
+      "start": 31.76,
+      "end": 36.38,
+      "text": "Light or dark: your choice\nThe theme is remembered for next time"
+    },
+    {
+      "start": 36.38,
+      "end": 42.23,
+      "text": "Share it as a PDF or a single web page\nPrint to PDF, or download a standalone HTML copy"
+    },
+    {
+      "start": 42.24,
+      "end": 47.24,
+      "text": "Alpine Resume\nYour resume, online and installable. Works offline too.\nMarkdown in · Search · Section menu · Dark mode · PDF & HTML export · Offline PWA"
+    }
+  ]
+}
