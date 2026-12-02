@@ -1,0 +1,69 @@
+{
+  "name": "exam-prep-demo",
+  "durationSeconds": 54.4,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "marks": [
+    {
+      "label": "start",
+      "seconds": 0
+    },
+    {
+      "label": "poster",
+      "seconds": 38.13
+    },
+    {
+      "label": "end",
+      "seconds": 54.4
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.01,
+      "end": 3.01,
+      "text": "Exam Prep\nPractise for any exam, right in your browser."
+    },
+    {
+      "start": 3.47,
+      "end": 7.82,
+      "text": "Bring any exam as a JSON file\nYour library keeps every exam and result"
+    },
+    {
+      "start": 7.82,
+      "end": 11.89,
+      "text": "See the format and blueprint at a glance"
+    },
+    {
+      "start": 11.89,
+      "end": 20.41,
+      "text": "Build a custom test in seconds\nPick the length, timer and categories"
+    },
+    {
+      "start": 20.42,
+      "end": 33.86,
+      "text": "Answer, flag and move on\nThe navigator shows where you are"
+    },
+    {
+      "start": 36.4,
+      "end": 40.13,
+      "text": "See your score by category\nAgainst the pass mark"
+    },
+    {
+      "start": 40.13,
+      "end": 45.96,
+      "text": "Learn from every mistake\nEach question explains the right answer"
+    },
+    {
+      "start": 45.96,
+      "end": 50.39,
+      "text": "Save results and track your progress"
+    },
+    {
+      "start": 50.4,
+      "end": 54.4,
+      "text": "Exam Prep\nWorks offline, and your data stays on your device.\nImport any exam · Custom tests · Answer review · Saved results · Installable app"
+    }
+  ]
+}

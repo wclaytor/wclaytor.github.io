@@ -1,0 +1,64 @@
+{
+  "name": "presentation-viewer-demo",
+  "durationSeconds": 46.27,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "marks": [
+    {
+      "label": "start",
+      "seconds": 0
+    },
+    {
+      "label": "poster",
+      "seconds": 14.49
+    },
+    {
+      "label": "end",
+      "seconds": 46.27
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.01,
+      "end": 3.21,
+      "text": "📊 Presentation Viewer\nTurn a Markdown file into polished slides."
+    },
+    {
+      "start": 3.69,
+      "end": 6.87,
+      "text": "Start with a plain Markdown file\nClick to upload, or drag and drop it here"
+    },
+    {
+      "start": 6.87,
+      "end": 17.86,
+      "text": "Every --- in your file becomes a slide\nHeadings, lists and emoji just work"
+    },
+    {
+      "start": 17.87,
+      "end": 25.39,
+      "text": "Present with the arrow keys\nCode blocks and quotes are styled for you"
+    },
+    {
+      "start": 25.4,
+      "end": 30.01,
+      "text": "Press ? to see every shortcut"
+    },
+    {
+      "start": 30.01,
+      "end": 37.23,
+      "text": "Switch to light or dark to suit the room"
+    },
+    {
+      "start": 37.23,
+      "end": 41.74,
+      "text": "Jump to the last slide with End\nThe progress bar shows how far along you are"
+    },
+    {
+      "start": 41.77,
+      "end": 46.27,
+      "text": "📊 Presentation Viewer\nWrite in Markdown. Present anywhere.\nMarkdown in, slides out · Keyboard friendly · Light & dark themes · Runs in your browser · Export to PowerPoint"
+    }
+  ]
+}
