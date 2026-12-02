@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="🎵 Songbook PWA">
+  <title>🎵 Songbook PWA</title>
+  
+  <!-- Bootstrap Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  
+  <!-- Theme Initialization - Prevent FOUC -->
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  
+  <style>
+    /* CSS Variables for Theme */
+    :root {
+      /* Light theme colors */
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8f9fa;
+      --bg-code: #f5f5f5;
+      --text-primary: #1a202c;
+      --text-secondary: #4a5568;
+      --text-muted: #718096;
+      --border-color: #e2e8f0;
+      --link-color: #3b82f6;
+      --link-hover: #2563eb;
+      --shadow: rgba(0, 0, 0, 0.1);
+      --code-text: #d63384;
+      --blockquote-border: #3b82f6;
+      --blockquote-bg: #eff6ff;
+      --table-header-bg: #f1f5f9;
+      --highlight-bg: #fef3c7;
+    }
+    
+    [data-theme="dark"] {
+      /* Dark theme colors */
+      --bg-primary: #1a202c;
+      --bg-secondary: #2d3748;
+      --bg-code: #2d3748;
+      --text-primary: #f7fafc;
+      --text-secondary: #e2e8f0;
+      --text-muted: #a0aec0;
+      --border-color: #4a5568;
+      --link-color: #60a5fa;
+      --link-hover: #93c5fd;
+      --shadow: rgba(0, 0, 0, 0.3);
+      --code-text: #f687b3;
+      --blockquote-border: #60a5fa;
+      --blockquote-bg: #1e3a5f;
+      --table-header-bg: #374151;
+      --highlight-bg: #7c2d12;
+    }
+    
+    /* Prevent FOUC */
+    [x-cloak] { display: none !important; }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background-color: var(--bg-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+    
+    /* Header Styling */
+    header {
+      background-color: var(--bg-primary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 4px var(--shadow);
+    }
+    
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .header-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    /* Theme Toggle Button */
+    .theme-toggle {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      border-radius: 0.375rem;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      font-size: 1.25rem;
+    }
+    
+    .theme-toggle:hover {
+      background-color: var(--bg-secondary);
+    }
+    
+    .theme-toggle:active {
+      transform: scale(0.95);
+    }
+    
+    .theme-toggle i {
+      transition: transform 0.3s ease;
+    }
+    
+    /* Main Content Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    
+    @media (max-width: 768px) {
+      .container {
+        padding: 1rem;
+      }
+    }
+    
+    /* Content Styling */
+    .content {
+      background-color: var(--bg-primary);
+      border-radius: 0.5rem;
+      padding: 2rem;
+      box-shadow: 0 1px 3px var(--shadow);
+    }
+    
+    @media (max-width: 768px) {
+      .content {
+        padding: 1.5rem;
+      }
+    }
+    
+    /* Typography */
+    h1, h2, h3, h4, h5, h6 {
+      color: var(--text-primary);
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    
+    h1 { font-size: 2.5rem; margin-top: 0; }
+    h2 { font-size: 2rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; }
+    h3 { font-size: 1.5rem; }
+    h4 { font-size: 1.25rem; }
+    h5 { font-size: 1.125rem; }
+    h6 { font-size: 1rem; }
+    
+    @media (max-width: 768px) {
+      h1 { font-size: 2rem; }
+      h2 { font-size: 1.75rem; }
+      h3 { font-size: 1.375rem; }
+    }
+    
+    p {
+      margin-bottom: 1rem;
+      color: var(--text-secondary);
+    }
+    
+    /* Links */
+    a {
+      color: var(--link-color);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    
+    a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+    
+    /* Lists */
+    ul, ol {
+      margin-bottom: 1rem;
+      padding-left: 2rem;
+      color: var(--text-secondary);
+    }
+    
+    li {
+      margin-bottom: 0.5rem;
+    }
+    
+    ul ul, ol ol, ul ol, ol ul {
+      margin-top: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    /* Code */
+    code {
+      background-color: var(--bg-code);
+      color: var(--code-text);
+      padding: 0.2rem 0.4rem;
+      border-radius: 0.25rem;
+      font-family: 'Monaco', 'Courier New', monospace;
+      font-size: 0.875rem;
+    }
+    
+    pre {
+      background-color: var(--bg-code);
+      border: 1px solid var(--border-color);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      overflow-x: auto;
+      margin-bottom: 1rem;
+    }
+    
+    pre code {
+      background: none;
+      padding: 0;
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+    
+    /* Blockquotes */
+    blockquote {
+      border-left: 4px solid var(--blockquote-border);
+      background-color: var(--blockquote-bg);
+      padding: 1rem 1.5rem;
+      margin: 1rem 0;
+      border-radius: 0.25rem;
+    }
+    
+    blockquote p {
+      margin-bottom: 0;
+      color: var(--text-primary);
+    }
+    
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+      overflow-x: auto;
+      display: block;
+    }
+    
+    @media (min-width: 768px) {
+      table {
+        display: table;
+      }
+    }
+    
+    thead {
+      background-color: var(--table-header-bg);
+    }
+    
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    th {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    td {
+      color: var(--text-secondary);
+    }
+    
+    tr:hover {
+      background-color: var(--bg-secondary);
+    }
+    
+    /* Horizontal Rule */
+    hr {
+      border: none;
+      border-top: 2px solid var(--border-color);
+      margin: 2rem 0;
+    }
+    
+    /* Images */
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 0.5rem;
+      margin: 1rem 0;
+    }
+    
+    /* Strong and Emphasis */
+    strong {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    em {
+      font-style: italic;
+    }
+    
+    /* Smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Respect reduced motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    
+    /* Print styles */
+    @media print {
+      body {
+        background: white;
+        color: black;
+      }
+      
+      header {
+        position: static;
+        box-shadow: none;
+      }
+      
+      .theme-toggle {
+        display: none;
+      }
+      
+      a {
+        color: #0066cc;
+        text-decoration: underline;
+      }
+      
+      pre, blockquote {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header with Theme Toggle -->
+  <header>
+    <div class="header-content">
+      <h1 class="header-title">🎵 Songbook PWA</h1>
+      <button 
+        class="theme-toggle" 
+        onclick="toggleTheme()"
+        aria-label="Toggle theme"
+        title="Toggle light/dark theme">
+        <i class="bi bi-sun-fill" id="theme-icon-light" style="display: none;"></i>
+        <i class="bi bi-moon-stars-fill" id="theme-icon-dark" style="display: none;"></i>
+      </button>
+    </div>
+  </header>
+  
+  <!-- Main Content -->
+  <div class="container">
+    <div class="content">
+      <h1 id="songbook-pwa">🎵 Songbook PWA</h1>
+<p>Songbook is an offline-first Progressive Web App for keeping your songs, chords, lyrics, and artist notes in one place — and for playing them live from a setlist. Install it on your phone, tablet, or laptop. It runs entirely in your browser, with no account and no server.</p>
+<p>The app is built with <a href="https://alpinejs.dev/">Alpine.js</a> and <a href="https://marked.js.org/">marked</a>. <a href="./index.html"><code>index.html</code></a> holds the page and its styles. The app code is written in TypeScript in <a href="./src/"><code>src/</code></a> and built into one script, <code>dist/app.js</code>. A small service worker (<a href="./sw.js"><code>sw.js</code></a>) handles offline caching, and <a href="./manifest.webmanifest"><code>manifest.webmanifest</code></a> with the icons in <a href="./icons/"><code>icons/</code></a> makes it installable.</p>
+<h2 id="demo">🎬 Demo</h2>
+<p>Watch a 55-second tour of the app: <a href="docs/demo/songbook-demo.mp4"><code>docs/demo/songbook-demo.mp4</code></a>.</p>
+<p><a href="docs/demo/README.md"><img alt="Songbook demo" src="docs/demo/songbook-demo-poster.png" /></a></p>
+<h2 id="features">✨ Features</h2>
+<ul>
+<li><strong>Songs</strong>: browse, view, create, edit, and delete songs (title, artist, genre, lyrics, chords, notes, and a YouTube link).</li>
+<li><strong>Notes</strong>: add notes to a song in Markdown, such as the key, capo, structure, or a practice checklist. The song view shows them formatted like a GitHub page.</li>
+<li><strong>YouTube video</strong>: paste a YouTube link into a song, and a <strong>YouTube</strong> button appears in the song view. It plays the video inside the app, using YouTube's privacy-enhanced player. Videos need an internet connection, and the app must be opened from a web address such as <code>http://localhost:8080</code>, not as a file. Otherwise the view explains why and offers a link to watch on YouTube instead. The app can't block YouTube ads: see <a href="#-about-youtube-ads">About YouTube ads</a>.</li>
+<li><strong>Artists</strong>: browse artists, read their bios, and see every song in your collection by that artist.</li>
+<li><strong>Setlists</strong>: build ordered setlists, add songs, reorder them, and remove them. A setlist opens locked, so a stray touch during a set can't change it. Select <strong>Unlock</strong> to edit: drag songs by their handle with a mouse or a finger, move them with the keyboard (Space to pick up, the arrow keys to move, Space to drop), or use the Move up, Move down and Remove buttons (a ⋮ menu on phones). Changes, including the name and description, stay a draft until you select <strong>Save</strong>; <strong>Cancel</strong> discards them, and leaving with unsaved changes asks first. If the app closes mid-edit, the draft is kept on the device and offered again the next time you open the setlist.</li>
+<li><strong>Perform mode</strong>: open a song from a setlist and use previous/next to move through the set.</li>
+<li><strong>Search</strong>: filter songs and artists as you type.</li>
+<li><strong>Search the web</strong>: in the New Song and Edit Song dialogs, <strong>Search lyrics</strong> and <strong>Search chords</strong> open a Google search in a new tab for the song's lyrics, or for its chords on Ultimate Guitar. They use the title and artist you have typed, and need a title.</li>
+<li><strong>Content filters</strong>: show only songs that have lyrics, have chords, or are empty (neither). The filters appear above every song list and reset when you reload.</li>
+<li><strong>Import</strong>: drag and drop (or select) Markdown song and artist files, or restore a JSON collection.</li>
+<li><strong>Export</strong>: download your whole collection (songs, artists, setlists) as one JSON file for backup or transfer.</li>
+<li><strong>Dark mode</strong>: switch between light and dark themes in Settings.</li>
+<li><strong>Offline and installable</strong>: data is kept in the browser's IndexedDB, and the service worker caches the app so it works without a connection.</li>
+</ul>
+<h2 id="getting-started">🚀 Getting Started</h2>
+<h3 id="use-the-app">Use the app</h3>
+<p>First build the app code. This writes <code>dist/app.js</code>, which <code>index.html</code> loads:</p>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>ci
+npm<span class="w"> </span>run<span class="w"> </span>build
+</code></pre></div>
+
+<p>Service workers (offline support and installation) only run over <code>http://localhost</code> or <code>https://</code>, so serve the repository folder with any static file server:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Option 1: Python</span>
+python3<span class="w"> </span>-m<span class="w"> </span>http.server<span class="w"> </span><span class="m">8080</span>
+
+<span class="c1"># Option 2: Node.js</span>
+npx<span class="w"> </span>serve<span class="w"> </span>.
+</code></pre></div>
+
+<p>Then open <a href="http://localhost:8080">http://localhost:8080</a> (or the URL that <code>serve</code> prints).</p>
+<blockquote>
+<p>Opening <code>index.html</code> straight from disk (<code>file://</code>) works for browsing and editing, but offline caching, installation and YouTube videos won't be available.</p>
+</blockquote>
+<p>To <strong>install</strong> it, use your browser's "Install app" / "Add to Home Screen" option.</p>
+<h3 id="load-songs">Load songs</h3>
+<p>The first time you open the app, the collection is empty. You can:</p>
+<ol>
+<li><strong>Import a collection file</strong>: choose <strong>Import Collection File</strong> and pick a JSON export, such as one from <a href="./songbook/export/"><code>songbook/export/</code></a>.</li>
+<li><strong>Import Markdown files</strong>: drop <code>.md</code> files onto the drop zone, or click it to pick files. Song files live in <a href="./songbook/songs/"><code>songbook/songs/</code></a> and artist files in <a href="./songbook/artists/"><code>songbook/artists/</code></a>.</li>
+<li><strong>Create songs by hand</strong>: use <strong>New Song</strong> on the welcome screen. After you save the first song, the tabs and list appear.</li>
+</ol>
+<p>Later imports are done from the <strong>Import</strong> button in the header.</p>
+<h3 id="back-up-your-data">Back up your data</h3>
+<p>Everything is stored in your browser. Use <strong>Export</strong> (header) or <strong>Settings → Export Collection</strong> to download a <code>songbook-export-YYYY-MM-DD.json</code> backup. Exports are format version 1.4: every song has <code>lyrics</code>, <code>chords</code>, <code>notes</code>, and <code>youtube</code> and no <code>content</code>. Older exports (1.0 to 1.3) still import; their songs gain any missing field as an empty one, and songs that only have <code>content</code> take their Lyrics and Chords from its <code>## Lyrics</code> and <code>## Chords</code> sections. Songs already saved in the browser are updated the same way when the app starts. <strong>Settings → Clear All Data</strong> deletes everything stored locally, including unsaved setlist drafts (<code>localStorage</code> entries named <code>songbook-setlist-draft:&lt;setlist id&gt;</code>).</p>
+<h2 id="about-youtube-ads">🎬 About YouTube ads</h2>
+<p>The YouTube view uses YouTube's own embedded player, in privacy-enhanced mode (<code>youtube-nocookie.com</code>). In that mode, YouTube doesn't set tracking cookies until you play the video. Ads still play when YouTube serves them.</p>
+<p>The app can't block those ads. Ad-blocking extensions work because the browser lets them filter the requests and content of every site. A web page has no such access: the player is a separate YouTube page inside a frame, and the browser keeps it out of the app's reach. If you want videos without ads, use an ad-blocking extension in your browser or YouTube Premium.</p>
+<p>The player also needs the app to be served over <code>http://localhost</code> or <code>https://</code> (see <a href="#use-the-app">Use the app</a>). YouTube's player needs to know which site it is on, and a page opened from disk (<code>file://</code>) can't tell it, so YouTube shows "Error 153". In that case the app shows a message instead of the player.</p>
+<h2 id="markdown-file-formats">📝 Markdown File Formats</h2>
+<p>When you import, the app decides whether each file is a song or an artist. Files with a <code>## Lyrics</code> or <code>## Chords</code> section, or a <code>**Genre**:</code> field are treated as songs. Files with a <code>## About</code> or <code>## Songs</code> section are treated as artists.</p>
+<h3 id="song">Song</h3>
+<div class="highlight"><pre><span></span><code><span class="gh"># Blackbird</span>
+
+<span class="gs">**Artist**</span>: [<span class="nt">The Beatles</span>](<span class="na">http://example.com/artists/29</span>)
+<span class="gs">**Genre**</span>: Classic Rock
+
+<span class="gu">## Lyrics</span>
+
+<span class="sb">```</span>
+<span class="sb">Blackbird singing in the dead of night</span>
+<span class="sb">Take these broken wings and learn to fly</span>
+<span class="sb">```</span>
+
+<span class="gu">## Chords</span>
+
+<span class="sb">```</span>
+<span class="sb">    G      C</span>
+<span class="sb">Blackbird singing in the dead of night</span>
+<span class="sb">```</span>
+
+<span class="gu">## Notes</span>
+
+<span class="gu">### Performance</span>
+
+<span class="k">-</span><span class="w"> </span>Capo 0, fingerpicked
+<span class="k">- [ ]</span> Learn the bridge
+</code></pre></div>
+
+<ul>
+<li>Title comes from the first <code>#</code> heading; if there isn't one, the filename is used.</li>
+<li><code>**Artist**:</code> can be plain text or a Markdown link.</li>
+<li>Lyrics and optional chords are read independently from <code>## Lyrics</code> and <code>## Chords</code>. Each section uses its fenced code block, or unfenced section text when no code block is present. Chord spacing and line breaks are preserved.</li>
+<li>Optional notes come from <code>## Notes</code>. The section is Markdown and is kept exactly as written, code blocks included. It ends at the next <code>##</code> heading, so use <code>###</code> for headings inside notes.</li>
+<li>Every song has a Lyrics, a Chords, a Notes, and a YouTube field; any of them may be empty. A field that holds only spaces or line breaks counts as empty. The detail view shows whichever fields have text. When two or more do, it offers a Lyrics / Chords / Notes / YouTube toggle with a button for each, and opens on the first. A song with none shows “No lyrics, chords or notes yet.” Placeholder text such as “TBD” counts as text.</li>
+<li>Optional <code>**YouTube**:</code> gives the song's video, for example <code>**YouTube**: https://youtu.be/&lt;video-id&gt;</code>. It can be a plain link or a Markdown link. Links to a YouTube video (<code>watch?v=</code>, <code>youtu.be</code>, Shorts, Live or embed links) get a YouTube view; a <code>t=</code> start time is kept.</li>
+<li>Notes are shown as GitHub-flavored Markdown. For safety, scripts and other active HTML are removed, and images are shown as links, so notes never load anything from the web by themselves.</li>
+</ul>
+<h3 id="artist">Artist</h3>
+<div class="highlight"><pre><span></span><code><span class="gh"># Glen Campbell</span>
+
+<span class="gu">## About</span>
+
+Glen Travis Campbell was an American guitarist, singer, songwriter...
+
+<span class="gu">## Songs (2)</span>
+
+<span class="k">-</span><span class="w"> </span>[<span class="nt">Gentle On My Mind</span>](<span class="na">http://example.com/songs/2609</span>)
+<span class="k">-</span><span class="w"> </span>[<span class="nt">Wichita Lineman</span>](<span class="na">http://example.com/songs/2889</span>)
+</code></pre></div>
+
+<ul>
+<li>Name comes from the first <code>#</code> heading.</li>
+<li>The bio is taken from the <code>## About</code> section and rendered as Markdown.</li>
+<li>The <code>## Songs</code> list is not stored. The app counts an artist's songs live from the songs in your collection whose artist matches the name.</li>
+</ul>
+<h2 id="project-structure">📁 Project Structure</h2>
+<div class="highlight"><pre><span></span><code><span class="o">.</span>
+<span class="err">├──</span><span class="w"> </span><span class="n">index</span><span class="o">.</span><span class="n">html</span><span class="w">            </span><span class="c1"># The page: HTML, CSS and Alpine.js markup; loads dist/app.js</span>
+<span class="err">├──</span><span class="w"> </span><span class="n">src</span><span class="o">/</span><span class="w">                  </span><span class="c1"># App code in TypeScript (the Alpine component and its helpers)</span>
+<span class="err">├──</span><span class="w"> </span><span class="n">dist</span><span class="o">/</span><span class="w">                 </span><span class="c1"># Built app code (npm run build); not committed</span>
+<span class="err">├──</span><span class="w"> </span><span class="n">tsconfig</span><span class="o">.</span><span class="n">json</span><span class="w">         </span><span class="c1"># TypeScript settings for src/ (the tests use tests/tsconfig.json)</span>
+<span class="err">├──</span><span class="w"> </span><span class="n">sw</span><span class="o">.</span><span class="n">js</span><span class="w">                 </span><span class="c1"># Service worker for offline caching; holds the app VERSION</span>
+<span class="err">├──</span><span class="w"> </span><span class="n">manifest</span><span class="o">.</span><span class="n">webmanifest</span><span class="w">  </span><span class="c1"># Web app manifest (name, colours, icons) used when installing</span>
+<span class="err">├──</span><span class="w"> </span><span class="n">icons</span><span class="o">/</span><span class="w">                </span><span class="c1"># App icons: SVG sources and the PNGs made from them (npm run icons)</span>
+<span class="err">├──</span><span class="w"> </span><span class="n">vendor</span><span class="o">/</span><span class="w">               </span><span class="c1"># Versioned Alpine.js/Marked builds, licenses and manifests</span>
+<span class="err">├──</span><span class="w"> </span><span class="n">scripts</span><span class="o">/</span><span class="n">vendor</span><span class="o">/</span><span class="n">vendor</span><span class="o">-</span><span class="n">dependencies</span><span class="o">/</span><span class="w"> </span><span class="c1"># UV dependency updater and offline check</span>
+<span class="err">├──</span><span class="w"> </span><span class="n">songbook</span><span class="o">/</span>
+<span class="err">│</span><span class="w">   </span><span class="err">├──</span><span class="w"> </span><span class="n">songs</span><span class="o">/</span><span class="w">            </span><span class="c1"># Song Markdown files (one folder per song)</span>
+<span class="err">│</span><span class="w">   </span><span class="err">├──</span><span class="w"> </span><span class="n">artists</span><span class="o">/</span><span class="w">          </span><span class="c1"># Artist Markdown files (one folder per artist)</span>
+<span class="err">│</span><span class="w">   </span><span class="err">├──</span><span class="w"> </span><span class="n">data</span><span class="o">/</span><span class="w">             </span><span class="c1"># Source song/artist data (JSON)</span>
+<span class="err">│</span><span class="w">   </span><span class="err">└──</span><span class="w"> </span><span class="k">export</span><span class="o">/</span><span class="w">           </span><span class="c1"># Sample JSON collection exports</span>
+<span class="err">├──</span><span class="w"> </span><span class="n">tests</span><span class="o">/</span><span class="n">playwright</span><span class="o">/</span><span class="w">     </span><span class="c1"># Playwright smoke tests</span>
+<span class="err">├──</span><span class="w"> </span><span class="n">playwright</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">ts</span><span class="w">  </span><span class="c1"># Playwright configuration</span>
+<span class="err">├──</span><span class="w"> </span><span class="n">docs</span><span class="o">/</span><span class="w">                 </span><span class="c1"># Roles, features (PRDs), guides, and notes</span>
+<span class="err">└──</span><span class="w"> </span><span class="n">scripts</span><span class="o">/</span><span class="n">github</span><span class="o">/</span><span class="w">       </span><span class="c1"># Python helpers for syncing GitHub issues/PRs</span>
+</code></pre></div>
+
+<h2 id="development-testing">🧪 Development &amp; Testing</h2>
+<p>The app code is in <code>src/</code>, written in TypeScript. <a href="https://esbuild.github.io/">esbuild</a> bundles it into one classic script, <code>dist/app.js</code>, which works from <code>file://</code> as well as over HTTP. <code>dist/</code> is not committed, so build it after cloning and after each change:</p>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>run<span class="w"> </span>build<span class="w">         </span><span class="c1"># build dist/app.js (and its source map) once</span>
+npm<span class="w"> </span>run<span class="w"> </span>build:watch<span class="w">   </span><span class="c1"># rebuild on every change while you work; reload the page to see it</span>
+npm<span class="w"> </span>run<span class="w"> </span>typecheck<span class="w">     </span><span class="c1"># type-check src/ and the tests</span>
+</code></pre></div>
+
+<p>Edit <code>index.html</code> for the page's markup and styles, and <code>src/</code> for its behaviour. Only <code>songbookApp()</code> (in <code>src/app.ts</code>) is visible to the markup; <code>src/main.ts</code> makes it a global.</p>
+<p>The smoke tests use <a href="https://playwright.dev/">Playwright</a> and load <code>index.html</code> directly. <code>npm test</code> builds the app first:</p>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>ci
+npx<span class="w"> </span>playwright<span class="w"> </span>install<span class="w"> </span>--with-deps<span class="w"> </span>chromium
+npm<span class="w"> </span><span class="nb">test</span>
+npx<span class="w"> </span>playwright<span class="w"> </span>show-report<span class="w"> </span>playwright-report/light<span class="w">   </span><span class="c1"># view an HTML report</span>
+</code></pre></div>
+
+<p>See <a href="./tests/playwright/README.md"><code>tests/playwright/README.md</code></a> for the test groups and other commands.</p>
+<p>The tests also run in GitHub Actions on every push and pull request to <code>main</code> (see <a href="./.github/workflows/playwright.yml"><code>.github/workflows/playwright.yml</code></a>).</p>
+<h3 id="app-version-and-updates">App version and updates</h3>
+<p>Installed copies only offer an update when <code>sw.js</code> changes. So every release needs a new version:</p>
+<ol>
+<li>Change <code>VERSION</code> in <code>sw.js</code>, for example from <code>'0.98'</code> to <code>'0.99'</code>.</li>
+<li>Change the version shown in the header of <code>index.html</code> (<code>data-testid="app-version"</code>) to match, for example <code>v0.99</code>.</li>
+</ol>
+<p><code>VERSION</code> also names the worker's cache. Run <code>npm run check:version</code> to check that the two versions match. The pre-commit hook (<code>npm run hooks:install</code>) also fails if <code>index.html</code>, <code>sw.js</code>, the manifest, <code>icons/</code>, <code>vendor/</code> or <code>src/</code> changed since <code>main</code> and the version did not.</p>
+<p>An open app checks for a new version when it starts, when it comes back to the foreground, and every hour. It then shows <strong>Reload to update</strong>.</p>
+<p>Other apps on the same site share the browser's cache storage. Each cache name includes the app's folder (for example <code>songbook:/projects/songbook/:0.98</code>), and the worker only deletes its own old caches. Caches named <code>songbook-vN</code>, used before 0.98, lose this app's files on the first update; entries from other Songbook copies are kept.</p>
+<p>To change the icon, edit <code>icons/icon.svg</code> and <code>icons/icon-maskable.svg</code> (keep the note inside the central 80% of the maskable one), then run <code>npm run icons</code> to make the PNGs.</p>
+<h3 id="deploy-to-github-pages">Deploy to GitHub Pages</h3>
+<p>The app is hosted in the <code>projects/songbook/</code> folder of the portfolio site repository (<code>wclaytor.github.io</code>).</p>
+<ol>
+<li>Set a new version (see <a href="#app-version-and-updates">App version and updates</a>) and run <code>npm run check:version</code>.</li>
+<li>Run <code>npm run build</code>, so <code>dist/app.js</code> holds the current code.</li>
+<li>In the portfolio repository, replace the files in <code>projects/songbook/</code> with these files from this repository, keeping the folder structure:<br />
+   - <code>index.html</code><br />
+   - <code>sw.js</code><br />
+   - <code>manifest.webmanifest</code><br />
+   - <code>icons/</code><br />
+   - <code>vendor/</code><br />
+   - <code>dist/</code></li>
+<li>Commit and push the portfolio repository.</li>
+<li>Check that GitHub Pages ran a build for the push: the repository's <strong>Actions</strong> tab shows a "pages build and deployment" run for the new commit. If there is none, push an empty commit or run <code>gh api -X POST repos/wclaytor/wclaytor.github.io/pages/builds</code>.</li>
+<li>Check that the live site serves the new version (allow up to 10 minutes for GitHub Pages' cache):</li>
+</ol>
+<p><code>bash
+   curl -s https://wclaytor.github.io/projects/songbook/sw.js | grep "const VERSION"</code></p>
+<ol start="7">
+<li>Open the installed app. It should show <strong>Reload to update</strong>.</li>
+</ol>
+<p>The worker stays at <code>sw.js</code> so existing installations can discover updates.</p>
+<h2 id="updating-vendored-dependencies">Updating vendored dependencies</h2>
+<p>Alpine.js and Marked are loaded locally from <code>vendor/</code>; no CDN is required to run<br />
+the app. Use the UV tool to select an exact supported version:</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>--locked<span class="w"> </span>--directory<span class="w"> </span>scripts/vendor/vendor-dependencies<span class="w"> </span>vendor-dependencies<span class="w"> </span>marked@15.0.12
+uv<span class="w"> </span>run<span class="w"> </span>--locked<span class="w"> </span>--directory<span class="w"> </span>scripts/vendor/vendor-dependencies<span class="w"> </span>vendor-dependencies<span class="w"> </span>--check
+</code></pre></div>
+
+<p>Replace the version with the release you want. The updater verifies downloads,<br />
+keeps licenses and every old version, updates HTML and precache paths together,<br />
+and bumps the app version once when selection changes. Roll back by selecting a<br />
+retained version with the same command. No arguments or a bare library reuse the<br />
+currently selected version; they never select <code>latest</code>. Corrupt existing versions<br />
+fail without being overwritten.</p>
+<p>See the <a href="scripts/vendor/vendor-dependencies/README.md">tool README</a> for supported<br />
+layouts, preview/vendor-only options and failure recovery. CI runs its Python<br />
+tests and offline integrity check. File-based browser tests block HTTP(S);<br />
+service worker upgrades require a separate HTTP check.</p>
+<h2 id="development-methodology">🎭 Development Methodology</h2>
+<p>This project uses a seven-role development methodology: Director, Product-Owner, Architect, Developer, Designer, QA-Engineer, and Domain-Expert. Start here:</p>
+<ul>
+<li><a href="./AGENTS.md"><code>AGENTS.md</code></a> and <a href="./CLAUDE.md"><code>CLAUDE.md</code></a>: guides for AI assistants</li>
+<li><a href="./docs/roles/"><code>docs/roles/</code></a>: role definitions and collaboration patterns</li>
+<li><a href="./docs/features/"><code>docs/features/</code></a>: product requirement documents</li>
+<li><a href="./docs/notes/"><code>docs/notes/</code></a>: daily work notes</li>
+<li><a href="./.claude/skills/"><code>.claude/skills/</code></a>: reusable skills</li>
+</ul>
+<h2 id="license">📄 License</h2>
+<p><a href="./LICENSE.md">MIT</a> © William Claytor</p>
+    </div>
+  </div>
+  
+  <!-- Theme Toggle Script -->
+  <script>
+    // Initialize theme icons on page load
+    function updateThemeIcon() {
+      const theme = document.documentElement.getAttribute('data-theme');
+      const lightIcon = document.getElementById('theme-icon-light');
+      const darkIcon = document.getElementById('theme-icon-dark');
+      
+      if (theme === 'dark') {
+        lightIcon.style.display = 'block';
+        darkIcon.style.display = 'none';
+      } else {
+        lightIcon.style.display = 'none';
+        darkIcon.style.display = 'block';
+      }
+    }
+    
+    // Toggle theme function
+    function toggleTheme() {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateThemeIcon();
+    }
+    
+    // Update icon on load
+    updateThemeIcon();
+    
+    // Listen for system theme changes
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      if (!localStorage.getItem('theme')) {
+        const newTheme = e.matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', newTheme);
+        updateThemeIcon();
+      }
+    });
+  </script>
+</body>
+</html>
