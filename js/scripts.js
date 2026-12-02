@@ -82,4 +82,17 @@ window.addEventListener('DOMContentLoaded', event => {
         }, { passive: true });
     }
 
+    // Demo video modals: play when opened, stop and rewind when closed
+    document.querySelectorAll('.demo-video-modal').forEach(modal => {
+        const video = modal.querySelector('video');
+        if (!video) return;
+        modal.addEventListener('shown.bs.modal', () => {
+            video.play().catch(() => { /* autoplay refused: the controls are still there */ });
+        });
+        modal.addEventListener('hide.bs.modal', () => {
+            video.pause();
+            video.currentTime = 0;
+        });
+    });
+
 });
