@@ -681,6 +681,39 @@
     return result;
   }
 
+  // src/setlist-sort.ts
+  var SETLIST_SORT_OPTIONS = [
+    { mode: "title-az", label: "Title, A to Z", description: "title, A to Z" },
+    { mode: "title-za", label: "Title, Z to A", description: "title, Z to A" },
+    { mode: "artist-az", label: "Artist, A to Z", description: "artist, A to Z" }
+  ];
+  var collator = new Intl.Collator(void 0, { sensitivity: "base", numeric: true });
+  function sortSetlistRows(rows, findSong, mode) {
+    const known = [];
+    const missing = [];
+    rows.forEach((row, index) => {
+      const song = findSong(row.id);
+      if (song) known.push({ row, song, index });
+      else missing.push(row);
+    });
+    const title = (song) => (song.title || "").trim();
+    const artist = (song) => (song.artist || "").trim();
+    known.sort((a, b) => {
+      let result;
+      if (mode === "artist-az") {
+        const aArtist = artist(a.song);
+        const bArtist = artist(b.song);
+        if (!aArtist !== !bArtist) return aArtist ? -1 : 1;
+        result = collator.compare(aArtist, bArtist) || collator.compare(title(a.song), title(b.song));
+      } else {
+        const byTitle = collator.compare(title(a.song), title(b.song));
+        result = (mode === "title-za" ? -byTitle : byTitle) || collator.compare(artist(a.song), artist(b.song));
+      }
+      return result || a.index - b.index;
+    });
+    return [...known.map((entry) => entry.row), ...missing];
+  }
+
   // src/app.ts
   var SETLIST_SAVE_ERROR = "Couldn't save the setlist. Your changes are still here, so you can try again.";
   function alpineComponent(component) {
@@ -720,6 +753,12 @@
       pickedFromIndex: -1,
       // The row whose ⋮ menu is open, at 600px wide or less.
       openRowMenuKey: null,
+      // Sorting the draft (#121): the Sort menu, and the order from just before the last sort, kept
+      // for Undo sort until the next change of order. sortMovedKeys marks the rows the sort moved.
+      showSortMenu: false,
+      sortOptions: SETLIST_SORT_OPTIONS,
+      sortUndo: null,
+      sortMovedKeys: [],
       // A draft kept in localStorage, found when the setlist opened (screen 11).
       recoveredDraft: null,
       // "Save your changes?" and the action it finishes after Save or Discard.
@@ -1589,6 +1628,8 @@
         this.pickedRowKey = null;
         this.pickedFromIndex = -1;
         this.openRowMenuKey = null;
+        this.showSortMenu = false;
+        this.clearSortUndo();
         this.setlistDraft = null;
         this.setlistEditing = false;
         this.showUnsavedDialog = false;
@@ -1678,7 +1719,8 @@
       },
       // Escape in the setlist detail: cancel a drag first, else act as Cancel while editing, else close.
       onSetlistEscape() {
-        if (this.openRowMenuKey) this.closeRowMenu(true);
+        if (this.showSortMenu) this.closeSortMenu(true);
+        else if (this.openRowMenuKey) this.closeRowMenu(true);
         else if (pointerReorder) pointerReorder.cancel();
         else if (this.pickedRowKey) this.cancelPickUp();
         else if (this.setlistEditing) this.cancelSetlistEdits();
@@ -1804,6 +1846,7 @@
       moveDraftRow(from, to) {
         const draft = this.setlistDraft;
         if (!draft || from === to || from < 0 || to < 0 || from >= draft.rows.length || to >= draft.rows.length) return;
+        this.clearSortUndo();
         draft.rows = moveItem(draft.rows, from, to);
         this.syncSetlistDraft();
       },
@@ -1857,6 +1900,7 @@
           this.closeRowMenu(true);
           return;
         }
+        this.showSortMenu = false;
         this.openRowMenuKey = key;
         this.focusInSetlist(() => setlistDetailElement().querySelector(`[data-row-key="${key}"] .row-menu button:not(:disabled)`));
       },
@@ -1866,6 +1910,77 @@
         if (returnFocus && key) {
           this.focusInSetlist(() => setlistDetailElement().querySelector(`[data-row-key="${key}"] .row-more`));
         }
+      },
+      // Sort (#121). The menu is a disclosure, like the row ⋮ menu: the arrow keys, Home and End move
+      // between its items, Escape closes it and returns focus to Sort, and an outside click closes it.
+      toggleSortMenu() {
+        if (this.showSortMenu) {
+          this.closeSortMenu(true);
+          return;
+        }
+        if (this.setlistTotal < 2) return;
+        this.openRowMenuKey = null;
+        this.showSortMenu = true;
+        this.focusInSetlist(() => setlistDetailElement().querySelector(".sort-menu button"));
+      },
+      closeSortMenu(returnFocus) {
+        if (!this.showSortMenu) return;
+        this.showSortMenu = false;
+        if (returnFocus) this.focusInSetlist(() => setlistDetailElement().querySelector("[data-sort-button]"));
+      },
+      onSortMenuKeydown(event) {
+        const items = [...setlistDetailElement().querySelectorAll(".sort-menu button")];
+        const index = items.indexOf(document.activeElement);
+        let next = -1;
+        if (event.key === "ArrowDown") next = (index + 1) % items.length;
+        else if (event.key === "ArrowUp") next = (index - 1 + items.length) % items.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = items.length - 1;
+        else if (event.key === "Tab") this.closeSortMenu(false);
+        if (next >= 0) {
+          event.preventDefault();
+          items[next]?.focus();
+        }
+      },
+      // Whether the draft is already in this order, for "Current order" in the menu.
+      isSetlistSortedBy(mode) {
+        const rows = this.setlistDraft?.rows;
+        if (!rows || rows.length < 2) return false;
+        const sorted = sortSetlistRows(rows, (id) => this.songs.find((s) => s.id === id), mode);
+        return sorted.every((row, index) => row === rows[index]);
+      },
+      // Sorts the draft. Like any other edit, nothing is saved until the edit bar's Save.
+      sortSetlist(mode) {
+        const draft = this.setlistDraft;
+        const option = SETLIST_SORT_OPTIONS.find((o) => o.mode === mode);
+        if (!draft || !option) return;
+        this.closeSortMenu(true);
+        const before = draft.rows;
+        const sorted = sortSetlistRows(before, (id) => this.songs.find((s) => s.id === id), mode);
+        if (sorted.every((row, index) => row === before[index])) {
+          this.announce(`Already sorted by ${option.description}.`);
+          return;
+        }
+        draft.rows = sorted;
+        this.sortUndo = { rows: before, description: option.description };
+        this.sortMovedKeys = sorted.filter((row, index) => row !== before[index]).map((row) => row.key);
+        this.syncSetlistDraft();
+        this.announce(`Sorted ${this.songCountLabel(sorted.length)} by ${option.description}.`);
+      },
+      // Undo sort: puts back the order from just before the sort. Other changes stay in the draft.
+      undoSetlistSort() {
+        const draft = this.setlistDraft;
+        const undo = this.sortUndo;
+        if (!draft || !undo) return;
+        draft.rows = undo.rows;
+        this.clearSortUndo();
+        this.syncSetlistDraft();
+        this.announce("Sort undone. The songs are back in their previous order.");
+        this.focusInSetlist(() => setlistDetailElement().querySelector("[data-sort-button]"));
+      },
+      clearSortUndo() {
+        this.sortUndo = null;
+        this.sortMovedKeys = [];
       },
       moveSongUp(index) {
         this.moveSetlistRow(index, index - 1, "up");
@@ -1878,6 +1993,7 @@
         const row = draft?.rows[index];
         if (!draft || !row) return;
         const title = this.setlistRowTitle({ ...row, song: this.songs.find((s) => s.id === row.id) || null });
+        this.clearSortUndo();
         draft.rows = draft.rows.filter((r) => r.key !== row.key);
         this.syncSetlistDraft();
         this.announce(`Removed ${title}.`);
@@ -1936,7 +2052,9 @@
         if (!draft) return;
         const kept = draft.rows.filter((row) => this.selectedSongIds.includes(row.id));
         const added = this.selectedSongIds.filter((id) => !draft.rows.some((row) => row.id === id));
-        draft.rows = [...kept, ...newDraftRows(added)];
+        const rows = [...kept, ...newDraftRows(added)];
+        if (rows.length !== draft.rows.length || rows.some((row, index) => row !== draft.rows[index])) this.clearSortUndo();
+        draft.rows = rows;
         this.showAddSongsModal = false;
         this.syncSetlistDraft();
       },
