@@ -41,6 +41,9 @@
             --color-border: #3a3a5c;
             --color-lyrics: #74b9ff;
             --color-chords: #fdcb6e;
+            /* Star and flag marks (#123) */
+            --color-star: #fdcb6e;
+            --color-flag: #ff7675;
 
             /* Spacing */
             --spacing-xs: 0.25rem;
@@ -88,6 +91,8 @@
             --color-border: #d0d0e0;
             --color-lyrics: #1f6fd1;
             --color-chords: #a86a00;
+            --color-star: #9a6700;
+            --color-flag: #c0392b;
             --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.1);
             --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
             --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.15);
@@ -591,6 +596,31 @@
             display: inline-flex;
         }
 
+        /* Star and flag filters: outline marks in the mark colours. */
+        .filter-chip .mark-filter-star {
+            color: var(--color-star);
+        }
+
+        .filter-chip .mark-filter-flag {
+            color: var(--color-flag);
+        }
+
+        /* A thin divider after a group of chips (the content filters, before Starred and Flagged).
+           When the row wraps there, the divider ends the line. */
+        .filter-chip-group-end {
+            margin-right: calc(var(--spacing-sm) + 1px);
+        }
+
+        .filter-chip-group-end::after {
+            content: "";
+            position: absolute;
+            top: 6px;
+            bottom: 6px;
+            right: calc(-1 * var(--spacing-sm) - 1px);
+            width: 1px;
+            background: var(--color-border);
+        }
+
         .filter-chip-tick {
             display: none;
             color: var(--color-accent);
@@ -735,6 +765,62 @@
             font-size: var(--font-size-sm);
             color: var(--color-text-secondary);
             overflow-wrap: anywhere;
+        }
+
+        /* Star and Flag buttons in the song view (#123). After .btn-ghost:hover, so a pressed
+           button keeps its colour when hovered. */
+        .mark-toggle[aria-pressed="true"] svg {
+            fill: currentColor;
+        }
+
+        .mark-star[aria-pressed="true"],
+        .mark-star[aria-pressed="true"]:hover {
+            color: var(--color-star);
+        }
+
+        .mark-flag[aria-pressed="true"],
+        .mark-flag[aria-pressed="true"]:hover {
+            color: var(--color-flag);
+        }
+
+        .mark-toggle:focus-visible {
+            outline: 2px solid var(--color-accent);
+            outline-offset: 2px;
+        }
+
+        /* Star and flag markers after a song's title in lists (#123). The title is cut short
+           with "…" and the markers stay visible. */
+        .list-item-title-row {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            min-width: 0;
+        }
+
+        .list-item-title-row .list-item-title {
+            min-width: 0;
+        }
+
+        .song-marks {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            flex-shrink: 0;
+        }
+
+        .song-mark {
+            width: 15px;
+            height: 15px;
+            fill: currentColor;
+            stroke-width: 1.5;
+        }
+
+        .song-mark-star {
+            color: var(--color-star);
+        }
+
+        .song-mark-flag {
+            color: var(--color-flag);
         }
 
         .detail-content {
@@ -1185,6 +1271,34 @@
             color: var(--color-error);
         }
 
+        /* Duplicate setlist dialog (#124) */
+        #setlist-name[aria-invalid="true"] {
+            border-color: var(--color-error);
+        }
+
+        .copy-summary {
+            display: flex;
+            gap: var(--spacing-sm);
+            align-items: flex-start;
+            margin-top: var(--spacing-md);
+            padding: var(--spacing-sm) var(--spacing-md);
+            background: var(--color-bg-tertiary);
+            border-radius: var(--radius-md);
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+
+        .copy-summary svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .copy-summary strong {
+            color: var(--color-text-primary);
+        }
+
         /* Label row with a web search link (#106) */
         .field-label-row {
             display: flex;
@@ -1573,7 +1687,8 @@
             border: 0;
         }
 
-        .lock-btn svg {
+        .lock-btn svg,
+        .duplicate-btn svg {
             width: 18px;
             height: 18px;
         }
@@ -1826,6 +1941,19 @@
 
         /* ===== Responsive ===== */
         @media (max-width: 600px) {
+            /* The song view header holds five buttons, so its title may wrap to two lines (#123). */
+            .song-detail .detail-header {
+                gap: var(--spacing-xs);
+            }
+
+            .song-detail .detail-title h1 {
+                white-space: normal;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                line-height: 1.25;
+            }
+
             .header-content {
                 flex-wrap: wrap;
             }
@@ -1898,7 +2026,7 @@
                         <circle cx="18" cy="16" r="3" />
                     </svg>
                     Songbook
-                    <span class="app-version" data-testid="app-version">v1.01</span>
+                    <span class="app-version" data-testid="app-version">v1.03</span>
                 </h1>
 
                 <div class="header-actions">
@@ -1949,9 +2077,9 @@
                 </div>
             </div>
             <template x-if="activeTab === 'songs'">
-                <fieldset class="filter-chips" aria-label="Filter songs by content">
+                <fieldset class="filter-chips" aria-label="Filter songs">
                     <template x-for="option in contentFilterOptions" :key="option.key">
-                        <label class="filter-chip" :title="option.title">
+                        <label class="filter-chip" :class="{ 'filter-chip-group-end': option.groupEnd }" :title="option.title">
                             <input type="checkbox" :checked="contentFilters[option.key]"
                                 @change="setContentFilter(option.key, $event.target.checked)">
                             <svg class="filter-chip-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
@@ -2082,11 +2210,17 @@
                         <template x-for="song in filteredSongs" :key="song.id">
                             <div class="list-item" @click="viewSong(song)">
                                 <button type="button" class="list-item-open"
-                                    :aria-label="'View song: ' + song.title"></button>
+                                    :aria-label="songOpenLabel(song)"></button>
                                 <div class="list-item-icon song-content-icon" :class="songContentClass(song)" role="img"
                                     :aria-label="songContentLabel(song)" :title="songContentLabel(song)" x-html="songContentIcon(song)"></div>
                                 <div class="list-item-content">
-                                    <div class="list-item-title" x-text="song.title"></div>
+                                    <div class="list-item-title-row">
+                                        <div class="list-item-title" x-text="song.title"></div>
+                                        <template x-if="song.starred || song.flagged">
+                                            <span class="song-marks" role="img" :aria-label="songMarksLabel(song)" :title="songMarksLabel(song)"
+                                                x-html="songMarksIcon(song)"></span>
+                                        </template>
+                                    </div>
                                     <div class="list-item-subtitle" x-text="song.artist || 'Unknown Artist'"></div>
                                     <div class="list-item-genre" x-show="song.genre" x-text="song.genre"></div>
                                 </div>
@@ -2277,7 +2411,7 @@
     </div>
 
     <!-- Song Detail View -->
-    <div class="detail-view" x-show="selectedSong" x-cloak x-transition style="z-index: 250;" x-ref="songDetail"
+    <div class="detail-view song-detail" x-show="selectedSong" x-cloak x-transition style="z-index: 250;" x-ref="songDetail"
         role="dialog" aria-modal="true" aria-labelledby="song-detail-title" :inert="hasFormModal"
         @keydown.tab="trapModalFocus($event)" @keydown.escape.stop.prevent="closeSong()">
         <div class="detail-header">
@@ -2292,6 +2426,25 @@
                 <p x-text="selectedSong?.artist || 'Unknown Artist'"></p>
                 <div class="detail-genre" x-show="selectedSong?.genre" x-text="selectedSong?.genre"></div>
             </div>
+            <!-- Star and Flag save straight away; they stay in perform mode (#123). -->
+            <button type="button" class="btn btn-ghost btn-icon mark-toggle mark-star" aria-label="Star"
+                :aria-pressed="selectedSong?.starred ? 'true' : 'false'"
+                :title="songMarkTitle('starred', !!selectedSong?.starred)" @click="toggleSongMark('starred')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+            </button>
+            <button type="button" class="btn btn-ghost btn-icon mark-toggle mark-flag" aria-label="Flag"
+                :aria-pressed="selectedSong?.flagged ? 'true' : 'false'"
+                :title="songMarkTitle('flagged', !!selectedSong?.flagged)" @click="toggleSongMark('flagged')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+                    <line x1="4" y1="22" x2="4" y2="15" />
+                </svg>
+            </button>
             <button class="btn btn-ghost btn-icon" @click="openEditSong(selectedSong)" title="Edit">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
@@ -2424,9 +2577,9 @@
             <template x-if="getArtistSongs(selectedArtist?.name).length > 0">
                 <div class="artist-songs-list">
                     <h2 style="color: var(--color-accent); margin-bottom: var(--spacing-md);">Songs</h2>
-                    <fieldset class="filter-chips" aria-label="Filter songs by content">
+                    <fieldset class="filter-chips" aria-label="Filter songs">
                         <template x-for="option in contentFilterOptions" :key="option.key">
-                            <label class="filter-chip" :title="option.title">
+                            <label class="filter-chip" :class="{ 'filter-chip-group-end': option.groupEnd }" :title="option.title">
                                 <input type="checkbox" :checked="contentFilters[option.key]"
                                     @change="setContentFilter(option.key, $event.target.checked)">
                                 <svg class="filter-chip-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
@@ -2446,11 +2599,17 @@
                         <template x-for="song in filterByContent(getArtistSongs(selectedArtist?.name))" :key="song.id">
                             <div class="list-item" @click="viewSong(song)">
                                 <button type="button" class="list-item-open"
-                                    :aria-label="'View song: ' + song.title"></button>
+                                    :aria-label="songOpenLabel(song)"></button>
                                 <div class="list-item-icon song-content-icon" :class="songContentClass(song)" role="img"
                                     :aria-label="songContentLabel(song)" :title="songContentLabel(song)" x-html="songContentIcon(song)"></div>
                                 <div class="list-item-content">
-                                    <div class="list-item-title" x-text="song.title"></div>
+                                    <div class="list-item-title-row">
+                                        <div class="list-item-title" x-text="song.title"></div>
+                                        <template x-if="song.starred || song.flagged">
+                                            <span class="song-marks" role="img" :aria-label="songMarksLabel(song)" :title="songMarksLabel(song)"
+                                                x-html="songMarksIcon(song)"></span>
+                                        </template>
+                                    </div>
                                     <div class="list-item-genre" x-show="song.genre" x-text="song.genre"></div>
                                 </div>
                             </div>
@@ -2485,9 +2644,9 @@
         </div>
         <div class="detail-content" tabindex="0" role="region" aria-label="Genre songs">
             <template x-if="genreSongs.length > 0">
-                <fieldset class="filter-chips" aria-label="Filter songs by content">
+                <fieldset class="filter-chips" aria-label="Filter songs">
                     <template x-for="option in contentFilterOptions" :key="option.key">
-                        <label class="filter-chip" :title="option.title">
+                        <label class="filter-chip" :class="{ 'filter-chip-group-end': option.groupEnd }" :title="option.title">
                             <input type="checkbox" :checked="contentFilters[option.key]"
                                 @change="setContentFilter(option.key, $event.target.checked)">
                             <svg class="filter-chip-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
@@ -2507,11 +2666,17 @@
             <div class="list-container">
                 <template x-for="song in filterByContent(genreSongs)" :key="song.id">
                     <div class="list-item" @click="viewSong(song)">
-                        <button type="button" class="list-item-open" :aria-label="'View song: ' + song.title"></button>
+                        <button type="button" class="list-item-open" :aria-label="songOpenLabel(song)"></button>
                         <div class="list-item-icon song-content-icon" :class="songContentClass(song)" role="img"
                             :aria-label="songContentLabel(song)" :title="songContentLabel(song)" x-html="songContentIcon(song)"></div>
                         <div class="list-item-content">
-                            <div class="list-item-title" x-text="song.title"></div>
+                            <div class="list-item-title-row">
+                                <div class="list-item-title" x-text="song.title"></div>
+                                <template x-if="song.starred || song.flagged">
+                                    <span class="song-marks" role="img" :aria-label="songMarksLabel(song)" :title="songMarksLabel(song)"
+                                        x-html="songMarksIcon(song)"></span>
+                                </template>
+                            </div>
                             <div class="list-item-subtitle" x-text="song.artist || 'Unknown Artist'"></div>
                             <div class="list-item-genre" x-show="song.genre" x-text="song.genre"></div>
                         </div>
@@ -2556,6 +2721,14 @@
                         </svg>Editing</span>
                 </p>
             </div>
+            <button type="button" class="btn btn-secondary duplicate-btn" x-show="!setlistEditing"
+                @click="openDuplicateSetlist()" aria-label="Duplicate this setlist" title="Duplicate setlist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span class="btn-text">Duplicate</span>
+            </button>
             <button class="btn btn-secondary lock-btn" x-show="!setlistEditing" @click="unlockSetlist()"
                 aria-label="Unlock to edit this setlist" title="Unlock to edit">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -2651,9 +2824,9 @@
             </div>
 
             <template x-if="!setlistEditing && selectedSetlist?.songIds?.length">
-                <fieldset class="filter-chips" aria-label="Filter songs by content">
+                <fieldset class="filter-chips" aria-label="Filter songs">
                     <template x-for="option in contentFilterOptions" :key="option.key">
-                        <label class="filter-chip" :title="option.title">
+                        <label class="filter-chip" :class="{ 'filter-chip-group-end': option.groupEnd }" :title="option.title">
                             <input type="checkbox" :checked="contentFilters[option.key]"
                                 @change="setContentFilter(option.key, $event.target.checked)">
                             <svg class="filter-chip-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
@@ -2700,7 +2873,7 @@
                         x-show="setlistEditing || matchesContentFilters(row.song)">
                         <template x-if="!setlistEditing">
                             <button type="button" class="list-item-open" :disabled="!row.song"
-                                :aria-label="row.song ? 'View song: ' + row.song.title : 'Song no longer in library'"></button>
+                                :aria-label="row.song ? songOpenLabel(row.song) : 'Song no longer in library'"></button>
                         </template>
                         <template x-if="setlistEditing">
                             <button type="button" class="drag-handle" data-control="handle"
@@ -2729,7 +2902,13 @@
                         <div class="list-item-content">
                             <template x-if="row.song">
                                 <div>
-                                    <div class="list-item-title" x-text="row.song.title"></div>
+                                    <div class="list-item-title-row">
+                                        <div class="list-item-title" x-text="row.song.title"></div>
+                                        <template x-if="row.song.starred || row.song.flagged">
+                                            <span class="song-marks" role="img" :aria-label="songMarksLabel(row.song)" :title="songMarksLabel(row.song)"
+                                                x-html="songMarksIcon(row.song)"></span>
+                                        </template>
+                                    </div>
                                     <div class="list-item-subtitle" x-text="row.song.artist || 'Unknown Artist'">
                                     </div>
                                     <div class="list-item-genre" x-show="row.song.genre" x-text="row.song.genre">
@@ -3127,13 +3306,13 @@
     </div>
 
     <!-- New/Edit Setlist Modal -->
-    <div class="modal-backdrop" x-show="showSetlistModal" x-cloak @click.self="showSetlistModal = false"
-        @keydown.escape.stop.prevent="showSetlistModal = false">
+    <div class="modal-backdrop" x-show="showSetlistModal" x-cloak @click.self="closeSetlistModal()"
+        @keydown.escape.stop.prevent="closeSetlistModal()">
         <div class="modal" x-ref="setlistDialog" role="dialog" aria-modal="true" aria-labelledby="setlist-dialog-title"
             @keydown.tab="trapModalFocus($event)">
             <div class="modal-header">
-                <h2 id="setlist-dialog-title" x-text="setlistForm.id ? 'Name and description' : 'New Setlist'"></h2>
-                <button class="btn btn-ghost btn-icon" @click="showSetlistModal = false"
+                <h2 id="setlist-dialog-title" x-text="setlistDialogTitle"></h2>
+                <button class="btn btn-ghost btn-icon" @click="closeSetlistModal()"
                     aria-label="Close setlist dialog">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <line x1="18" y1="6" x2="6" y2="18" />
@@ -3146,7 +3325,13 @@
                     <label for="setlist-name"
                         style="display: block; margin-bottom: var(--spacing-sm); font-weight: 500;">Name</label>
                     <input id="setlist-name" type="text" class="search-input" style="padding-left: var(--spacing-md);"
-                        placeholder="e.g. Saturday Gig" x-model="setlistForm.name" @keydown.enter="submitSetlistForm()">
+                        placeholder="e.g. Saturday Gig" x-model="setlistForm.name" @keydown.enter="submitSetlistForm()"
+                        :aria-invalid="!!setlistNameError"
+                        :aria-describedby="setlistForm.mode === 'duplicate' ? 'setlist-name-error' : null">
+                    <div class="field-limit field-limit-over" x-show="setlistForm.mode === 'duplicate'">
+                        <span></span>
+                        <span id="setlist-name-error" role="alert" x-text="setlistNameError"></span>
+                    </div>
                 </div>
                 <div>
                     <label for="setlist-description"
@@ -3156,13 +3341,21 @@
                         style="padding-left: var(--spacing-md);" placeholder="Notes about this setlist"
                         x-model="setlistForm.description" @keydown.enter="submitSetlistForm()">
                 </div>
-                <p class="reorder-hint" style="margin: var(--spacing-md) 0 0;" x-show="setlistForm.id">Saved with your
+                <p class="copy-summary" x-show="setlistForm.mode === 'duplicate'">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="12" y1="16" x2="12" y2="12" />
+                        <line x1="12" y1="8" x2="12.01" y2="8" />
+                    </svg>
+                    <span x-text="duplicateSummary"></span>
+                </p>
+                <p class="reorder-hint" style="margin: var(--spacing-md) 0 0;" x-show="setlistForm.mode === 'edit'">Saved with your
                     other changes when you select Save.</p>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-ghost" @click="showSetlistModal = false">Cancel</button>
+                <button class="btn btn-ghost" @click="closeSetlistModal()">Cancel</button>
                 <button class="btn btn-primary" @click="submitSetlistForm()"
-                    :disabled="!setlistForm.name.trim()" x-text="setlistForm.id ? 'Done' : 'Save'">Save</button>
+                    :disabled="!setlistForm.name.trim() || duplicatingSetlist" x-text="setlistSubmitLabel">Save</button>
             </div>
         </div>
     </div>
@@ -3213,9 +3406,9 @@
                 </div>
                 <template x-if="songs.length > 0">
                     <div>
-                        <fieldset class="filter-chips" aria-label="Filter songs by content">
+                        <fieldset class="filter-chips" aria-label="Filter songs">
                             <template x-for="option in contentFilterOptions" :key="option.key">
-                                <label class="filter-chip" :title="option.title">
+                                <label class="filter-chip" :class="{ 'filter-chip-group-end': option.groupEnd }" :title="option.title">
                                     <input type="checkbox" :checked="contentFilters[option.key]"
                                         @change="setContentFilter(option.key, $event.target.checked)">
                                     <svg class="filter-chip-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"

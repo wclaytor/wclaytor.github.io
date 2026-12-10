@@ -1,5 +1,5 @@
 {
-  "version": "1.4",
+  "version": "1.5",
   "exportedAt": "2026-12-01T09:00:00.000Z",
   "songs": [
     {
@@ -13,7 +13,9 @@
       "youtube": "",
       "filename": "",
       "importedAt": "2026-12-01T09:00:00.000Z",
-      "updatedAt": "2026-12-01T09:00:00.000Z"
+      "updatedAt": "2026-12-01T09:00:00.000Z",
+      "starred": false,
+      "flagged": false
     },
     {
       "id": "demo-02",
@@ -26,7 +28,9 @@
       "youtube": "",
       "filename": "",
       "importedAt": "2026-12-01T09:00:00.000Z",
-      "updatedAt": "2026-12-01T09:00:00.000Z"
+      "updatedAt": "2026-12-01T09:00:00.000Z",
+      "starred": false,
+      "flagged": false
     },
     {
       "id": "demo-03",
@@ -39,7 +43,9 @@
       "youtube": "",
       "filename": "",
       "importedAt": "2026-12-01T09:00:00.000Z",
-      "updatedAt": "2026-12-01T09:00:00.000Z"
+      "updatedAt": "2026-12-01T09:00:00.000Z",
+      "starred": false,
+      "flagged": false
     },
     {
       "id": "demo-04",
@@ -52,7 +58,9 @@
       "youtube": "",
       "filename": "",
       "importedAt": "2026-12-01T09:00:00.000Z",
-      "updatedAt": "2026-12-01T09:00:00.000Z"
+      "updatedAt": "2026-12-01T09:00:00.000Z",
+      "starred": false,
+      "flagged": false
     },
     {
       "id": "demo-05",
@@ -65,7 +73,9 @@
       "youtube": "",
       "filename": "",
       "importedAt": "2026-12-01T09:00:00.000Z",
-      "updatedAt": "2026-12-01T09:00:00.000Z"
+      "updatedAt": "2026-12-01T09:00:00.000Z",
+      "starred": true,
+      "flagged": false
     },
     {
       "id": "demo-06",
@@ -78,7 +88,9 @@
       "youtube": "",
       "filename": "",
       "importedAt": "2026-12-01T09:00:00.000Z",
-      "updatedAt": "2026-12-01T09:00:00.000Z"
+      "updatedAt": "2026-12-01T09:00:00.000Z",
+      "starred": false,
+      "flagged": false
     },
     {
       "id": "demo-07",
@@ -91,7 +103,9 @@
       "youtube": "",
       "filename": "",
       "importedAt": "2026-12-01T09:00:00.000Z",
-      "updatedAt": "2026-12-01T09:00:00.000Z"
+      "updatedAt": "2026-12-01T09:00:00.000Z",
+      "starred": false,
+      "flagged": false
     },
     {
       "id": "demo-08",
@@ -104,7 +118,9 @@
       "youtube": "",
       "filename": "",
       "importedAt": "2026-12-01T09:00:00.000Z",
-      "updatedAt": "2026-12-01T09:00:00.000Z"
+      "updatedAt": "2026-12-01T09:00:00.000Z",
+      "starred": false,
+      "flagged": false
     },
     {
       "id": "demo-09",
@@ -117,7 +133,9 @@
       "youtube": "",
       "filename": "",
       "importedAt": "2026-12-01T09:00:00.000Z",
-      "updatedAt": "2026-12-01T09:00:00.000Z"
+      "updatedAt": "2026-12-01T09:00:00.000Z",
+      "starred": false,
+      "flagged": false
     },
     {
       "id": "demo-10",
@@ -130,7 +148,9 @@
       "youtube": "",
       "filename": "",
       "importedAt": "2026-12-01T09:00:00.000Z",
-      "updatedAt": "2026-12-01T09:00:00.000Z"
+      "updatedAt": "2026-12-01T09:00:00.000Z",
+      "starred": false,
+      "flagged": true
     },
     {
       "id": "demo-11",
@@ -143,7 +163,9 @@
       "youtube": "",
       "filename": "",
       "importedAt": "2026-12-01T09:00:00.000Z",
-      "updatedAt": "2026-12-01T09:00:00.000Z"
+      "updatedAt": "2026-12-01T09:00:00.000Z",
+      "starred": false,
+      "flagged": false
     },
     {
       "id": "demo-12",
@@ -156,7 +178,9 @@
       "youtube": "",
       "filename": "",
       "importedAt": "2026-12-01T09:00:00.000Z",
-      "updatedAt": "2026-12-01T09:00:00.000Z"
+      "updatedAt": "2026-12-01T09:00:00.000Z",
+      "starred": false,
+      "flagged": false
     }
   ],
   "artists": [

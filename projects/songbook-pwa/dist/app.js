@@ -77,6 +77,10 @@
     chords: SONG_ICON_CHORDS,
     empty: SONG_ICON_NONE
   };
+  var SONG_MARK_ICON_STAR = '<svg class="song-mark song-mark-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+  var SONG_MARK_ICON_FLAG = '<svg class="song-mark song-mark-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>';
+  var SONG_MARK_FILTER_ICON_STAR = '<svg class="mark-filter-icon mark-filter-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+  var SONG_MARK_FILTER_ICON_FLAG = '<svg class="mark-filter-icon mark-filter-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>';
   var GENRE_ICON_SHAPES = {
     bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
     vinyl: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 12a5.5 5.5 0 0 1 5.5-5.5"/><path d="M17.5 12a5.5 5.5 0 0 1-5.5 5.5"/>',
@@ -185,6 +189,9 @@
         result[field] = result[field] == null ? "" : String(result[field]);
       }
     }
+    for (const mark of SONG_MARKS) {
+      if (typeof result[mark] !== "boolean") result[mark] = false;
+    }
     delete result.content;
     return result;
   }
@@ -202,11 +209,35 @@
     chords: "Chords only",
     empty: "No lyrics or chords"
   };
+  var SONG_MARKS = ["starred", "flagged"];
+  function songMarksLabel(song) {
+    if (song?.starred && song?.flagged) return "Starred and flagged";
+    if (song?.starred) return "Starred";
+    if (song?.flagged) return "Flagged";
+    return "";
+  }
+  function songOpenLabel(song) {
+    const label = songMarksLabel(song);
+    return "View song: " + song.title + (label ? " (" + label.toLowerCase() + ")" : "");
+  }
+  var SONG_MARK_SAVE_ERRORS = {
+    starred: "Couldn't save the star. Try again.",
+    flagged: "Couldn't save the flag. Try again."
+  };
+  function songMarkTitle(mark, on) {
+    if (mark === "starred") return on ? "Starred. Select to remove the star" : "Star this song";
+    return on ? "Flagged. Select to remove the flag" : "Flag this song";
+  }
   var CONTENT_FILTER_OPTIONS = [
     { key: "lyrics", label: "Has lyrics", icon: SONG_ICON_LYRICS },
     { key: "chords", label: "Has chords", icon: SONG_ICON_CHORDS },
-    { key: "empty", label: "Empty", title: "No lyrics or chords yet", icon: SONG_ICON_NONE }
+    { key: "empty", label: "Empty", title: "No lyrics or chords yet", icon: SONG_ICON_NONE, groupEnd: true },
+    { key: "starred", label: "Starred", title: "Only starred songs", icon: SONG_MARK_FILTER_ICON_STAR },
+    { key: "flagged", label: "Flagged", title: "Only flagged songs", icon: SONG_MARK_FILTER_ICON_FLAG }
   ];
+  function noContentFilters() {
+    return { lyrics: false, chords: false, empty: false, starred: false, flagged: false };
+  }
   var SONG_TEXT_FIELDS = ["lyrics", "chords", "notes"];
   var SONG_STRING_FIELDS = [...SONG_TEXT_FIELDS, "youtube"];
   var SONG_VIEWS = [...SONG_TEXT_FIELDS, "youtube"];
@@ -681,6 +712,38 @@
     return result;
   }
 
+  // src/setlist-copy.ts
+  function duplicateSetlistName(name, existingNames) {
+    const base = name.trim();
+    const taken = new Set(existingNames.map((existing) => existing.trim().toLocaleLowerCase()));
+    let candidate = `${base} (copy)`;
+    for (let n = 2; taken.has(candidate.toLocaleLowerCase()); n++) {
+      candidate = `${base} (copy ${n})`;
+    }
+    return candidate;
+  }
+  function duplicateSetlistSummary(total, missing) {
+    const unchanged = "The original setlist doesn't change.";
+    if (total === 0) return "The setlist has no songs yet. The copy will start empty.";
+    if (total === 1) {
+      return missing ? `Copies its 1 song, which is no longer in your library. ${unchanged}` : `Copies its 1 song. ${unchanged}`;
+    }
+    if (missing) {
+      return `Copies all ${total} songs in the same order, including ${countLabel(missing, "song")} no longer in your library. ${unchanged}`;
+    }
+    return `Copies all ${total} songs in the same order. ${unchanged}`;
+  }
+  function buildSetlistCopy(source, name, description, id, now) {
+    return {
+      id,
+      name: name.trim(),
+      description: description.trim(),
+      songIds: [...source.songIds || []],
+      createdAt: now,
+      updatedAt: now
+    };
+  }
+
   // src/setlist-sort.ts
   var SETLIST_SORT_OPTIONS = [
     { mode: "title-az", label: "Title, A to Z", description: "title, A to Z" },
@@ -716,6 +779,7 @@
 
   // src/app.ts
   var SETLIST_SAVE_ERROR = "Couldn't save the setlist. Your changes are still here, so you can try again.";
+  var SETLIST_DUPLICATE_ERROR = "Couldn't duplicate the setlist. Try again.";
   function alpineComponent(component) {
     return component;
   }
@@ -770,15 +834,19 @@
       showAddSongsModal: false,
       showSongModal: false,
       showArtistModal: false,
-      setlistForm: { id: null, name: "", description: "" },
+      setlistForm: { mode: "new", id: null, name: "", description: "" },
+      // True while Duplicate is writing the copy (#124, D10): blocks a second submit and closing the dialog.
+      duplicatingSetlist: false,
       songForm: { id: null, title: "", artist: "", genre: "", lyrics: "", chords: "", notes: "", youtube: "" },
       artistForm: { id: null, name: "", bio: "" },
       addSongsSearch: "",
       selectedSongIds: [],
-      // Song content filters, shared by every song list. Not saved, so a reload clears them.
-      contentFilters: { lyrics: false, chords: false, empty: false },
+      // Song list filters (content, stars and flags), shared by every song list. Not saved, so a reload clears them.
+      contentFilters: noContentFilters(),
       contentFilterOptions: CONTENT_FILTER_OPTIONS,
       performContext: null,
+      // Ids of songs with a star or flag write in progress: one write per song at a time (#123).
+      savingMarks: [],
       // Whether the browser has a network connection, for the YouTube view.
       isOnline: navigator.onLine !== false,
       // YouTube's player needs to know the page's address, which a file:// page does not
@@ -806,26 +874,30 @@
         return this.filterByContent(this.searchedSongs);
       },
       get hasContentFilter() {
-        return this.contentFilters.lyrics || this.contentFilters.chords || this.contentFilters.empty;
+        return Object.values(this.contentFilters).some(Boolean);
       },
-      // Empty can't be combined with the other two: ticking it clears them, and the reverse.
+      // Empty can't be combined with Has lyrics or Has chords: ticking it clears them, and the reverse.
+      // Starred and Flagged combine with any filter.
       setContentFilter(key, checked) {
         const filters = { ...this.contentFilters, [key]: checked };
         if (checked && key === "empty") {
           filters.lyrics = false;
           filters.chords = false;
-        } else if (checked) {
+        } else if (checked && (key === "lyrics" || key === "chords")) {
           filters.empty = false;
         }
         this.contentFilters = filters;
       },
       clearContentFilters() {
-        this.contentFilters = { lyrics: false, chords: false, empty: false };
+        this.contentFilters = noContentFilters();
       },
-      // Has lyrics and Has chords together mean both. A missing song matches only when no filter is on.
+      // Every ticked filter must match: Has lyrics and Has chords together mean both, and
+      // Starred and Flagged together mean both marks. A missing song matches only when no filter is on.
       matchesContentFilters(song) {
         if (!this.hasContentFilter) return true;
         if (!song) return false;
+        if (this.contentFilters.starred && !song.starred) return false;
+        if (this.contentFilters.flagged && !song.flagged) return false;
         const lyrics = hasText(song.lyrics);
         const chords = hasText(song.chords);
         if (this.contentFilters.empty) return !lyrics && !chords;
@@ -900,6 +972,31 @@
         if (this.setlistEditing && this.setlistDraft) return this.setlistDraft.name;
         return this.selectedSetlist?.name || "";
       },
+      // The setlist dialog's heading, by mode (#124).
+      get setlistDialogTitle() {
+        if (this.setlistForm.mode === "edit") return "Name and description";
+        if (this.setlistForm.mode === "duplicate") return "Duplicate setlist";
+        return "New Setlist";
+      },
+      // The setlist dialog's main button, by mode (#124).
+      get setlistSubmitLabel() {
+        if (this.setlistForm.mode === "edit") return "Done";
+        if (this.setlistForm.mode === "duplicate") return this.duplicatingSetlist ? "Duplicating\u2026" : "Duplicate";
+        return "Save";
+      },
+      // The message under Name in the Duplicate dialog when the name is empty (#124, D12).
+      get setlistNameError() {
+        if (this.setlistForm.mode !== "duplicate" || this.setlistForm.name.trim()) return "";
+        return "Enter a name for the new setlist.";
+      },
+      // The Duplicate dialog's line saying what will be copied (#124, D13).
+      get duplicateSummary() {
+        if (this.setlistForm.mode !== "duplicate") return "";
+        const source = this.setlists.find((s) => s.id === this.setlistForm.id);
+        const songIds = source?.songIds || [];
+        const missing = songIds.filter((id) => !this.songs.some((song) => song.id === id)).length;
+        return duplicateSetlistSummary(songIds.length, missing);
+      },
       get setlistDescription() {
         if (this.setlistEditing && this.setlistDraft) return this.setlistDraft.description;
         return this.selectedSetlist?.description || "";
@@ -946,7 +1043,7 @@
         });
         this.watchModalFocus("showSongModal", "songDialog", "#song-title");
         this.watchModalFocus("showArtistModal", "artistDialog", "#artist-name");
-        this.watchModalFocus("showSetlistModal", "setlistDialog", "#setlist-name");
+        this.watchModalFocus("showSetlistModal", "setlistDialog", "#setlist-name", () => this.setlistForm.mode === "duplicate");
         this.watchModalFocus("showAddSongsModal", "addSongsDialog", "input");
         this.watchModalFocus("selectedSong", "songDetail", "button");
         this.watchModalFocus("selectedArtist", "artistDetail", "button");
@@ -1019,6 +1116,43 @@
       songContentIcon(song) {
         return SONG_CONTENT_ICONS[songContentState(song)];
       },
+      // Stars and flags (#123): marker label and icons, row name and button tooltip.
+      songMarksLabel(song) {
+        return songMarksLabel(song);
+      },
+      songMarksIcon(song) {
+        return (song.starred ? SONG_MARK_ICON_STAR : "") + (song.flagged ? SONG_MARK_ICON_FLAG : "");
+      },
+      songOpenLabel(song) {
+        return songOpenLabel(song);
+      },
+      songMarkTitle(mark, on) {
+        return songMarkTitle(mark, on);
+      },
+      // Star or flag the open song, or remove the mark, and save it straight away. A mark change
+      // updates updatedAt, so an import on another device carries it over. The song object is
+      // changed in place, so every list showing it updates; selectedSong is never reassigned.
+      // If the write fails, the mark and updatedAt go back and an error toast shows.
+      async toggleSongMark(mark) {
+        const song = this.selectedSong;
+        if (!song || this.savingMarks.includes(song.id)) return;
+        const previous = song[mark];
+        const previousUpdatedAt = song.updatedAt;
+        song[mark] = !previous;
+        song.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
+        this.savingMarks.push(song.id);
+        try {
+          await dbPut("songs", JSON.parse(JSON.stringify(song)));
+        } catch (error) {
+          console.error("Error saving song mark:", error);
+          song[mark] = previous;
+          if (previousUpdatedAt === void 0) delete song.updatedAt;
+          else song.updatedAt = previousUpdatedAt;
+          this.showToast(SONG_MARK_SAVE_ERRORS[mark], "error");
+        } finally {
+          this.savingMarks = this.savingMarks.filter((id) => id !== song.id);
+        }
+      },
       genreIconName(key) {
         return genreIconName(key);
       },
@@ -1090,7 +1224,8 @@
         return this.showSongModal || this.showArtistModal || this.showSetlistModal || this.showAddSongsModal || this.showUnsavedDialog;
       },
       // Move focus only when an overlay opens or closes, not when its data changes.
-      watchModalFocus(property, dialogRef, initialSelector) {
+      // selectText: when it returns true, the focused input's text is also selected (#124, D11).
+      watchModalFocus(property, dialogRef, initialSelector, selectText = () => false) {
         let opener = null;
         this.$watch(property, (isOpen, wasOpen) => {
           if (!!isOpen === !!wasOpen) return;
@@ -1103,6 +1238,7 @@
               const target = this.$refs[dialogRef]?.querySelector(initialSelector);
               if (target && target.getClientRects().length && !target.closest("[inert]")) {
                 target.focus();
+                if (selectText() && target instanceof HTMLInputElement) target.select();
               } else if (++frames < 120) {
                 requestAnimationFrame(focusWhenRenderable);
               }
@@ -1205,7 +1341,7 @@
       // Export/Import Collection
       async exportCollection() {
         const collection = {
-          version: "1.4",
+          version: "1.5",
           exportedAt: (/* @__PURE__ */ new Date()).toISOString(),
           songs: this.songs,
           // songCount is derived live, so it is left out of the export.
@@ -1426,6 +1562,8 @@
               chords: normalizeSongField("chords", this.songForm.chords),
               notes: normalizeSongField("notes", this.songForm.notes),
               youtube: normalizeSongField("youtube", this.songForm.youtube),
+              starred: false,
+              flagged: false,
               createdAt: (/* @__PURE__ */ new Date()).toISOString(),
               updatedAt: (/* @__PURE__ */ new Date()).toISOString()
             };
@@ -1495,22 +1633,41 @@
       },
       // Setlist CRUD
       openNewSetlist() {
-        this.setlistForm = { id: null, name: "", description: "" };
+        this.setlistForm = { mode: "new", id: null, name: "", description: "" };
         this.showSetlistModal = true;
       },
       // Opened from the setlist detail while editing: the dialog edits the draft's name and description.
       openEditSetlist(setlist) {
         if (!setlist || !this.setlistDraft) return;
         this.setlistForm = {
+          mode: "edit",
           id: setlist.id,
           name: this.setlistDraft.name,
           description: this.setlistDraft.description
         };
         this.showSetlistModal = true;
       },
-      // The Enter key and the dialog's main button: Done while editing, Save for a new setlist.
+      // Opened from the locked setlist detail (#124): the dialog makes a copy of the saved setlist.
+      openDuplicateSetlist() {
+        const source = this.selectedSetlist;
+        if (!source || this.setlistEditing) return;
+        this.setlistForm = {
+          mode: "duplicate",
+          id: source.id,
+          name: duplicateSetlistName(source.name, this.setlists.map((s) => s.name)),
+          description: source.description || ""
+        };
+        this.showSetlistModal = true;
+      },
+      // Cancel, ×, Escape and the backdrop. Ignored while a copy is being saved (#124, D18).
+      closeSetlistModal() {
+        if (this.duplicatingSetlist) return;
+        this.showSetlistModal = false;
+      },
+      // The Enter key and the dialog's main button: Done while editing, Duplicate for a copy, Save for a new setlist.
       submitSetlistForm() {
-        if (this.setlistForm.id) this.applySetlistForm();
+        if (this.setlistForm.mode === "edit") this.applySetlistForm();
+        else if (this.setlistForm.mode === "duplicate") this.duplicateSetlist();
         else this.saveSetlist();
       },
       // Done: puts the name and description into the draft. Nothing is saved until the edit bar's Save.
@@ -1544,6 +1701,34 @@
           console.error("Error saving setlist:", error);
           this.showToast("Error saving setlist", "error");
         }
+      },
+      // Saves a copy of the saved setlist (never a draft) straight away and opens it (#124, D4, D8).
+      async duplicateSetlist() {
+        const source = this.setlists.find((s) => s.id === this.setlistForm.id);
+        if (this.duplicatingSetlist || !this.setlistForm.name.trim() || !source) return;
+        this.duplicatingSetlist = true;
+        const copy = buildSetlistCopy(
+          source,
+          this.setlistForm.name,
+          this.setlistForm.description,
+          generateId(),
+          (/* @__PURE__ */ new Date()).toISOString()
+        );
+        try {
+          await dbPut("setlists", copy);
+        } catch (error) {
+          console.error("Error duplicating setlist:", error);
+          this.showToast(SETLIST_DUPLICATE_ERROR, "error");
+          this.$nextTick(() => this.$refs.setlistDialog?.querySelector("#setlist-name")?.focus());
+          return;
+        } finally {
+          this.duplicatingSetlist = false;
+        }
+        this.setlists.push(copy);
+        this.showToast("Setlist duplicated", "success");
+        this.viewSetlist(copy);
+        this.setlists.sort((a, b) => a.name.localeCompare(b.name));
+        this.showSetlistModal = false;
       },
       async deleteSetlist(id) {
         if (!confirm("Delete this setlist?")) return;
@@ -2153,6 +2338,8 @@
               continue;
             }
             if (songKey(existing) !== key) keys.delete(songKey(existing));
+            if (typeof raw.starred !== "boolean") song.starred = existing.starred === true;
+            if (typeof raw.flagged !== "boolean") song.flagged = existing.flagged === true;
             result.updated++;
           } else {
             if (keys.has(key)) {

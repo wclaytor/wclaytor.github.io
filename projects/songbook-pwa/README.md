@@ -6,7 +6,7 @@ The app is built with [Alpine.js](https://alpinejs.dev/) and [marked](https://ma
 
 ## 🎬 Demo
 
-Watch a 55-second tour of the app: [`docs/demo/songbook-demo.mp4`](docs/demo/songbook-demo.mp4).
+Watch a tour of the app (2 minutes 20 seconds): [`docs/demo/songbook-demo.mp4`](docs/demo/songbook-demo.mp4).
 
 [![Songbook demo](docs/demo/songbook-demo-poster.png)](docs/demo/README.md)
 
@@ -15,12 +15,13 @@ Watch a 55-second tour of the app: [`docs/demo/songbook-demo.mp4`](docs/demo/son
 - **Songs**: browse, view, create, edit, and delete songs (title, artist, genre, lyrics, chords, notes, and a YouTube link).
 - **Notes**: add notes to a song in Markdown, such as the key, capo, structure, or a practice checklist. The song view shows them formatted like a GitHub page.
 - **YouTube video**: paste a YouTube link into a song, and a **YouTube** button appears in the song view. It plays the video inside the app, using YouTube's privacy-enhanced player. Videos need an internet connection, and the app must be opened from a web address such as `http://localhost:8080`, not as a file. Otherwise the view explains why and offers a link to watch on YouTube instead. The app can't block YouTube ads: see [About YouTube ads](#-about-youtube-ads).
+- **Stars and flags**: select **Star** or **Flag** in the song view to mark a song. The mark saves straight away, and starred and flagged songs show a small star or flag after their title in every song list. The app attaches no meaning to the marks: you might star your favourites and flag songs that need attention. Use the **Starred** and **Flagged** filters to list only marked songs.
 - **Artists**: browse artists, read their bios, and see every song in your collection by that artist.
-- **Setlists**: build ordered setlists, add songs, reorder them, and remove them. A setlist opens locked, so a stray touch during a set can't change it. Select **Unlock** to edit: drag songs by their handle with a mouse or a finger, move them with the keyboard (Space to pick up, the arrow keys to move, Space to drop), or use the Move up, Move down and Remove buttons (a ⋮ menu on phones). **Sort** puts the songs in order by title (A to Z or Z to A) or by artist (A to Z), and **Undo sort** puts back the order you had just before. Changes, including a sort and the name and description, stay a draft until you select **Save**; **Cancel** discards them, and leaving with unsaved changes asks first. If the app closes mid-edit, the draft is kept on the device and offered again the next time you open the setlist.
+- **Setlists**: build ordered setlists, add songs, reorder them, and remove them. A setlist opens locked, so a stray touch during a set can't change it. Select **Unlock** to edit: drag songs by their handle with a mouse or a finger, move them with the keyboard (Space to pick up, the arrow keys to move, Space to drop), or use the Move up, Move down and Remove buttons (a ⋮ menu on phones). **Sort** puts the songs in order by title (A to Z or Z to A) or by artist (A to Z), and **Undo sort** puts back the order you had just before. Changes, including a sort and the name and description, stay a draft until you select **Save**; **Cancel** discards them, and leaving with unsaved changes asks first. If the app closes mid-edit, the draft is kept on the device and offered again the next time you open the setlist. **Duplicate**, on a locked setlist, makes a copy with the same songs in the same order. You choose its name (the app suggests "… (copy)") and description, and the copy opens. From then on the two setlists are separate: changing or deleting one doesn't change the other. Songs aren't copied; both setlists use the same songs.
 - **Perform mode**: open a song from a setlist and use previous/next to move through the set.
 - **Search**: filter songs and artists as you type.
 - **Search the web**: in the New Song and Edit Song dialogs, **Search lyrics** and **Search chords** open a Google search in a new tab for the song's lyrics, or for its chords on Ultimate Guitar. They use the title and artist you have typed, and need a title.
-- **Content filters**: show only songs that have lyrics, have chords, or are empty (neither). The filters appear above every song list and reset when you reload.
+- **Filters**: show only songs that have lyrics, have chords, or are empty (neither), and only songs that are starred or flagged. Ticked filters combine: **Starred** and **Has chords** together show starred songs that have chords, and **Starred** and **Flagged** together show songs with both marks. The filters appear above every song list, including a locked setlist and the Add Songs dialog, and reset when you reload.
 - **Import**: drag and drop (or select) Markdown song and artist files, or restore a JSON collection.
 - **Export**: download your whole collection (songs, artists, setlists) as one JSON file for backup or transfer.
 - **Dark mode**: switch between light and dark themes in Settings.
@@ -65,7 +66,9 @@ Later imports are done from the **Import** button in the header.
 
 ### Back up your data
 
-Everything is stored in your browser. Use **Export** (header) or **Settings → Export Collection** to download a `songbook-export-YYYY-MM-DD.json` backup. Exports are format version 1.4: every song has `lyrics`, `chords`, `notes`, and `youtube` and no `content`. Older exports (1.0 to 1.3) still import; their songs gain any missing field as an empty one, and songs that only have `content` take their Lyrics and Chords from its `## Lyrics` and `## Chords` sections. Songs already saved in the browser are updated the same way when the app starts. **Settings → Clear All Data** deletes everything stored locally, including unsaved setlist drafts (`localStorage` entries named `songbook-setlist-draft:<setlist id>`).
+Everything is stored in your browser. Use **Export** (header) or **Settings → Export Collection** to download a `songbook-export-YYYY-MM-DD.json` backup. Exports are format version 1.5: every song has `lyrics`, `chords`, `notes`, `youtube`, `starred`, and `flagged`, and no `content`. Older exports (1.0 to 1.4) still import; their songs gain any missing text field as an empty one and load as not starred or flagged, and songs that only have `content` take their Lyrics and Chords from its `## Lyrics` and `## Chords` sections. Songs already saved in the browser are updated the same way when the app starts. **Settings → Clear All Data** deletes everything stored locally, including unsaved setlist drafts (`localStorage` entries named `songbook-setlist-draft:<setlist id>`).
+
+**Stars and flags between devices:** Changing a star or flag counts as a change to the song, so when you export on one device and import on another, the marks carry over. Import keeps the newest copy of each song as a whole: a song you marked on one device replaces an older copy on the other, including its lyrics and chords. For this to work, both devices' clocks need to be roughly right. When an import updates a song but the file has no marks for it (a Markdown file or an export older than 1.5), the song keeps its marks.
 
 ## 🎬 About YouTube ads
 
