@@ -6,7 +6,7 @@ The app is built with [Alpine.js](https://alpinejs.dev/) and [marked](https://ma
 
 ## 🎬 Demo
 
-Watch a tour of the app (2 minutes 20 seconds): [`docs/demo/songbook-demo.mp4`](docs/demo/songbook-demo.mp4).
+Watch a tour of the app (about 2 minutes 20 seconds): [`docs/demo/songbook-demo.mp4`](docs/demo/songbook-demo.mp4).
 
 [![Songbook demo](docs/demo/songbook-demo-poster.png)](docs/demo/README.md)
 
@@ -21,7 +21,7 @@ Watch a tour of the app (2 minutes 20 seconds): [`docs/demo/songbook-demo.mp4`](
 - **Perform mode**: open a song from a setlist and use previous/next to move through the set.
 - **Search**: filter songs and artists as you type.
 - **Search the web**: in the New Song and Edit Song dialogs, **Search lyrics** and **Search chords** open a Google search in a new tab for the song's lyrics, or for its chords on Ultimate Guitar. They use the title and artist you have typed, and need a title.
-- **Filters**: show only songs that have lyrics, have chords, or are empty (neither), and only songs that are starred or flagged. Ticked filters combine: **Starred** and **Has chords** together show starred songs that have chords, and **Starred** and **Flagged** together show songs with both marks. The filters appear above every song list, including a locked setlist and the Add Songs dialog, and reset when you reload.
+- **Filters**: show only songs that have lyrics, have chords, or are empty (neither), and only songs that are starred or flagged. Ticked filters combine: **Starred** and **Chords** together show starred songs that have chords, and **Starred** and **Flagged** together show songs with both marks. The filters appear above every song list, including a locked setlist and the Add Songs dialog, and reset when you reload.
 - **Import**: drag and drop (or select) Markdown song and artist files, or restore a JSON collection.
 - **Export**: download your whole collection (songs, artists, setlists) as one JSON file for backup or transfer.
 - **Dark mode**: switch between light and dark themes in Settings.

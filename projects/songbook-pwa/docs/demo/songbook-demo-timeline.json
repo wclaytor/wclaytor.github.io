@@ -1,6 +1,6 @@
 {
   "name": "songbook-demo",
-  "durationSeconds": 140.1,
+  "durationSeconds": 141.5,
   "viewport": {
     "width": 1280,
     "height": 720
@@ -12,87 +12,87 @@
     },
     {
       "label": "poster",
-      "seconds": 23.25
+      "seconds": 22.35
     },
     {
       "label": "end",
-      "seconds": 140.11
+      "seconds": 141.49
     }
   ],
   "captions": [
     {
-      "start": 0.01,
-      "end": 3.81,
+      "start": 0.02,
+      "end": 3.82,
       "text": "Songbook\nYour songs, chords and setlists in one place, even offline."
     },
     {
-      "start": 4.27,
-      "end": 11.21,
+      "start": 4.36,
+      "end": 11.17,
       "text": "Start by importing your collection\nOr add songs one at a time. No account needed."
     },
     {
-      "start": 11.21,
-      "end": 18.92,
+      "start": 11.18,
+      "end": 18.44,
       "text": "Find any song as you type"
     },
     {
-      "start": 18.93,
-      "end": 29.81,
+      "start": 18.44,
+      "end": 28.72,
       "text": "Lyrics, chords and notes for every song\nSwitch between them with one tap."
     },
     {
-      "start": 29.81,
-      "end": 39.05,
+      "start": 28.72,
+      "end": 37.76,
       "text": "Star or flag the songs that matter to you\nFavourites, songs to practise: you decide what they mean."
     },
     {
-      "start": 39.05,
-      "end": 49.36,
+      "start": 37.77,
+      "end": 48.07,
       "text": "See your marks in every song list\nThen filter to show only the starred songs."
     },
     {
-      "start": 51.26,
-      "end": 59.06,
+      "start": 50.5,
+      "end": 58.18,
       "text": "Get to know your artists\nBios, plus every song you have by them."
     },
     {
-      "start": 60.82,
-      "end": 66.88,
+      "start": 59.9,
+      "end": 65.92,
       "text": "Setlists: your songs in playing order\nMake one for each gig, practice or singalong."
     },
     {
-      "start": 66.88,
-      "end": 75.93,
+      "start": 65.93,
+      "end": 75.14,
       "text": "Unlock a setlist to add songs"
     },
     {
-      "start": 81.93,
-      "end": 87.26,
+      "start": 84.52,
+      "end": 89.74,
       "text": "Remove a song with one tap\nIt stays in your collection."
     },
     {
-      "start": 87.26,
-      "end": 97.79,
+      "start": 89.74,
+      "end": 99.87,
       "text": "Drag songs into the order you want"
     },
     {
-      "start": 97.8,
-      "end": 103.13,
+      "start": 99.87,
+      "end": 104.95,
       "text": "Perform mode: play straight through the set"
     },
     {
-      "start": 108.98,
-      "end": 126.3,
+      "start": 110.6,
+      "end": 127.26,
       "text": "Playing again? Duplicate the setlist\nGive the copy a new name. The original stays as it is."
     },
     {
-      "start": 126.3,
-      "end": 135.09,
+      "start": 127.26,
+      "end": 136.43,
       "text": "Light or dark, your choice"
     },
     {
-      "start": 135.11,
-      "end": 140.11,
+      "start": 136.49,
+      "end": 141.49,
       "text": "Songbook\nWorks offline. Install it on your phone, tablet or laptop. Your data stays on your device.\nSongs & chords · Markdown notes · Stars & flags · Setlists · Perform mode · Import & export"
     }
   ]

@@ -229,8 +229,8 @@
     return on ? "Flagged. Select to remove the flag" : "Flag this song";
   }
   var CONTENT_FILTER_OPTIONS = [
-    { key: "lyrics", label: "Has lyrics", icon: SONG_ICON_LYRICS },
-    { key: "chords", label: "Has chords", icon: SONG_ICON_CHORDS },
+    { key: "lyrics", label: "Lyrics", icon: SONG_ICON_LYRICS },
+    { key: "chords", label: "Chords", icon: SONG_ICON_CHORDS },
     { key: "empty", label: "Empty", title: "No lyrics or chords yet", icon: SONG_ICON_NONE, groupEnd: true },
     { key: "starred", label: "Starred", title: "Only starred songs", icon: SONG_MARK_FILTER_ICON_STAR },
     { key: "flagged", label: "Flagged", title: "Only flagged songs", icon: SONG_MARK_FILTER_ICON_FLAG }
@@ -876,7 +876,7 @@
       get hasContentFilter() {
         return Object.values(this.contentFilters).some(Boolean);
       },
-      // Empty can't be combined with Has lyrics or Has chords: ticking it clears them, and the reverse.
+      // Empty can't be combined with Lyrics or Chords: ticking it clears them, and the reverse.
       // Starred and Flagged combine with any filter.
       setContentFilter(key, checked) {
         const filters = { ...this.contentFilters, [key]: checked };
@@ -891,7 +891,7 @@
       clearContentFilters() {
         this.contentFilters = noContentFilters();
       },
-      // Every ticked filter must match: Has lyrics and Has chords together mean both, and
+      // Every ticked filter must match: Lyrics and Chords together mean both, and
       // Starred and Flagged together mean both marks. A missing song matches only when no filter is on.
       matchesContentFilters(song) {
         if (!this.hasContentFilter) return true;

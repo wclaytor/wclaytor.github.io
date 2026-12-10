@@ -41,7 +41,25 @@ record({
       await demo.caption(title, subtitle, options);
       await demo.pause(subtitle ? 2000 : 1500);
     };
-    const click = (target, options) => demo.click(target, { ms: 800, ...options });
+    const click = (target, options) => demo.click(target, { ms: 1200, ...options });
+
+    // Glide by the clock. The kit waits after every small step, so on a busy machine each move
+    // takes longer and the demo grows by many seconds. Here a slow step means fewer steps instead.
+    demo.moveTo = async (target, { ms, position } = {}) => {
+      const to = await demo.pointOf(target, position);
+      const from = { ...demo.mouse };
+      const duration = ms ?? Math.min(900, Math.max(350, Math.hypot(to.x - from.x, to.y - from.y) * 1.1));
+      const start = Date.now();
+      let progress = 0;
+      while (progress < 1) {
+        await demo.pause(16);
+        progress = Math.min(1, (Date.now() - start) / duration);
+        const eased = progress < 0.5 ? 4 * progress ** 3 : 1 - (2 - 2 * progress) ** 3 / 2;
+        await page.mouse.move(from.x + (to.x - from.x) * eased, from.y + (to.y - from.y) * eased);
+      }
+      demo.mouse = to;
+      return to;
+    };
 
     // Scene 1: title card.
     await demo.showCursor(false);
@@ -135,7 +153,7 @@ record({
     const handle = row('Lighthouse for Two').locator('.drag-handle');
     await handle.scrollIntoViewIfNeeded();
     const target = await row('The Ballad of a Very Small Boat').boundingBox();
-    await demo.drag(handle, { x: target.x + 40, y: target.y + target.height + 10 }, { ms: 1800, after: 1300 });
+    await demo.drag(handle, { x: target.x + 40, y: target.y + target.height + 10 }, { ms: 2500, after: 1300 });
     await click(setlist.getByRole('group', { name: 'Editing setlist' }).getByRole('button', { name: 'Save', exact: true }), { after: 1600 });
     await expectOrder('My Toaster Believes in Me', 'The Ballad of a Very Small Boat', 'Lighthouse for Two', "Grandma's Radio", 'The Porch Light Song');
 

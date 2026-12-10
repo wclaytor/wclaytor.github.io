@@ -1,6 +1,6 @@
 # Songbook demo
 
-A tour of Songbook for people who haven't used it yet. It lasts 2 minutes 20 seconds. It
+A tour of Songbook for people who haven't used it yet. It lasts about 2 minutes 20 seconds. It
 shows how to import a collection, find a song, switch between lyrics, chords and notes,
 star and flag songs, and browse artists. It then explains setlists: how to add, remove and
 reorder songs, play through the set in perform mode, and duplicate a setlist. It ends by
@@ -8,7 +8,7 @@ switching to the light theme.
 
 ![Songbook demo: importing songs, viewing chords, starring and flagging a song, editing a setlist, perform mode and duplicating a setlist](songbook-demo.gif)
 
-- **Video:** [`songbook-demo.mp4`](songbook-demo.mp4) (1280 × 720, no audio, 2.9 MB)
+- **Video:** [`songbook-demo.mp4`](songbook-demo.mp4) (1280 × 720, no audio, 2.8 MB)
 - **Captions:** [`songbook-demo.vtt`](songbook-demo.vtt) (WebVTT, the same text as the on-screen captions)
 - **Poster image:** [`songbook-demo-poster.png`](songbook-demo-poster.png)
 
@@ -27,18 +27,18 @@ To show the video with captions on a web page:
 | 0:00 | Songbook | Title card. |
 | 0:04 | Start by importing your collection | A collection file is imported from the welcome screen. |
 | 0:11 | Find any song as you type | A search narrows the list to one song, which opens. |
-| 0:19 | Lyrics, chords and notes for every song | The song switches between its Lyrics, Chords and Notes views. |
-| 0:30 | Star or flag the songs that matter to you | The song is starred, then flagged. |
-| 0:39 | See your marks in every song list | The star and flag appear after the song's title. The **Starred** filter then shows only the starred songs. |
+| 0:18 | Lyrics, chords and notes for every song | The song switches between its Lyrics, Chords and Notes views. |
+| 0:29 | Star or flag the songs that matter to you | The song is starred, then flagged. |
+| 0:38 | See your marks in every song list | The star and flag appear after the song's title. The **Starred** filter then shows only the starred songs. |
 | 0:51 | Get to know your artists | An artist's bio and songs. |
-| 1:01 | Setlists: your songs in playing order | The **Setlists** tab, then the songs in *Front Porch Friday*. |
-| 1:07 | Unlock a setlist to add songs | The setlist is unlocked and *Lighthouse for Two* is added to the end. |
-| 1:22 | Remove a song with one tap | *Thirteen Shades of Almost Blue* is taken out of the setlist. |
-| 1:27 | Drag songs into the order you want | The new song is dragged up to third place, and the changes are saved. |
-| 1:38 | Perform mode: play straight through the set | A song opens from the setlist and **Next** moves to the next song. |
-| 1:49 | Playing again? Duplicate the setlist | *Front Porch Friday* is copied, the copy is named *Back Porch Saturday*, and both appear in the list of setlists. |
-| 2:06 | Light or dark, your choice | Dark mode is turned off in Settings. |
-| 2:15 | Songbook | End card listing the main features. |
+| 1:00 | Setlists: your songs in playing order | The **Setlists** tab, then the songs in *Front Porch Friday*. |
+| 1:06 | Unlock a setlist to add songs | The setlist is unlocked and *Lighthouse for Two* is added to the end. |
+| 1:25 | Remove a song with one tap | *Thirteen Shades of Almost Blue* is taken out of the setlist. |
+| 1:30 | Drag songs into the order you want | The new song is dragged up to third place, and the changes are saved. |
+| 1:40 | Perform mode: play straight through the set | A song opens from the setlist and **Next** moves to the next song. |
+| 1:51 | Playing again? Duplicate the setlist | *Front Porch Friday* is copied, the copy is named *Back Porch Saturday*, and both appear in the list of setlists. |
+| 2:07 | Light or dark, your choice | Dark mode is turned off in Settings. |
+| 2:16 | Songbook | End card listing the main features. |
 
 The full plan, including what was left out and why, is in [`storyboard.md`](storyboard.md).
 
