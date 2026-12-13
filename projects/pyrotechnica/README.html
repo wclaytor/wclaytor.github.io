@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pyrotechnica">
+  <title>Pyrotechnica</title>
+  
+  <!-- Bootstrap Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  
+  <!-- Theme Initialization - Prevent FOUC -->
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  
+  <style>
+    /* CSS Variables for Theme */
+    :root {
+      /* Light theme colors */
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8f9fa;
+      --bg-code: #f5f5f5;
+      --text-primary: #1a202c;
+      --text-secondary: #4a5568;
+      --text-muted: #718096;
+      --border-color: #e2e8f0;
+      --link-color: #3b82f6;
+      --link-hover: #2563eb;
+      --shadow: rgba(0, 0, 0, 0.1);
+      --code-text: #d63384;
+      --blockquote-border: #3b82f6;
+      --blockquote-bg: #eff6ff;
+      --table-header-bg: #f1f5f9;
+      --highlight-bg: #fef3c7;
+    }
+    
+    [data-theme="dark"] {
+      /* Dark theme colors */
+      --bg-primary: #1a202c;
+      --bg-secondary: #2d3748;
+      --bg-code: #2d3748;
+      --text-primary: #f7fafc;
+      --text-secondary: #e2e8f0;
+      --text-muted: #a0aec0;
+      --border-color: #4a5568;
+      --link-color: #60a5fa;
+      --link-hover: #93c5fd;
+      --shadow: rgba(0, 0, 0, 0.3);
+      --code-text: #f687b3;
+      --blockquote-border: #60a5fa;
+      --blockquote-bg: #1e3a5f;
+      --table-header-bg: #374151;
+      --highlight-bg: #7c2d12;
+    }
+    
+    /* Prevent FOUC */
+    [x-cloak] { display: none !important; }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background-color: var(--bg-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+    
+    /* Header Styling */
+    header {
+      background-color: var(--bg-primary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 4px var(--shadow);
+    }
+    
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .header-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    /* Theme Toggle Button */
+    .theme-toggle {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      border-radius: 0.375rem;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      font-size: 1.25rem;
+    }
+    
+    .theme-toggle:hover {
+      background-color: var(--bg-secondary);
+    }
+    
+    .theme-toggle:active {
+      transform: scale(0.95);
+    }
+    
+    .theme-toggle i {
+      transition: transform 0.3s ease;
+    }
+    
+    /* Main Content Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    
+    @media (max-width: 768px) {
+      .container {
+        padding: 1rem;
+      }
+    }
+    
+    /* Content Styling */
+    .content {
+      background-color: var(--bg-primary);
+      border-radius: 0.5rem;
+      padding: 2rem;
+      box-shadow: 0 1px 3px var(--shadow);
+    }
+    
+    @media (max-width: 768px) {
+      .content {
+        padding: 1.5rem;
+      }
+    }
+    
+    /* Typography */
+    h1, h2, h3, h4, h5, h6 {
+      color: var(--text-primary);
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    
+    h1 { font-size: 2.5rem; margin-top: 0; }
+    h2 { font-size: 2rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; }
+    h3 { font-size: 1.5rem; }
+    h4 { font-size: 1.25rem; }
+    h5 { font-size: 1.125rem; }
+    h6 { font-size: 1rem; }
+    
+    @media (max-width: 768px) {
+      h1 { font-size: 2rem; }
+      h2 { font-size: 1.75rem; }
+      h3 { font-size: 1.375rem; }
+    }
+    
+    p {
+      margin-bottom: 1rem;
+      color: var(--text-secondary);
+    }
+    
+    /* Links */
+    a {
+      color: var(--link-color);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    
+    a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+    
+    /* Lists */
+    ul, ol {
+      margin-bottom: 1rem;
+      padding-left: 2rem;
+      color: var(--text-secondary);
+    }
+    
+    li {
+      margin-bottom: 0.5rem;
+    }
+    
+    ul ul, ol ol, ul ol, ol ul {
+      margin-top: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    /* Code */
+    code {
+      background-color: var(--bg-code);
+      color: var(--code-text);
+      padding: 0.2rem 0.4rem;
+      border-radius: 0.25rem;
+      font-family: 'Monaco', 'Courier New', monospace;
+      font-size: 0.875rem;
+    }
+    
+    pre {
+      background-color: var(--bg-code);
+      border: 1px solid var(--border-color);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      overflow-x: auto;
+      margin-bottom: 1rem;
+    }
+    
+    pre code {
+      background: none;
+      padding: 0;
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+    
+    /* Blockquotes */
+    blockquote {
+      border-left: 4px solid var(--blockquote-border);
+      background-color: var(--blockquote-bg);
+      padding: 1rem 1.5rem;
+      margin: 1rem 0;
+      border-radius: 0.25rem;
+    }
+    
+    blockquote p {
+      margin-bottom: 0;
+      color: var(--text-primary);
+    }
+    
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+      overflow-x: auto;
+      display: block;
+    }
+    
+    @media (min-width: 768px) {
+      table {
+        display: table;
+      }
+    }
+    
+    thead {
+      background-color: var(--table-header-bg);
+    }
+    
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    th {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    td {
+      color: var(--text-secondary);
+    }
+    
+    tr:hover {
+      background-color: var(--bg-secondary);
+    }
+    
+    /* Horizontal Rule */
+    hr {
+      border: none;
+      border-top: 2px solid var(--border-color);
+      margin: 2rem 0;
+    }
+    
+    /* Images */
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 0.5rem;
+      margin: 1rem 0;
+    }
+    
+    /* Strong and Emphasis */
+    strong {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    em {
+      font-style: italic;
+    }
+    
+    /* Smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Respect reduced motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    
+    /* Print styles */
+    @media print {
+      body {
+        background: white;
+        color: black;
+      }
+      
+      header {
+        position: static;
+        box-shadow: none;
+      }
+      
+      .theme-toggle {
+        display: none;
+      }
+      
+      a {
+        color: #0066cc;
+        text-decoration: underline;
+      }
+      
+      pre, blockquote {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header with Theme Toggle -->
+  <header>
+    <div class="header-content">
+      <h1 class="header-title">Pyrotechnica</h1>
+      <button 
+        class="theme-toggle" 
+        onclick="toggleTheme()"
+        aria-label="Toggle theme"
+        title="Toggle light/dark theme">
+        <i class="bi bi-sun-fill" id="theme-icon-light" style="display: none;"></i>
+        <i class="bi bi-moon-stars-fill" id="theme-icon-dark" style="display: none;"></i>
+      </button>
+    </div>
+  </header>
+  
+  <!-- Main Content -->
+  <div class="container">
+    <div class="content">
+<h1 id="pyrotechnica-fireworks-simulator">🎆 Pyrotechnica - Fireworks Simulator</h1>
+<p><strong>A professional fireworks design and performance tool built with pure vanilla JavaScript and HTML5 Canvas.</strong></p>
+<p>Create stunning fireworks displays, design custom sequences, choreograph performances to a timeline, and export your creations as Markdown files for easy editing and version control.</p>
+<p><img alt="Pyrotechnica" src="https://img.shields.io/badge/🎆-Pyrotechnica-ff00aa?style=for-the-badge&amp;labelColor=000" />
+<img alt="Vanilla JS" src="https://img.shields.io/badge/Vanilla-JavaScript-F7DF1E?style=flat-square&amp;logo=javascript&amp;logoColor=black" />
+<img alt="HTML5 Canvas" src="https://img.shields.io/badge/HTML5-Canvas-E34F26?style=flat-square&amp;logo=html5&amp;logoColor=white" />
+<img alt="No Dependencies" src="https://img.shields.io/badge/Dependencies-Zero-success?style=flat-square" /></p>
+<hr />
+<h2 id="features">✨ Features</h2>
+<h3 id="firework-launchers">🚀 Firework Launchers</h3>
+<ul>
+<li><strong>10 Explosion Types</strong>: Spherical, Chrysanthemum, Ring, Willow, Double Burst, Crossette, Heart, Star, Spiral, and Mega Crackle</li>
+<li><strong>10 Color Palettes</strong>: Gold, Ruby, Sapphire, Emerald, Amethyst, Silver, Sunset, Azure, Rose, and Lime</li>
+<li><strong>Individual Triggering</strong>: Launch any firework type instantly with one click or keyboard shortcut</li>
+</ul>
+<h3 id="scenic-backgrounds">🌃 Scenic Backgrounds</h3>
+<p>Custom SVG silhouettes with elegant backlighting:</p>
+<ul>
+<li>Night Sky (default animated starfield)</li>
+<li>Baltimore Inner Harbor skyline</li>
+<li>Brooklyn Bridge, New York</li>
+<li>Mount Rushmore, South Dakota</li>
+<li>Eiffel Tower, Paris</li>
+<li>Tower Bridge, London</li>
+<li>Sydney Opera House</li>
+<li>Tokyo Tower</li>
+</ul>
+<h3 id="sequences">📋 Sequences</h3>
+<ul>
+<li>Create named sequences of multiple fireworks</li>
+<li>Control timing delays between launches</li>
+<li>Set precise horizontal positions (10-90%)</li>
+<li>Choose specific color palettes per firework</li>
+<li>Play sequences with one click</li>
+<li>Edit and delete existing sequences</li>
+</ul>
+<h3 id="performances">🎭 Performances</h3>
+<ul>
+<li>Choreograph sequences and individual fireworks on a visual timeline</li>
+<li>Create complex shows with precise timing</li>
+<li>Include automatic finale triggers</li>
+<li>Visual timeline with playback marker</li>
+<li>Play/Stop controls</li>
+</ul>
+<h3 id="markdown-importexport">💾 Markdown Import/Export</h3>
+<ul>
+<li>Save performances as human-readable Markdown files</li>
+<li>Easy editing in any text editor</li>
+<li>Version control friendly (Git compatible)</li>
+<li>Import performances from Markdown</li>
+<li>Share your creations with others</li>
+</ul>
+<hr />
+<h2 id="controls">🎮 Controls</h2>
+<h3 id="keyboard-shortcuts">Keyboard Shortcuts</h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1-9, 0</code></td>
+<td>Launch specific firework type</td>
+</tr>
+<tr>
+<td><code>F</code></td>
+<td>Trigger Grand Finale</td>
+</tr>
+<tr>
+<td><code>S</code></td>
+<td>Toggle sound on/off</td>
+</tr>
+<tr>
+<td><code>C</code></td>
+<td>Toggle confetti on/off</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mouse-controls">Mouse Controls</h3>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Click canvas</td>
+<td>Launch random firework at cursor position</td>
+</tr>
+<tr>
+<td>Click launcher button</td>
+<td>Launch specific firework type</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="performance-script-format">📝 Performance Script Format</h2>
+<p>Performances are saved as Markdown files with a simple, readable format:</p>
+<pre><code class="language-markdown"># My Performance
+
+## Events
+
+- 0:00 | sequence:Golden Cascade
+- 0:05 | firework:heart | x:30
+- 0:05 | firework:heart | x:70
+- 0:10 | firework:star | x:50 | palette:gold
+- 0:15 | sequence:Rainbow Wave
+- 0:25 | finale
+</code></pre>
+<h3 id="event-types">Event Types</h3>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MM:SS \| sequence:Name</code></td>
+<td>Play a named sequence</td>
+</tr>
+<tr>
+<td><code>MM:SS \| firework:type</code></td>
+<td>Launch single firework at center</td>
+</tr>
+<tr>
+<td><code>MM:SS \| firework:type \| x:position</code></td>
+<td>Launch at specific position (0-100)</td>
+</tr>
+<tr>
+<td><code>MM:SS \| firework:type \| x:pos \| palette:name</code></td>
+<td>With specific palette</td>
+</tr>
+<tr>
+<td><code>MM:SS \| finale</code></td>
+<td>Trigger grand finale</td>
+</tr>
+</tbody>
+</table>
+<h3 id="firework-types">Firework Types</h3>
+<p><code>spherical</code>, <code>chrysanthemum</code>, <code>ring</code>, <code>willow</code>, <code>double</code>, <code>crossette</code>, <code>heart</code>, <code>star</code>, <code>spiral</code>, <code>crackle</code></p>
+<h3 id="palette-names">Palette Names</h3>
+<p><code>gold</code>, <code>ruby</code>, <code>sapphire</code>, <code>emerald</code>, <code>amethyst</code>, <code>silver</code>, <code>sunset</code>, <code>azure</code>, <code>rose</code>, <code>lime</code></p>
+<hr />
+<h2 id="quick-start">🚀 Quick Start</h2>
+<ol>
+<li>Open <code>index.html</code> in any modern browser</li>
+<li>Click the launcher buttons to fire individual fireworks</li>
+<li>Press number keys <code>1-0</code> for quick launches</li>
+<li>Click anywhere on the canvas to launch at that position</li>
+<li>Press <code>F</code> for the Grand Finale!</li>
+</ol>
+<h3 id="creating-a-sequence">Creating a Sequence</h3>
+<ol>
+<li>Go to the <strong>Sequences</strong> tab</li>
+<li>Click <strong>+ New Sequence</strong></li>
+<li>Enter a name for your sequence</li>
+<li>Select a firework type from the grid</li>
+<li>Set the delay (milliseconds before this firework)</li>
+<li>Set the X position (10-90%)</li>
+<li>Choose a palette (or Random)</li>
+<li>Click <strong>Add</strong> to add the step</li>
+<li>Repeat for more fireworks</li>
+<li>Click <strong>Save Sequence</strong></li>
+</ol>
+<h3 id="creating-a-performance">Creating a Performance</h3>
+<ol>
+<li>Go to the <strong>Performance</strong> tab</li>
+<li>Click <strong>+ New Performance</strong></li>
+<li>Enter a name</li>
+<li>Write your performance script in Markdown format</li>
+<li>Click <strong>Save Performance</strong></li>
+<li>Select your performance from the dropdown</li>
+<li>Click <strong>▶ Play</strong> to watch the show!</li>
+</ol>
+<hr />
+<h2 id="data-storage">💾 Data Storage</h2>
+<p>Pyrotechnica automatically saves your sequences and performances to browser localStorage. Your creations persist between sessions.</p>
+<h3 id="exporting">Exporting</h3>
+<ul>
+<li><strong>Sequences</strong>: Click "Export All" in the Sequences tab to download all sequences as Markdown</li>
+<li><strong>Performances</strong>: Select a performance and click "Export" to download as Markdown</li>
+</ul>
+<h3 id="importing">Importing</h3>
+<ul>
+<li>Click "Import" and paste Markdown content or upload a <code>.md</code> file</li>
+<li>Imported data is merged with existing sequences/performances</li>
+</ul>
+<hr />
+<h2 id="default-sequences">🎆 Default Sequences</h2>
+<p>Pyrotechnica comes with four pre-built sequences:</p>
+<table>
+<thead>
+<tr>
+<th>Sequence</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Golden Cascade</strong></td>
+<td>Three willow fireworks followed by a spherical burst</td>
+</tr>
+<tr>
+<td><strong>Heart Burst</strong></td>
+<td>Triple heart explosions</td>
+</tr>
+<tr>
+<td><strong>Rainbow Wave</strong></td>
+<td>Five spherical bursts across the sky in rainbow colors</td>
+</tr>
+<tr>
+<td><strong>Star Spiral</strong></td>
+<td>Star and spiral combination</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="demo-performance">🎬 Demo Performance</h2>
+<p>Click the <strong>🎬 DEMO</strong> button to play the built-in "New Year Spectacular" - a 45-second choreographed show demonstrating all the features.</p>
+<hr />
+<h2 id="technical-details">🔬 Technical Details</h2>
+<h3 id="architecture">Architecture</h3>
+<ul>
+<li>Single HTML file with embedded CSS and JavaScript</li>
+<li>HTML5 Canvas for all firework rendering</li>
+<li>Web Audio API for synthesized sound effects</li>
+<li>CSS backgrounds for scenic locations</li>
+<li>localStorage for data persistence</li>
+</ul>
+<h3 id="performance-optimizations">Performance Optimizations</h3>
+<ul>
+<li>Object pooling with typed arrays</li>
+<li>Ring buffer trails</li>
+<li>Particle limits with early culling</li>
+<li>Cached color parsing</li>
+<li>Gradient caching</li>
+</ul>
+<h3 id="particle-system">Particle System</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Range</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gravity</td>
+<td>0.02-0.12</td>
+<td>Floaty to droopy</td>
+</tr>
+<tr>
+<td>Drag</td>
+<td>0.98-0.992</td>
+<td>Quick stop to long travel</td>
+</tr>
+<tr>
+<td>Life</td>
+<td>40-140 frames</td>
+<td>Duration of visibility</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="browser-support">🌐 Browser Support</h2>
+<ul>
+<li>✅ Chrome 60+</li>
+<li>✅ Firefox 55+</li>
+<li>✅ Safari 11+</li>
+<li>✅ Edge 79+</li>
+<li>✅ Mobile browsers</li>
+</ul>
+<hr />
+<h2 id="license">📜 License</h2>
+<p>MIT License - Feel free to use, modify, and share!</p>
+<hr />
+<h2 id="credits">🙏 Credits</h2>
+<p>Based on the NYE 2025 Fireworks Spectacular, enhanced with:</p>
+<ul>
+<li>Professional control panel interface</li>
+<li>Sequence creation system</li>
+<li>Performance timeline editor</li>
+<li>Markdown import/export</li>
+<li>Scenic backgrounds</li>
+<li>Futuristic UI design</li>
+</ul>
+<hr />
+<p align="center">
+  <strong>🎆 Create Your Own Fireworks Show! 🎆</strong><br>
+  <em>Design, choreograph, and share stunning pyrotechnic displays</em>
+</p>
+    </div>
+  </div>
+  
+  <!-- Theme Toggle Script -->
+  <script>
+    // Initialize theme icons on page load
+    function updateThemeIcon() {
+      const theme = document.documentElement.getAttribute('data-theme');
+      const lightIcon = document.getElementById('theme-icon-light');
+      const darkIcon = document.getElementById('theme-icon-dark');
+      
+      if (theme === 'dark') {
+        lightIcon.style.display = 'block';
+        darkIcon.style.display = 'none';
+      } else {
+        lightIcon.style.display = 'none';
+        darkIcon.style.display = 'block';
+      }
+    }
+    
+    // Toggle theme function
+    function toggleTheme() {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateThemeIcon();
+    }
+    
+    // Update icon on load
+    updateThemeIcon();
+    
+    // Listen for system theme changes
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      if (!localStorage.getItem('theme')) {
+        const newTheme = e.matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', newTheme);
+        updateThemeIcon();
+      }
+    });
+  </script>
+</body>
+</html>
