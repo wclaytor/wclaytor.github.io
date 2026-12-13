@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Whorl">
+  <title>Whorl</title>
+  
+  <!-- Bootstrap Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  
+  <!-- Theme Initialization - Prevent FOUC -->
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  
+  <style>
+    /* CSS Variables for Theme */
+    :root {
+      /* Light theme colors */
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8f9fa;
+      --bg-code: #f5f5f5;
+      --text-primary: #1a202c;
+      --text-secondary: #4a5568;
+      --text-muted: #718096;
+      --border-color: #e2e8f0;
+      --link-color: #3b82f6;
+      --link-hover: #2563eb;
+      --shadow: rgba(0, 0, 0, 0.1);
+      --code-text: #d63384;
+      --blockquote-border: #3b82f6;
+      --blockquote-bg: #eff6ff;
+      --table-header-bg: #f1f5f9;
+      --highlight-bg: #fef3c7;
+    }
+    
+    [data-theme="dark"] {
+      /* Dark theme colors */
+      --bg-primary: #1a202c;
+      --bg-secondary: #2d3748;
+      --bg-code: #2d3748;
+      --text-primary: #f7fafc;
+      --text-secondary: #e2e8f0;
+      --text-muted: #a0aec0;
+      --border-color: #4a5568;
+      --link-color: #60a5fa;
+      --link-hover: #93c5fd;
+      --shadow: rgba(0, 0, 0, 0.3);
+      --code-text: #f687b3;
+      --blockquote-border: #60a5fa;
+      --blockquote-bg: #1e3a5f;
+      --table-header-bg: #374151;
+      --highlight-bg: #7c2d12;
+    }
+    
+    /* Prevent FOUC */
+    [x-cloak] { display: none !important; }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background-color: var(--bg-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+    
+    /* Header Styling */
+    header {
+      background-color: var(--bg-primary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 4px var(--shadow);
+    }
+    
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .header-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    /* Theme Toggle Button */
+    .theme-toggle {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      border-radius: 0.375rem;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      font-size: 1.25rem;
+    }
+    
+    .theme-toggle:hover {
+      background-color: var(--bg-secondary);
+    }
+    
+    .theme-toggle:active {
+      transform: scale(0.95);
+    }
+    
+    .theme-toggle i {
+      transition: transform 0.3s ease;
+    }
+    
+    /* Main Content Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    
+    @media (max-width: 768px) {
+      .container {
+        padding: 1rem;
+      }
+    }
+    
+    /* Content Styling */
+    .content {
+      background-color: var(--bg-primary);
+      border-radius: 0.5rem;
+      padding: 2rem;
+      box-shadow: 0 1px 3px var(--shadow);
+    }
+    
+    @media (max-width: 768px) {
+      .content {
+        padding: 1.5rem;
+      }
+    }
+    
+    /* Typography */
+    h1, h2, h3, h4, h5, h6 {
+      color: var(--text-primary);
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    
+    h1 { font-size: 2.5rem; margin-top: 0; }
+    h2 { font-size: 2rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; }
+    h3 { font-size: 1.5rem; }
+    h4 { font-size: 1.25rem; }
+    h5 { font-size: 1.125rem; }
+    h6 { font-size: 1rem; }
+    
+    @media (max-width: 768px) {
+      h1 { font-size: 2rem; }
+      h2 { font-size: 1.75rem; }
+      h3 { font-size: 1.375rem; }
+    }
+    
+    p {
+      margin-bottom: 1rem;
+      color: var(--text-secondary);
+    }
+    
+    /* Links */
+    a {
+      color: var(--link-color);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    
+    a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+    
+    /* Lists */
+    ul, ol {
+      margin-bottom: 1rem;
+      padding-left: 2rem;
+      color: var(--text-secondary);
+    }
+    
+    li {
+      margin-bottom: 0.5rem;
+    }
+    
+    ul ul, ol ol, ul ol, ol ul {
+      margin-top: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    /* Code */
+    code {
+      background-color: var(--bg-code);
+      color: var(--code-text);
+      padding: 0.2rem 0.4rem;
+      border-radius: 0.25rem;
+      font-family: 'Monaco', 'Courier New', monospace;
+      font-size: 0.875rem;
+    }
+    
+    pre {
+      background-color: var(--bg-code);
+      border: 1px solid var(--border-color);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      overflow-x: auto;
+      margin-bottom: 1rem;
+    }
+    
+    pre code {
+      background: none;
+      padding: 0;
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+    
+    /* Blockquotes */
+    blockquote {
+      border-left: 4px solid var(--blockquote-border);
+      background-color: var(--blockquote-bg);
+      padding: 1rem 1.5rem;
+      margin: 1rem 0;
+      border-radius: 0.25rem;
+    }
+    
+    blockquote p {
+      margin-bottom: 0;
+      color: var(--text-primary);
+    }
+    
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+      overflow-x: auto;
+      display: block;
+    }
+    
+    @media (min-width: 768px) {
+      table {
+        display: table;
+      }
+    }
+    
+    thead {
+      background-color: var(--table-header-bg);
+    }
+    
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    th {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    td {
+      color: var(--text-secondary);
+    }
+    
+    tr:hover {
+      background-color: var(--bg-secondary);
+    }
+    
+    /* Horizontal Rule */
+    hr {
+      border: none;
+      border-top: 2px solid var(--border-color);
+      margin: 2rem 0;
+    }
+    
+    /* Images */
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 0.5rem;
+      margin: 1rem 0;
+    }
+    
+    /* Strong and Emphasis */
+    strong {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    em {
+      font-style: italic;
+    }
+    
+    /* Smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Respect reduced motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    
+    /* Print styles */
+    @media print {
+      body {
+        background: white;
+        color: black;
+      }
+      
+      header {
+        position: static;
+        box-shadow: none;
+      }
+      
+      .theme-toggle {
+        display: none;
+      }
+      
+      a {
+        color: #0066cc;
+        text-decoration: underline;
+      }
+      
+      pre, blockquote {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header with Theme Toggle -->
+  <header>
+    <div class="header-content">
+      <h1 class="header-title">Whorl</h1>
+      <button 
+        class="theme-toggle" 
+        onclick="toggleTheme()"
+        aria-label="Toggle theme"
+        title="Toggle light/dark theme">
+        <i class="bi bi-sun-fill" id="theme-icon-light" style="display: none;"></i>
+        <i class="bi bi-moon-stars-fill" id="theme-icon-dark" style="display: none;"></i>
+      </button>
+    </div>
+  </header>
+  
+  <!-- Main Content -->
+  <div class="container">
+    <div class="content">
+      <h1 id="whorl">Whorl</h1>
+<p>Whorl is a pad instrument for phones and tablets that writes Strudel code. You play pads, build loops and arrange a song. Every move is also a line of code you can read, edit and export.</p>
+<p>This repository was first named <code>strudel-mpc</code>.</p>
+<h2 id="see-it-in-action">See it in action</h2>
+<p><a href="docs/demo/whorl-demo.mp4"><img alt="Whorl demo: play the starter beat, make a pad from one line of Strudel, build a loop and a song, mix it, and edit the code" src="docs/demo/whorl-demo.gif" /></a></p>
+<p>This 55-second demo plays the starter beat, makes a new pad from one line of Strudel, adds it to a loop and the song, mixes it, and edits the song's code. <a href="docs/demo/whorl-demo.mp4">Watch the MP4</a> or read <a href="docs/demo/README.md">how the demo was made</a>. All data in it is invented.</p>
+<h2 id="what-it-does">What it does</h2>
+<ul>
+<li><strong>Pads.</strong> Four banks of 16 pads. A pad holds a sample or a Strudel snippet, with level, pan, filter, room, delay and effects.</li>
+<li><strong>Samples.</strong> Upload WAV, MP3 or M4A files, record from the microphone, trim, chop, reverse and normalize. Add sample packs from GitHub repositories.</li>
+<li><strong>Loop.</strong> The pads become the steps of a lane. Set velocity with the strip, record hits in real time, mute lanes.</li>
+<li><strong>Song.</strong> Arrange loops into sections, or launch loops from the pads and capture what you play.</li>
+<li><strong>Mixer.</strong> A fader, mute and solo for every pad; group faders; master level and shared sends.</li>
+<li><strong>Code.</strong> The whole song as Strudel code. Edit it and the pads follow. Export a Strudel file, open the song in Strudel, or render a WAV file.</li>
+<li><strong>Library.</strong> Songs save themselves on your device. Back up and restore the whole library.</li>
+<li><strong>App.</strong> Installs to the home screen, works offline, and asks before it updates.</li>
+</ul>
+<p>Everything you make stays on your device. Whorl sends nothing to a server.</p>
+<h2 id="run-it">Run it</h2>
+<p>You need Node.js 22 or later. All runtime packages are in <code>vendor/</code>, so the app itself needs no registry.</p>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>ci
+npm<span class="w"> </span>run<span class="w"> </span>build<span class="w">      </span><span class="c1"># writes dist/</span>
+npm<span class="w"> </span>run<span class="w"> </span>preview<span class="w">    </span><span class="c1"># serves dist/ at http://127.0.0.1:4173/whorl/</span>
+</code></pre></div>
+
+<p>For development with live reload, run <code>npm run dev</code>.</p>
+<h2 id="check-it">Check it</h2>
+<p>Build first: the UI tests and a few unit tests read <code>dist/</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>npm run lint</code></td>
+<td>Strict type check and the style lint (tokens only)</td>
+</tr>
+<tr>
+<td><code>npx vitest run</code></td>
+<td>Unit tests: model, code generation, parser, audio, storage, build output</td>
+</tr>
+<tr>
+<td><code>npx playwright test --project=tablet-landscape</code></td>
+<td>UI tests at tablet size</td>
+</tr>
+<tr>
+<td><code>npx playwright test</code></td>
+<td>Every project: tablet, phone portrait, phone landscape, WebKit, Firefox, Lighthouse</td>
+</tr>
+<tr>
+<td><code>npm run rtm</code></td>
+<td>Every requirement in <code>docs/qa/rtm/rtm.csv</code> has a passing test (run the tests first, with <code>WHORL_RESULTS=1</code> for Vitest)</td>
+</tr>
+</tbody>
+</table>
+<p>The UI tests run with one worker, because each one plays real audio. <code>docs/qa/quality-profile.md</code> explains the test set-up. <code>docs/device-checklist.md</code> lists the checks that need a real device.</p>
+<h2 id="how-it-is-built">How it is built</h2>
+<div class="highlight"><pre><span></span><code><span class="nx">src</span><span class="o">/</span><span class="nx">model</span><span class="o">/</span><span class="w">     </span><span class="nx">The</span><span class="w"> </span><span class="nx">song</span><span class="p">:</span><span class="w"> </span><span class="nx">pads</span><span class="p">,</span><span class="w"> </span><span class="nx">loops</span><span class="p">,</span><span class="w"> </span><span class="nx">arrangement</span><span class="p">,</span><span class="w"> </span><span class="nx">mixer</span><span class="p">.</span><span class="w"> </span><span class="nx">Pure</span><span class="w"> </span><span class="nx">functions</span><span class="p">.</span>
+<span class="nx">src</span><span class="o">/</span><span class="nx">codegen</span><span class="o">/</span><span class="w">   </span><span class="nx">Song</span><span class="w"> </span><span class="nx">to</span><span class="w"> </span><span class="nx">Strudel</span><span class="w"> </span><span class="nx">code</span><span class="p">,</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="nx">edited</span><span class="w"> </span><span class="nx">code</span><span class="w"> </span><span class="nx">back</span><span class="w"> </span><span class="nx">to</span><span class="w"> </span><span class="nx">the</span><span class="w"> </span><span class="nx">song</span><span class="p">.</span>
+<span class="nx">src</span><span class="o">/</span><span class="nx">engine</span><span class="o">/</span><span class="w">    </span><span class="nx">The</span><span class="w"> </span><span class="nx">only</span><span class="w"> </span><span class="nx">code</span><span class="w"> </span><span class="nx">that</span><span class="w"> </span><span class="nx">imports</span><span class="w"> </span><span class="nx">Strudel</span><span class="p">.</span>
+<span class="nx">src</span><span class="o">/</span><span class="nx">audio</span><span class="o">/</span><span class="w">     </span><span class="nx">WAV</span><span class="w"> </span><span class="nx">encoder</span><span class="p">,</span><span class="w"> </span><span class="nx">trim</span><span class="p">,</span><span class="w"> </span><span class="nx">chop</span><span class="p">,</span><span class="w"> </span><span class="nx">reverse</span><span class="p">,</span><span class="w"> </span><span class="nx">normalize</span><span class="p">.</span>
+<span class="nx">src</span><span class="o">/</span><span class="nx">storage</span><span class="o">/</span><span class="w">   </span><span class="nx">IndexedDB</span><span class="p">,</span><span class="w"> </span><span class="nx">migrations</span><span class="p">,</span><span class="w"> </span><span class="nx">autosave</span><span class="p">,</span><span class="w"> </span><span class="nx">backup</span><span class="p">.</span>
+<span class="nx">src</span><span class="o">/</span><span class="nx">state</span><span class="o">/</span><span class="w">     </span><span class="nx">App</span><span class="w"> </span><span class="nx">state</span><span class="p">.</span>
+<span class="nx">src</span><span class="o">/</span><span class="nx">ui</span><span class="o">/</span><span class="w">        </span><span class="nx">The</span><span class="w"> </span><span class="nx">screens</span><span class="p">.</span>
+<span class="nx">e2e</span><span class="o">/</span><span class="w">           </span><span class="nx">Playwright</span><span class="w"> </span><span class="nx">tests</span><span class="p">.</span>
+<span class="nx">vendor</span><span class="o">/</span><span class="w">        </span><span class="nx">Runtime</span><span class="w"> </span><span class="nx">packages</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nx">tarballs</span><span class="p">.</span>
+<span class="nx">design</span><span class="o">/</span><span class="w">        </span><span class="nx">Design</span><span class="w"> </span><span class="nx">tokens</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="nx">icon</span><span class="w"> </span><span class="nx">sources</span><span class="p">.</span>
+</code></pre></div>
+
+<ul>
+<li>The song model is the source of truth. The screens and the code view both show it.</li>
+<li>Colours, type, spacing and radii come only from <code>design/system/tokens.json</code>. Run <code>npm run tokens</code> after changing it.</li>
+<li>To add or upgrade a runtime package, follow the steps at the top of <code>scripts/vendor/vendor.mjs</code>.</li>
+</ul>
+<h2 id="hosting">Hosting</h2>
+<p>The app is built for a sub-folder, <code>/whorl/</code> by default, as GitHub Pages serves a project site. Set <code>WHORL_BASE</code> to change it. Set <code>WHORL_SOURCE_URL</code> to the public address of the source, which the About screen links to.</p>
+<h2 id="publish-to-github-pages">Publish to GitHub Pages</h2>
+<p>Whorl is a static site, so GitHub Pages can host it. Publish only the contents of <code>dist/</code>, the folder the build writes. Nothing else in the repository is needed on the site.</p>
+<h3 id="1-set-the-base-path">1. Set the base path</h3>
+<p>GitHub Pages serves a project site at <code>https://&lt;owner&gt;.github.io/&lt;repo&gt;/</code>. <code>WHORL_BASE</code> must match that <code>/&lt;repo&gt;/</code> part, with a slash at each end, or the app will not find its scripts, icons or service worker.</p>
+<table>
+<thead>
+<tr>
+<th>Where you publish</th>
+<th><code>WHORL_BASE</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A repository named <code>whorl</code></td>
+<td><code>/whorl/</code> (the default)</td>
+</tr>
+<tr>
+<td>A repository named <code>strudel-mpc</code></td>
+<td><code>/strudel-mpc/</code></td>
+</tr>
+<tr>
+<td>A user or organisation site (<code>&lt;owner&gt;.github.io</code>) or a custom domain</td>
+<td><code>/</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-choose-how-to-publish">2. Choose how to publish</h3>
+<p><strong>Option A: let CI publish it (recommended).</strong> <code>.github/workflows/ci.yml</code> already builds, tests and publishes <code>dist/</code> on every push to <code>main</code>.</p>
+<ol>
+<li>In the repository on GitHub, open <strong>Settings → Pages</strong>.</li>
+<li>Under <strong>Build and deployment → Source</strong>, choose <strong>GitHub Actions</strong>.</li>
+<li>If the repository is not named <code>whorl</code>, change <code>WHORL_BASE</code> in the <code>env:</code> block of <code>ci.yml</code> to match.</li>
+<li>Push to <code>main</code>. When the <code>deploy</code> job finishes, the site address appears in the job summary and under <strong>Settings → Pages</strong>.</li>
+</ol>
+<p>The workflow only publishes if every test passes.</p>
+<p><strong>Option B: publish by hand from a branch.</strong> Use this if you do not want to use the workflow.</p>
+<ol>
+<li>Build with the right base path and source address, for example:</li>
+</ol>
+<p><code>bash
+   npm ci
+   WHORL_BASE=/strudel-mpc/ WHORL_SOURCE_URL=https://github.com/wclaytor/strudel-mpc npm run build</code></p>
+<ol start="2">
+<li>Create or check out a publishing branch, such as <code>gh-pages</code>, kept separate from the source code.</li>
+<li>Delete everything already on that branch except <code>.git</code>. File names in <code>assets/</code> change with every build, so old files would otherwise build up.</li>
+<li>Copy the <strong>contents</strong> of <code>dist/</code> to the root of the branch (not the <code>dist</code> folder itself). See the file list below.</li>
+<li>Add an empty file named <code>.nojekyll</code> at the root. It tells GitHub Pages to serve the files as they are, without processing them with Jekyll.</li>
+<li>Commit and push the branch.</li>
+<li>In <strong>Settings → Pages</strong>, set <strong>Source</strong> to <strong>Deploy from a branch</strong>, then choose that branch and the <code>/ (root)</code> folder.</li>
+</ol>
+<p>Do not publish from the <code>/docs</code> folder on <code>main</code>: that folder holds the project documentation, not the built app.</p>
+<h3 id="3-files-to-copy">3. Files to copy</h3>
+<p>Copy every file and folder inside <code>dist/</code>, keeping the same layout. A build produces these:</p>
+<div class="highlight"><pre><span></span><code><span class="n">index</span><span class="o">.</span><span class="n">html</span><span class="w">                 </span><span class="n">The</span><span class="w"> </span><span class="n">app</span><span class="w"> </span><span class="n">page</span>
+<span class="n">manifest</span><span class="o">.</span><span class="n">webmanifest</span><span class="w">       </span><span class="n">Install</span><span class="w"> </span><span class="n">details</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">home</span><span class="w"> </span><span class="n">screen</span>
+<span class="n">sw</span><span class="o">.</span><span class="n">js</span><span class="w">                      </span><span class="n">Service</span><span class="w"> </span><span class="n">worker</span><span class="p">,</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">offline</span><span class="w"> </span><span class="n">use</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">updates</span>
+<span class="n">workbox</span><span class="o">-&lt;</span><span class="nb">hash</span><span class="o">&gt;.</span><span class="n">js</span><span class="w">          </span><span class="n">Library</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">service</span><span class="w"> </span><span class="n">worker</span><span class="w"> </span><span class="n">loads</span>
+<span class="n">LICENSE</span><span class="o">.</span><span class="n">txt</span><span class="w">                </span><span class="n">Whorl</span><span class="s1">'s licence</span>
+<span class="n">THIRD_PARTY_LICENSES</span><span class="o">.</span><span class="n">txt</span><span class="w">   </span><span class="n">Licences</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">included</span><span class="w"> </span><span class="n">packages</span>
+<span class="n">assets</span><span class="o">/</span><span class="n">index</span><span class="o">-&lt;</span><span class="nb">hash</span><span class="o">&gt;.</span><span class="n">js</span><span class="w">     </span><span class="n">App</span><span class="w"> </span><span class="n">code</span>
+<span class="n">assets</span><span class="o">/</span><span class="n">index</span><span class="o">-&lt;</span><span class="nb">hash</span><span class="o">&gt;.</span><span class="n">css</span><span class="w">    </span><span class="n">Styles</span>
+<span class="n">assets</span><span class="o">/</span><span class="n">editor</span><span class="o">-&lt;</span><span class="nb">hash</span><span class="o">&gt;.</span><span class="n">js</span><span class="w">    </span><span class="n">Code</span><span class="w"> </span><span class="n">editor</span>
+<span class="n">assets</span><span class="o">/</span><span class="n">strudel</span><span class="o">-&lt;</span><span class="nb">hash</span><span class="o">&gt;.</span><span class="n">js</span><span class="w">   </span><span class="n">Strudel</span><span class="w"> </span><span class="n">audio</span><span class="w"> </span><span class="n">engine</span>
+<span class="n">assets</span><span class="o">/*.</span><span class="n">woff</span><span class="p">,</span><span class="w"> </span><span class="o">*.</span><span class="n">woff2</span><span class="w">     </span><span class="n">Fonts</span><span class="w"> </span><span class="p">(</span><span class="n">JetBrains</span><span class="w"> </span><span class="n">Mono</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">Space</span><span class="w"> </span><span class="n">Grotesk</span><span class="p">)</span>
+<span class="n">icons</span><span class="o">/</span><span class="n">apple</span><span class="o">-</span><span class="n">touch</span><span class="o">-</span><span class="n">icon</span><span class="o">.</span><span class="n">png</span>
+<span class="n">icons</span><span class="o">/</span><span class="n">icon</span><span class="o">-</span><span class="mf">192.</span><span class="n">png</span>
+<span class="n">icons</span><span class="o">/</span><span class="n">icon</span><span class="o">-</span><span class="mf">512.</span><span class="n">png</span>
+<span class="n">icons</span><span class="o">/</span><span class="n">icon</span><span class="o">-</span><span class="n">maskable</span><span class="o">-</span><span class="mf">512.</span><span class="n">png</span>
+<span class="n">icons</span><span class="o">/</span><span class="n">icon</span><span class="o">.</span><span class="n">svg</span>
+</code></pre></div>
+
+<p><code>&lt;hash&gt;</code> is a code that changes when the file's content changes, for example <code>index-C6JAUww-.js</code>. Copy the files exactly as the build names them; do not rename them. Add <code>.nojekyll</code> only when publishing from a branch (Option B).</p>
+<p>Do not copy <code>src/</code>, <code>public/</code>, <code>vendor/</code>, <code>node_modules/</code> or any other source folder. The build already includes what the site needs from them.</p>
+<h3 id="4-check-the-site">4. Check the site</h3>
+<ol>
+<li>Open the site address. The pads should load and play.</li>
+<li>Open <strong>About</strong> and check the version and the source link.</li>
+<li>Reload once with the network turned off. The app should still open, which shows the service worker is working.</li>
+</ol>
+<p>If the page is blank, <code>WHORL_BASE</code> is probably wrong: rebuild with the correct value and publish again. To test a build before publishing, run <code>npm run preview</code> with the same <code>WHORL_BASE</code>. It serves <code>dist/</code> at <code>http://127.0.0.1:4173</code> followed by that base path, for example <code>http://127.0.0.1:4173/strudel-mpc/</code>.</p>
+<h2 id="licence">Licence</h2>
+<p>Whorl is free software under the GNU Affero General Public License, version 3 or later. See <code>LICENSE</code>. It is built on <a href="https://strudel.cc">Strudel</a>, which uses the same licence. <code>THIRD_PARTY_LICENSES.txt</code> lists every package Whorl includes.</p>
+    </div>
+  </div>
+  
+  <!-- Theme Toggle Script -->
+  <script>
+    // Initialize theme icons on page load
+    function updateThemeIcon() {
+      const theme = document.documentElement.getAttribute('data-theme');
+      const lightIcon = document.getElementById('theme-icon-light');
+      const darkIcon = document.getElementById('theme-icon-dark');
+      
+      if (theme === 'dark') {
+        lightIcon.style.display = 'block';
+        darkIcon.style.display = 'none';
+      } else {
+        lightIcon.style.display = 'none';
+        darkIcon.style.display = 'block';
+      }
+    }
+    
+    // Toggle theme function
+    function toggleTheme() {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateThemeIcon();
+    }
+    
+    // Update icon on load
+    updateThemeIcon();
+    
+    // Listen for system theme changes
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      if (!localStorage.getItem('theme')) {
+        const newTheme = e.matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', newTheme);
+        updateThemeIcon();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+{
+  "name": "whorl-demo",
+  "durationSeconds": 54.9,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "marks": [
+    {
+      "label": "start",
+      "seconds": 0
+    },
+    {
+      "label": "poster",
+      "seconds": 22.91
+    },
+    {
+      "label": "end",
+      "seconds": 54.92
+    }
+  ],
+  "captions": [
+    {
+      "start": 0,
+      "end": 3,
+      "text": "Whorl\nPlay pads, build a song, and get Strudel code."
+    },
+    {
+      "start": 3.46,
+      "end": 6.97,
+      "text": "Start with a beat that is ready to play\nEvery new song comes with drums and a bass line"
+    },
+    {
+      "start": 6.97,
+      "end": 16.47,
+      "text": "Make a new sound with one line of code\nPad A10: Glimmer"
+    },
+    {
+      "start": 16.47,
+      "end": 25.34,
+      "text": "Shape it with knobs\nLevel, filter, room and delay on every pad"
+    },
+    {
+      "start": 25.34,
+      "end": 30.89,
+      "text": "Stack pads into a loop"
+    },
+    {
+      "start": 30.89,
+      "end": 37.11,
+      "text": "Arrange loops into a song"
+    },
+    {
+      "start": 37.11,
+      "end": 43.99,
+      "text": "Mix every pad\nFaders, mute and solo"
+    },
+    {
+      "start": 43.99,
+      "end": 50.91,
+      "text": "Edit the code, and the pads follow\nChange the tempo from 100 to 124"
+    },
+    {
+      "start": 50.92,
+      "end": 54.92,
+      "text": "Whorl\nYour song is code you can read, edit and share.\n16 pads × 4 banks · Loops · Song · Mixer · Strudel code · Works offline"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "note": "Invented for the Whorl demo. The song is the starter song every new user gets; the demo adds one pad typed through the app's own dialog.",
+  "newPad": {
+    "pad": "A10",
+    "name": "Glimmer",
+    "code": "note(\"e4 g4 b4 d5\").s(\"triangle\").decay(.25)"
+  },
+  "knobs": [
+    { "name": "Room", "dragUp": 70 },
+    { "name": "Delay", "dragUp": 55 }
+  ],
+  "mixer": { "fader": "Hat level", "dragDown": 45, "mute": "Mute Bass" },
+  "code": { "find": "100", "replace": "124" }
+}
