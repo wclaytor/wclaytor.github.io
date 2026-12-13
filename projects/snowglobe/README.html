@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Snowglobe">
+  <title>Snowglobe</title>
+  
+  <!-- Bootstrap Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  
+  <!-- Theme Initialization - Prevent FOUC -->
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  
+  <style>
+    /* CSS Variables for Theme */
+    :root {
+      /* Light theme colors */
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8f9fa;
+      --bg-code: #f5f5f5;
+      --text-primary: #1a202c;
+      --text-secondary: #4a5568;
+      --text-muted: #718096;
+      --border-color: #e2e8f0;
+      --link-color: #3b82f6;
+      --link-hover: #2563eb;
+      --shadow: rgba(0, 0, 0, 0.1);
+      --code-text: #d63384;
+      --blockquote-border: #3b82f6;
+      --blockquote-bg: #eff6ff;
+      --table-header-bg: #f1f5f9;
+      --highlight-bg: #fef3c7;
+    }
+    
+    [data-theme="dark"] {
+      /* Dark theme colors */
+      --bg-primary: #1a202c;
+      --bg-secondary: #2d3748;
+      --bg-code: #2d3748;
+      --text-primary: #f7fafc;
+      --text-secondary: #e2e8f0;
+      --text-muted: #a0aec0;
+      --border-color: #4a5568;
+      --link-color: #60a5fa;
+      --link-hover: #93c5fd;
+      --shadow: rgba(0, 0, 0, 0.3);
+      --code-text: #f687b3;
+      --blockquote-border: #60a5fa;
+      --blockquote-bg: #1e3a5f;
+      --table-header-bg: #374151;
+      --highlight-bg: #7c2d12;
+    }
+    
+    /* Prevent FOUC */
+    [x-cloak] { display: none !important; }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background-color: var(--bg-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+    
+    /* Header Styling */
+    header {
+      background-color: var(--bg-primary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 4px var(--shadow);
+    }
+    
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .header-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    /* Theme Toggle Button */
+    .theme-toggle {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      border-radius: 0.375rem;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      font-size: 1.25rem;
+    }
+    
+    .theme-toggle:hover {
+      background-color: var(--bg-secondary);
+    }
+    
+    .theme-toggle:active {
+      transform: scale(0.95);
+    }
+    
+    .theme-toggle i {
+      transition: transform 0.3s ease;
+    }
+    
+    /* Main Content Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    
+    @media (max-width: 768px) {
+      .container {
+        padding: 1rem;
+      }
+    }
+    
+    /* Content Styling */
+    .content {
+      background-color: var(--bg-primary);
+      border-radius: 0.5rem;
+      padding: 2rem;
+      box-shadow: 0 1px 3px var(--shadow);
+    }
+    
+    @media (max-width: 768px) {
+      .content {
+        padding: 1.5rem;
+      }
+    }
+    
+    /* Typography */
+    h1, h2, h3, h4, h5, h6 {
+      color: var(--text-primary);
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    
+    h1 { font-size: 2.5rem; margin-top: 0; }
+    h2 { font-size: 2rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; }
+    h3 { font-size: 1.5rem; }
+    h4 { font-size: 1.25rem; }
+    h5 { font-size: 1.125rem; }
+    h6 { font-size: 1rem; }
+    
+    @media (max-width: 768px) {
+      h1 { font-size: 2rem; }
+      h2 { font-size: 1.75rem; }
+      h3 { font-size: 1.375rem; }
+    }
+    
+    p {
+      margin-bottom: 1rem;
+      color: var(--text-secondary);
+    }
+    
+    /* Links */
+    a {
+      color: var(--link-color);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    
+    a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+    
+    /* Lists */
+    ul, ol {
+      margin-bottom: 1rem;
+      padding-left: 2rem;
+      color: var(--text-secondary);
+    }
+    
+    li {
+      margin-bottom: 0.5rem;
+    }
+    
+    ul ul, ol ol, ul ol, ol ul {
+      margin-top: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    /* Code */
+    code {
+      background-color: var(--bg-code);
+      color: var(--code-text);
+      padding: 0.2rem 0.4rem;
+      border-radius: 0.25rem;
+      font-family: 'Monaco', 'Courier New', monospace;
+      font-size: 0.875rem;
+    }
+    
+    pre {
+      background-color: var(--bg-code);
+      border: 1px solid var(--border-color);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      overflow-x: auto;
+      margin-bottom: 1rem;
+    }
+    
+    pre code {
+      background: none;
+      padding: 0;
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+    
+    /* Blockquotes */
+    blockquote {
+      border-left: 4px solid var(--blockquote-border);
+      background-color: var(--blockquote-bg);
+      padding: 1rem 1.5rem;
+      margin: 1rem 0;
+      border-radius: 0.25rem;
+    }
+    
+    blockquote p {
+      margin-bottom: 0;
+      color: var(--text-primary);
+    }
+    
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+      overflow-x: auto;
+      display: block;
+    }
+    
+    @media (min-width: 768px) {
+      table {
+        display: table;
+      }
+    }
+    
+    thead {
+      background-color: var(--table-header-bg);
+    }
+    
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    th {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    td {
+      color: var(--text-secondary);
+    }
+    
+    tr:hover {
+      background-color: var(--bg-secondary);
+    }
+    
+    /* Horizontal Rule */
+    hr {
+      border: none;
+      border-top: 2px solid var(--border-color);
+      margin: 2rem 0;
+    }
+    
+    /* Images */
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 0.5rem;
+      margin: 1rem 0;
+    }
+    
+    /* Strong and Emphasis */
+    strong {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    em {
+      font-style: italic;
+    }
+    
+    /* Smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Respect reduced motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    
+    /* Print styles */
+    @media print {
+      body {
+        background: white;
+        color: black;
+      }
+      
+      header {
+        position: static;
+        box-shadow: none;
+      }
+      
+      .theme-toggle {
+        display: none;
+      }
+      
+      a {
+        color: #0066cc;
+        text-decoration: underline;
+      }
+      
+      pre, blockquote {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header with Theme Toggle -->
+  <header>
+    <div class="header-content">
+      <h1 class="header-title">Snowglobe</h1>
+      <button 
+        class="theme-toggle" 
+        onclick="toggleTheme()"
+        aria-label="Toggle theme"
+        title="Toggle light/dark theme">
+        <i class="bi bi-sun-fill" id="theme-icon-light" style="display: none;"></i>
+        <i class="bi bi-moon-stars-fill" id="theme-icon-dark" style="display: none;"></i>
+      </button>
+    </div>
+  </header>
+  
+  <!-- Main Content -->
+  <div class="container">
+    <div class="content">
+      <h1 id="snowglobe">Snowglobe</h1>
+<p><em>A little world of winter magic.</em></p>
+<p>Snowglobe is a client-side, installable Three.js keepsake. Explore eight procedurally modeled winter scenes, shake the snow, engrave the pedestal, and send a miniature world as a link or a PNG. Everything needed at runtime ships with the site. There are no accounts, API keys, analytics, or server-side components.</p>
+<p><img alt="Christmas Village in the desktop app" src="tests/e2e/globe.spec.ts-snapshots/desktop-linux.png" /></p>
+<h2 id="run-locally">Run locally</h2>
+<p>Use Node.js 24 and npm. The project pins dependencies in <code>package-lock.json</code>.</p>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>ci
+npm<span class="w"> </span>run<span class="w"> </span>dev
+</code></pre></div>
+
+<p>Open the URL printed by Vite, usually <code>http://localhost:5173/</code>. Use a browser with WebGL 2 and hardware acceleration. The WebGL fallback shows a still of the village and a retry action.</p>
+<p>For a production build with offline support, run</p>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>run<span class="w"> </span>build
+npm<span class="w"> </span>run<span class="w"> </span>preview
+</code></pre></div>
+
+<p>Serve the generated <code>dist/</code> over HTTPS or localhost. Browser modules and service workers require an HTTP origin. During development the service worker is disabled to keep hot reload predictable.</p>
+<h2 id="explore">Explore</h2>
+<table>
+<thead>
+<tr>
+<th>Scene</th>
+<th>Look for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Christmas Village</td>
+<td>A clock tower, lamplit bridge, wrapped gifts and golden tree lights</td>
+</tr>
+<tr>
+<td>The North Pole</td>
+<td>Moving workshop gears, a passing sleigh and reindeer</td>
+</tr>
+<tr>
+<td>Silent Night</td>
+<td>A full moon, mist, a chapel and a lantern-lined path</td>
+</tr>
+<tr>
+<td>Northern Lights</td>
+<td>Two moving aurora curtains, their lake reflection and sparks from a fire</td>
+</tr>
+<tr>
+<td>Winter Wonderland</td>
+<td>Three skaters, the moving scarf and a robin on a twig arm</td>
+</tr>
+<tr>
+<td>Christmas Express</td>
+<td>A steam engine and three coaches, tunnel, viaduct and signals</td>
+</tr>
+<tr>
+<td>Gingerbread Christmas</td>
+<td>A peppermint path, icing, gumdrops and dancing gingerbread figures</td>
+</tr>
+<tr>
+<td>A Cozy Christmas</td>
+<td>A cabin hearth, rocking chairs, stacked firewood and a family of deer</td>
+</tr>
+</tbody>
+</table>
+<p>Drag or swipe to rotate and change elevation. Scroll or pinch to zoom. Click or tap the globe, drag rapidly, or use <strong>Shake the Globe</strong>. Double-click or double-tap to return to the front. A short tap delay distinguishes a reset from a shake.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Space</td>
+<td>Shake, or activate the keyboard-focused button</td>
+</tr>
+<tr>
+<td>Left / right</td>
+<td>Previous / next scene</td>
+</tr>
+<tr>
+<td>R</td>
+<td>Reset the view</td>
+</tr>
+<tr>
+<td>S</td>
+<td>Toggle sound</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Pause or resume</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Enter or leave fullscreen where supported</td>
+</tr>
+<tr>
+<td>H</td>
+<td>Hide or show controls</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Close a panel or return from immersive mode</td>
+</tr>
+<tr>
+<td>Tab / Shift+Tab</td>
+<td>Move between controls</td>
+</tr>
+</tbody>
+</table>
+<p>The controls fade after 24 seconds of inactivity. Movement, touch, or keyboard focus brings them back. Pausing holds the view. A shake resumes it. Reduced motion follows the system preference on first load, slows the animation and disables automatic camera movement and rocking.</p>
+<h2 id="make-it-yours">Make it yours</h2>
+<ul>
+<li><strong>Scenes</strong> opens the gallery. Mark favorites with the hearts to choose the scenes that cycle. With no favorites, automatic rotation includes every scene.</li>
+<li><strong>Customize</strong> opens the live globe preview. Choose a finish, nameplate, lettering and ornamentation. The inscription fits up to 32 characters. Clear it to show the scene title again. The bundled typefaces support Latin and additional scripts, including Cyrillic. Coverage varies by typeface.</li>
+<li><strong>Snow</strong> offers eight styles. Endless Winter replenishes the falling flakes. Classic Globe lets the water and flakes settle until the next shake. Intensity scales the active fraction of the particle budget.</li>
+<li><strong>Lighting</strong> adjusts the miniature’s lamps, lighting, atmosphere and bloom. Aurora intensity appears in Northern Lights.</li>
+<li><strong>Camera</strong> controls rotation direction and speed, zoom and viewing angle.</li>
+<li><strong>Audio</strong> has master, ambient, music and effects levels. The first visit starts muted. Web Audio starts after a gesture and sound opt-in. The music is synthesized, and choosing None leaves the effects and soundscape available.</li>
+<li><strong>Settings</strong> opens Experience first. It includes the countdown, automatic scene changes, power and motion preferences. An empty date counts down to Christmas at local midnight. A custom date stops at zero.</li>
+<li><strong>Ambient mode</strong> hides the interface, slowly rotates the view, maintains snow and cycles the selection. Use Escape, H or the upper-right corner to return. The optional screen wake lock requires browser and OS support.</li>
+<li><strong>Physical shaking</strong> is a session-only opt-in. The app asks for permission when the switch is enabled on platforms that require it. Haptics appear where vibration is available.</li>
+<li>Use the reset in an individual section or <strong>Restore all defaults</strong>. Preferences and favorite scene IDs live in local storage under <code>snowglobe.v1</code> and <code>snowglobe.hearts</code>. Favorites are separate from the visual settings.</li>
+</ul>
+<h2 id="share-and-photograph">Share and photograph</h2>
+<p><strong>Share → Copy link</strong> serializes visual settings, orientation and the inscription into a validated <code>#v1.</code> fragment. The fragment uses URL-safe Base64 of UTF-8 JSON. <strong>Anyone with the link can read the inscription.</strong> The encoding provides no secrecy. Avoid including sensitive information. The link does not change the recipient’s audio, permissions, countdown or quality settings.</p>
+<p><strong>Share → Photo mode</strong> renders the current 3D scene again with its glass pass, lighting, flakes, reflections and nameplate. Select square, portrait (3:4) or landscape (about 3:2), a long edge of 1080, 2048, 3072 or 4096 pixels, and optionally transparency. Export framing limits extreme zoom to keep the globe in view. The transparent export retains the glass, interior sky and contact shadow. Native file sharing depends on the device. Download PNG works independently.</p>
+<h2 id="install-and-use-offline">Install and use offline</h2>
+<ol>
+<li>Visit the production site over HTTPS or localhost and wait for <strong>Ready to enjoy offline</strong> on the initial successful installation.</li>
+<li>Use the browser’s Install action, or Share → Add to Home Screen on supported iOS versions.</li>
+<li>Reopen from the same origin and path. The service worker precaches the application shell, scene code, fonts, icons and eight thumbnails. Audio and geometry are generated locally.</li>
+<li>When a newer worker is waiting, <strong>Update Snowglobe</strong> activates the update and reloads. Closing and reopening all tabs also allows a waiting worker to activate.</li>
+</ol>
+<p>The browser can evict site data. If that happens, open the app online to prepare the cache again. Private browsing may restrict persistence or installation.</p>
+<h2 id="deploy">Deploy</h2>
+<p>The default Vite base is <code>/</code>. To target the repository path, use the same base for building and previewing.</p>
+<div class="highlight"><pre><span></span><code><span class="nv">BASE_PATH</span><span class="o">=</span>/snowglobe/<span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>build
+<span class="nv">BASE_PATH</span><span class="o">=</span>/snowglobe/<span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>preview
+</code></pre></div>
+
+<p>The base controls asset URLs, manifest scope, start URL, service worker and navigation fallback. Include both slashes. Set the variable in the environment when using a shell without POSIX inline assignments.</p>
+<p><a href=".github/workflows/pages.yml">The GitHub Pages workflow</a> runs on pushes to <code>main</code> or a manual dispatch. Select <strong>GitHub Actions</strong> as the source in repository Settings → Pages. It installs the locked dependencies, runs lint and unit tests, type-checks, builds, uploads <code>dist/</code> and deploys via the Pages environment. It defaults to <code>/&lt;repository-name&gt;/</code>. Set the repository Actions variable <code>BASE_PATH</code> to <code>/</code> for a root site or custom domain.</p>
+<h2 id="verification">Verification</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>npm run typecheck</code></td>
+<td>Strict TypeScript including tests and config</td>
+</tr>
+<tr>
+<td><code>npm run lint</code></td>
+<td>ESLint on application and test code</td>
+</tr>
+<tr>
+<td><code>npm run test</code></td>
+<td>Vitest physics, validated storage, audio preferences, sharing, scene wrapping, countdown and device tiers</td>
+</tr>
+<tr>
+<td><code>npm run test:e2e</code></td>
+<td>Playwright production startup, offline switching, inputs, focus, settings, sharing, PNG pixels, reduced motion, context recovery and screenshot comparisons</td>
+</tr>
+<tr>
+<td><code>BASE_PATH=/snowglobe/ npm run test:e2e -- -g boots</code></td>
+<td>Pages manifest, service worker, reload and all eight scenes offline</td>
+</tr>
+</tbody>
+</table>
+<p>The browser runner uses <code>CHROMIUM_PATH</code>, a system Chromium at <code>/usr/bin/chromium</code>, or Playwright’s Chromium. If needed, run <code>npx playwright install chromium</code>. The tests use a production preview on port 4173 for root or 4174 for a custom base. Close any stale preview before running so the runner builds fresh files. The preview uses a strict port to prevent testing the wrong origin. The checked-in visual references use Linux Chromium with a paused view and a tolerance for particle timing and antialiasing.</p>
+<p>Review <a href="tests/e2e/globe.spec.ts-snapshots/desktop-linux.png">desktop</a>, <a href="tests/e2e/globe.spec.ts-snapshots/phone-linux.png">phone</a> and <a href="tests/e2e/globe.spec.ts-snapshots/landscape-linux.png">landscape</a> before accepting intentional visual changes with <code>npm run test:e2e -- --update-snapshots</code>.</p>
+<h2 id="rendering-and-maintenance">Rendering and maintenance</h2>
+<ul>
+<li><code>src/core/</code> owns the camera, framing, canvas backdrop, photo capture and quality caps. A stationary camera can cache the static layer’s color and depth. Animated geometry and particles continue to depth-test against it.</li>
+<li><code>src/globe/</code> builds the lathed base and curved plaque. A shader intersects orthographic rays with a sphere to apply rim highlights, transmission distortion, frost, reflections, tone mapping and selective highlight glow.</li>
+<li><code>src/objects/</code> contains a local transform stack, instanced shape batches, animated subgroups and reusable scenery. The lighting is art-directed. Contact shadows use soft, localized geometry.</li>
+<li><code>src/snow/</code> integrates bounded positions and velocities in typed arrays. A WebGL point shader draws the flakes and glitter. The simulation uses fluid drag, turbulent currents, a damped impulse and a flat settling floor.</li>
+<li><code>src/scenes/</code> registers the worlds and lazily builds the selected scene. At the midpoint of a transition, the manager removes and disposes the previous graph, updates the lighting and nameplate, crossfades sound and sets the new particles in motion.</li>
+<li><code>src/app/</code>, <code>src/audio/</code> and <code>src/ui/</code> coordinate input, permissions, persistence, procedural audio, accessible dialogs and the service worker.</li>
+</ul>
+<p>To add a scene, write a builder that uses <code>Model</code> and optional settings. Group moving pieces with <code>moving</code> or register a per-frame callback in <code>ticks</code>. Append the title, description, builder, colors and snow rate to <code>src/scenes/registry.ts</code>. Keep existing scene indices stable for links. Update the scene range in settings, the audio palette and the tests. With the dev server on port 5173, <code>node scripts/gallery.mjs</code> regenerates the gallery and app icons from the real renderer. <code>node scripts/profile.mjs</code> samples frame times, geometry and draw calls with a forced GPU readback. <code>node scripts/inspect.mjs</code> saves desktop and phone captures in the temporary directory using a running root production preview.</p>
+<table>
+<thead>
+<tr>
+<th>Quality</th>
+<th style="text-align: right;">Particle budget cap</th>
+<th style="text-align: right;">Frame target</th>
+<th style="text-align: right;">Pixel ratio cap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ultra</td>
+<td style="text-align: right;">25,000</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>High</td>
+<td style="text-align: right;">12,000</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">1.8</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td style="text-align: right;">6,000</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">1.5</td>
+</tr>
+<tr>
+<td>Low</td>
+<td style="text-align: right;">2,000</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">1.25</td>
+</tr>
+<tr>
+<td>Battery saver</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>Auto uses available processor, device memory and pointer information. It can lower the tier after sustained slow frames. Battery saver overrides the selection. Lower settings simplify the glass and skip the bloom kernel. Rendering pauses in hidden tabs and while the animation is paused and the view is unchanged.</p>
+<h2 id="scope-and-limitations">Scope and limitations</h2>
+<p>The glass, atmospheric lighting, room reflections and shadows are real-time approximations. Snow collides with the spherical boundary and an interior floor. Individual roofs and branches do not accumulate simulated flakes. The particle budget and visual targets are tunable. Software WebGL is substantially slower than a hardware GPU. A 4096-pixel export may exceed the memory budget on older phones. Use a smaller size on those devices.</p>
+<p>Automated checks use Chromium, including touch and reduced-motion emulation. Native OS installation, physical motion, vibration, wake locks, system share sheets and sustained frame rates on representative hardware require device testing.</p>
+<p>See <a href="ATTRIBUTION.md">artwork, audio and licensing</a> for sources and license notices.</p>
+    </div>
+  </div>
+  
+  <!-- Theme Toggle Script -->
+  <script>
+    // Initialize theme icons on page load
+    function updateThemeIcon() {
+      const theme = document.documentElement.getAttribute('data-theme');
+      const lightIcon = document.getElementById('theme-icon-light');
+      const darkIcon = document.getElementById('theme-icon-dark');
+      
+      if (theme === 'dark') {
+        lightIcon.style.display = 'block';
+        darkIcon.style.display = 'none';
+      } else {
+        lightIcon.style.display = 'none';
+        darkIcon.style.display = 'block';
+      }
+    }
+    
+    // Toggle theme function
+    function toggleTheme() {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateThemeIcon();
+    }
+    
+    // Update icon on load
+    updateThemeIcon();
+    
+    // Listen for system theme changes
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      if (!localStorage.getItem('theme')) {
+        const newTheme = e.matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', newTheme);
+        updateThemeIcon();
+      }
+    });
+  </script>
+</body>
+</html>

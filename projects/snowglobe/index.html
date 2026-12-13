@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#081426" />
+    <meta name="description" content="A little world of winter magic." />
+    <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <title>Snowglobe</title>
+    <script type="module" crossorigin src="/assets/index-CkHiqSEF.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/three-EfiPH_ou.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DbRDD1lU.css">
+  <link rel="manifest" href="/manifest.webmanifest"></head>
+  <body>
+    <canvas id="room" aria-hidden="true"></canvas>
+    <div id="viewport">
+      <main id="stage" aria-label="Interactive snow globe"><canvas id="globe" role="img"></canvas></main>
+    </div>
+    <div id="ui"></div>
+    <button id="return" hidden data-do="hide" aria-label="Show controls"></button>
+    <div id="notice" role="status"></div>
+    <div id="intro">
+      <div class="fall" aria-hidden="true"></div>
+      <svg viewBox="-24 -24 48 48" aria-hidden="true">
+        <defs>
+          <path
+            id="branch"
+            d="M0 0V-21M-4 -17L0 -13L4 -17M-5.5 -12L0 -7L5.5 -12M0 -7L4.05 -7L6.06 -3.5"
+          />
+        </defs>
+        <use href="#branch" />
+        <use href="#branch" transform="rotate(60)" />
+        <use href="#branch" transform="rotate(120)" />
+        <use href="#branch" transform="rotate(180)" />
+        <use href="#branch" transform="rotate(240)" />
+        <use href="#branch" transform="rotate(300)" />
+      </svg>
+      <div>Snowglobe</div>
+      <p>A little world of winter magic.</p>
+      <progress id="progress" max="100" value="6" aria-label="Loading globe"></progress>
+    </div>
+  </body>
+</html>

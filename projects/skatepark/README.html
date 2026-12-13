@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SKATEPARK">
+  <title>SKATEPARK</title>
+  
+  <!-- Bootstrap Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  
+  <!-- Theme Initialization - Prevent FOUC -->
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  
+  <style>
+    /* CSS Variables for Theme */
+    :root {
+      /* Light theme colors */
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8f9fa;
+      --bg-code: #f5f5f5;
+      --text-primary: #1a202c;
+      --text-secondary: #4a5568;
+      --text-muted: #718096;
+      --border-color: #e2e8f0;
+      --link-color: #3b82f6;
+      --link-hover: #2563eb;
+      --shadow: rgba(0, 0, 0, 0.1);
+      --code-text: #d63384;
+      --blockquote-border: #3b82f6;
+      --blockquote-bg: #eff6ff;
+      --table-header-bg: #f1f5f9;
+      --highlight-bg: #fef3c7;
+    }
+    
+    [data-theme="dark"] {
+      /* Dark theme colors */
+      --bg-primary: #1a202c;
+      --bg-secondary: #2d3748;
+      --bg-code: #2d3748;
+      --text-primary: #f7fafc;
+      --text-secondary: #e2e8f0;
+      --text-muted: #a0aec0;
+      --border-color: #4a5568;
+      --link-color: #60a5fa;
+      --link-hover: #93c5fd;
+      --shadow: rgba(0, 0, 0, 0.3);
+      --code-text: #f687b3;
+      --blockquote-border: #60a5fa;
+      --blockquote-bg: #1e3a5f;
+      --table-header-bg: #374151;
+      --highlight-bg: #7c2d12;
+    }
+    
+    /* Prevent FOUC */
+    [x-cloak] { display: none !important; }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background-color: var(--bg-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+    
+    /* Header Styling */
+    header {
+      background-color: var(--bg-primary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 4px var(--shadow);
+    }
+    
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .header-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    /* Theme Toggle Button */
+    .theme-toggle {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      border-radius: 0.375rem;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      font-size: 1.25rem;
+    }
+    
+    .theme-toggle:hover {
+      background-color: var(--bg-secondary);
+    }
+    
+    .theme-toggle:active {
+      transform: scale(0.95);
+    }
+    
+    .theme-toggle i {
+      transition: transform 0.3s ease;
+    }
+    
+    /* Main Content Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    
+    @media (max-width: 768px) {
+      .container {
+        padding: 1rem;
+      }
+    }
+    
+    /* Content Styling */
+    .content {
+      background-color: var(--bg-primary);
+      border-radius: 0.5rem;
+      padding: 2rem;
+      box-shadow: 0 1px 3px var(--shadow);
+    }
+    
+    @media (max-width: 768px) {
+      .content {
+        padding: 1.5rem;
+      }
+    }
+    
+    /* Typography */
+    h1, h2, h3, h4, h5, h6 {
+      color: var(--text-primary);
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    
+    h1 { font-size: 2.5rem; margin-top: 0; }
+    h2 { font-size: 2rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; }
+    h3 { font-size: 1.5rem; }
+    h4 { font-size: 1.25rem; }
+    h5 { font-size: 1.125rem; }
+    h6 { font-size: 1rem; }
+    
+    @media (max-width: 768px) {
+      h1 { font-size: 2rem; }
+      h2 { font-size: 1.75rem; }
+      h3 { font-size: 1.375rem; }
+    }
+    
+    p {
+      margin-bottom: 1rem;
+      color: var(--text-secondary);
+    }
+    
+    /* Links */
+    a {
+      color: var(--link-color);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    
+    a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+    
+    /* Lists */
+    ul, ol {
+      margin-bottom: 1rem;
+      padding-left: 2rem;
+      color: var(--text-secondary);
+    }
+    
+    li {
+      margin-bottom: 0.5rem;
+    }
+    
+    ul ul, ol ol, ul ol, ol ul {
+      margin-top: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    /* Code */
+    code {
+      background-color: var(--bg-code);
+      color: var(--code-text);
+      padding: 0.2rem 0.4rem;
+      border-radius: 0.25rem;
+      font-family: 'Monaco', 'Courier New', monospace;
+      font-size: 0.875rem;
+    }
+    
+    pre {
+      background-color: var(--bg-code);
+      border: 1px solid var(--border-color);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      overflow-x: auto;
+      margin-bottom: 1rem;
+    }
+    
+    pre code {
+      background: none;
+      padding: 0;
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+    
+    /* Blockquotes */
+    blockquote {
+      border-left: 4px solid var(--blockquote-border);
+      background-color: var(--blockquote-bg);
+      padding: 1rem 1.5rem;
+      margin: 1rem 0;
+      border-radius: 0.25rem;
+    }
+    
+    blockquote p {
+      margin-bottom: 0;
+      color: var(--text-primary);
+    }
+    
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+      overflow-x: auto;
+      display: block;
+    }
+    
+    @media (min-width: 768px) {
+      table {
+        display: table;
+      }
+    }
+    
+    thead {
+      background-color: var(--table-header-bg);
+    }
+    
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    th {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    td {
+      color: var(--text-secondary);
+    }
+    
+    tr:hover {
+      background-color: var(--bg-secondary);
+    }
+    
+    /* Horizontal Rule */
+    hr {
+      border: none;
+      border-top: 2px solid var(--border-color);
+      margin: 2rem 0;
+    }
+    
+    /* Images */
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 0.5rem;
+      margin: 1rem 0;
+    }
+    
+    /* Strong and Emphasis */
+    strong {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    em {
+      font-style: italic;
+    }
+    
+    /* Smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Respect reduced motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    
+    /* Print styles */
+    @media print {
+      body {
+        background: white;
+        color: black;
+      }
+      
+      header {
+        position: static;
+        box-shadow: none;
+      }
+      
+      .theme-toggle {
+        display: none;
+      }
+      
+      a {
+        color: #0066cc;
+        text-decoration: underline;
+      }
+      
+      pre, blockquote {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header with Theme Toggle -->
+  <header>
+    <div class="header-content">
+      <h1 class="header-title">SKATEPARK</h1>
+      <button 
+        class="theme-toggle" 
+        onclick="toggleTheme()"
+        aria-label="Toggle theme"
+        title="Toggle light/dark theme">
+        <i class="bi bi-sun-fill" id="theme-icon-light" style="display: none;"></i>
+        <i class="bi bi-moon-stars-fill" id="theme-icon-dark" style="display: none;"></i>
+      </button>
+    </div>
+  </header>
+  
+  <!-- Main Content -->
+  <div class="container">
+    <div class="content">
+      <h1 id="skatepark">SKATEPARK</h1>
+<p><img alt="The live opening shot of Sunset Beach" src="docs/title.jpg" /></p>
+<p>A single-player Three.js skateboarding game for WebGL 2 browsers. Start in the plaza at golden hour, ride the rail down to the beach, or head for the vert deck and practice a transfer. There are six modes, three camera views and three original instrumental tracks.</p>
+<h2 id="play-from-source">Play from source</h2>
+<p>Use Node.js 22.12+ or 24 with npm. The project has been tested on Node 24.</p>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>ci
+npm<span class="w"> </span>run<span class="w"> </span>dev
+</code></pre></div>
+
+<p>Open the address Vite prints. Press <strong>Enter twice</strong> to start Free Skate. On a standard controller, press <strong>Menu</strong>, then <strong>A / Cross</strong>. Some browsers need a click or keypress before they'll play music and sound effects.</p>
+<p><strong>First line</strong> — Hold W down the center of the plaza. The short kicker lines you up with the First Light rail. A closely aligned landing catches it automatically. Hold L for a more forgiving approach, release to drop off or pop an ollie to get out early. Use short taps of A or D to center the balance marker. Hold Shift as you land to keep a combo going with a manual. Roll away for a second to bank your points.</p>
+<p><img alt="A 50-50 grind on the First Light rail during Free Skate" src="docs/grind.jpg" /></p>
+<h2 id="build-install-and-play-offline">Build, install and play offline</h2>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>run<span class="w"> </span>build
+npm<span class="w"> </span>run<span class="w"> </span>preview
+</code></pre></div>
+
+<p>Open the preview at the localhost address printed by Vite. For deployment, serve the entire <code>dist/</code> folder from a single HTTPS origin. Relative asset paths work at a subdirectory such as <code>/games/skatepark/</code>. The service worker needs HTTPS or localhost. Development mode does not register it.</p>
+<ol>
+<li>Visit the production build online once. Let the title load and the service worker finish caching the build.</li>
+<li>In desktop Chrome or Edge, select the install icon in the address bar or the install option in the browser menu. On Android use <strong>Install app</strong>. In iOS Safari use <strong>Share → Add to Home Screen</strong> where supported.</li>
+<li>Launch from the installed icon or reopen the same URL. To check offline play, disconnect after the initial cache completes and reload. The included PWA test checks the full cache, a fresh offline launch and a scored trick.</li>
+</ol>
+<p>The game requests standalone landscape presentation. Mobile browsers can override orientation. Rotate your device to landscape and enable <strong>Settings → Touch controls</strong> if needed. Use the left pad to push, brake and steer, the right buttons for tricks, and swipe the open area for the camera. Fullscreen is available on browsers that expose the Fullscreen API.</p>
+<p>Scores, unlocks, achievements, settings and remaps live in localStorage on the current origin. Clearing site data removes them. If persistent storage is blocked, the session can still run in memory. Close all old tabs and reopen to use a newly cached build.</p>
+<h2 id="controls">Controls</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Keyboard</th>
+<th>Controller</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steer, balance, spin in air</td>
+<td>A / D</td>
+<td>Left stick</td>
+</tr>
+<tr>
+<td>Push / brake</td>
+<td>W / S</td>
+<td>RT / LT</td>
+</tr>
+<tr>
+<td>Crouch, then release to ollie</td>
+<td>Space</td>
+<td>A / Cross</td>
+</tr>
+<tr>
+<td>Kickflip / heelflip</td>
+<td>J / K</td>
+<td>X / Square, B / Circle</td>
+</tr>
+<tr>
+<td>Pop shove-it</td>
+<td>I</td>
+<td>RB / R1</td>
+</tr>
+<tr>
+<td>Grind, slide or wallride</td>
+<td>Hold L</td>
+<td>Hold Y / Triangle</td>
+</tr>
+<tr>
+<td>Manual</td>
+<td>Hold left Shift</td>
+<td>Hold LB / L1</td>
+</tr>
+<tr>
+<td>Indy / melon in air</td>
+<td>U / O</td>
+<td>LT / RT</td>
+</tr>
+<tr>
+<td>Orbit the camera</td>
+<td>Arrows</td>
+<td>Right stick</td>
+</tr>
+<tr>
+<td>Cycle chase, street and wide cameras</td>
+<td>C</td>
+<td>Right stick click</td>
+</tr>
+<tr>
+<td>Respawn at the selected drop-in</td>
+<td>R</td>
+<td>View / Select</td>
+</tr>
+<tr>
+<td>Pause</td>
+<td>Esc</td>
+<td>Menu / Start</td>
+</tr>
+<tr>
+<td>Navigate menus</td>
+<td>Arrows</td>
+<td>D-pad or left stick</td>
+</tr>
+<tr>
+<td>Confirm / back</td>
+<td>Enter / Esc</td>
+<td>A / B or Cross / Circle</td>
+</tr>
+</tbody>
+</table>
+<p>Use <strong>Settings → Remap Controls</strong> to change any binding. Select a device and action, then press a key, button or stick direction. Hold Esc or B to cancel. The guide follows your active device. Dead zone and sensitivity affect the analog sticks. Controller vibration requires browser and hardware support.</p>
+<h3 id="trick-lines">Trick lines</h3>
+<ul>
+<li>Tap a flip on the ground to pop automatically, or start it while airborne. Tap J twice quickly for a double kickflip. Combine J and I within 180 ms for a varial. Add steering for a 360 flip.</li>
+<li>Hold back while popping for a nollie, or while starting a manual for a nose manual. On the keyboard use S for back. Steer as a grab begins for a nose or tail grab.</li>
+<li>Approach a rail with L for a 50-50. Add manual for a 5-0, steer left or right for a boardslide or lipslide, or hold forward or back for a noseslide or tailslide. Ride parallel to a tall wall and hold L to wallride.</li>
+<li>On vert, build speed and let the transition turn you back into the pipe. To transfer, release a charged ollie just before the lip. Release steering before landing to let the board straighten. Odd half-turns land switch.</li>
+<li>Fill Special by banking combos. Press J + K for a Pacific Flip or K + I for a Tidal Spin. The controller equivalents are the corresponding face buttons and right bumper. <strong>Trick Guide</strong> has five pages of moves and combinations.</li>
+</ul>
+<h2 id="modes-and-progression">Modes and progression</h2>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Objective</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Free Skate</td>
+<td>Explore without a timer. Find collectibles, clear gaps and build career points.</td>
+</tr>
+<tr>
+<td>Score Attack</td>
+<td>Bank the highest total in two minutes. A final aerial trick can finish after the clock expires.</td>
+</tr>
+<tr>
+<td>Combo Rush</td>
+<td>Land the most valuable single chain in 90 seconds.</td>
+</tr>
+<tr>
+<td>Trick Challenge</td>
+<td>Bank five increasingly difficult sets in order. A bail resets the current set.</td>
+</tr>
+<tr>
+<td>Gap Hunter</td>
+<td>Clear the eight marked jumps and ride away clean.</td>
+</tr>
+<tr>
+<td>Collectible Hunt</td>
+<td>Find the nine SKATEPARK letters, three hidden decks and three golden wheels.</td>
+</tr>
+</tbody>
+</table>
+<p>Use <strong>Game Modes → Drop in</strong> before starting, or <strong>Pause → Drop in</strong> mid-session. Main Plaza, Pacific Vert, Twin Coves, Mega Ramp, Rooftops and Boardwalk all have starting positions. Changing spots clears the current unbanked combo. <strong>Pause → Instant Replay</strong> plays up to 12 seconds of the current line from an orbiting camera after at least a second of riding.</p>
+<p>Speed, airtime, new obstacles, gaps and clean landings add value. Repeating the same move pays less. Check <strong>Challenges</strong> for nine achievements and career progress. Each of 1,500, 6,000 and 20,000 career points unlocks another outfit, deck print and wheel color. Selecting unlocked gear equips and saves it. Locked items can be previewed.</p>
+<p><img alt="Inspecting the Tidal deck before unlocking it" src="docs/board.jpg" /></p>
+<h2 id="testing">Testing</h2>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span><span class="nb">test</span>
+npm<span class="w"> </span>run<span class="w"> </span>build
+npx<span class="w"> </span>playwright<span class="w"> </span>install<span class="w"> </span>chromium
+npm<span class="w"> </span>run<span class="w"> </span>test:browser
+</code></pre></div>
+
+<p>If Chromium is already installed, you can skip the browser download and set <code>CHROME_BIN</code> to its executable path. The browser tests start and stop their own local servers. The game test uses actual WebGL rendering, so software renderers can take several minutes.</p>
+<ul>
+<li>The simulation tests cover slope contacts, half-pipe re-entry, spin landings through 900°, rails, bails, IK, camera obstruction, all eight gaps, all 15 items, timers, progression and replay.</li>
+<li>Playwright checks keyboard events, remapping, synthetic standard gamepad events, emulated multi-touch, menu navigation, live scoring, save restoration and offline operation. The PWA check uses an isolated persistent Chromium profile.</li>
+<li>Physical controller vibration, mobile installation, device orientation, speaker output and sustained frame rates on desktop or mobile GPUs still need hardware verification. Adaptive graphics adjust the internal resolution. Performance mode disables the post-processing pass and shadow maps. High enables multisampling.</li>
+</ul>
+<h2 id="source-guide">Source guide</h2>
+<table>
+<thead>
+<tr>
+<th>Files under <code>src/</code></th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main.ts</code>, <code>types.ts</code>, <code>replay.ts</code></td>
+<td>Startup, 120 Hz fixed ticks, interpolated display and replay buffer</td>
+</tr>
+<tr>
+<td><code>terrain.ts</code>, <code>physics.ts</code>, <code>rails.ts</code></td>
+<td>Custom kinematic solver using the same sampled ramp profiles, bowl contours and rail polylines as the park</td>
+</tr>
+<tr>
+<td><code>park.ts</code>, <code>parkArt.ts</code>, <code>coast/</code>, <code>coast.ts</code></td>
+<td>Batches, artwork, ocean and sky shaders, beach, city and lighting</td>
+</tr>
+<tr>
+<td><code>rider*.ts</code>, <code>board.ts</code>, <code>crowd.ts</code>, <code>inspection.ts</code></td>
+<td>Procedural rig, limb IK, board rotation, spectators and close-up gear previews</td>
+</tr>
+<tr>
+<td><code>camera.ts</code>, <code>render.ts</code>, <code>effects.ts</code></td>
+<td>Spring camera, sight-line checks, resolution scaling, depth shading, bloom and particles</td>
+</tr>
+<tr>
+<td><code>session.ts</code>, <code>progress.ts</code>, <code>pickups.ts</code></td>
+<td>Scoring, modes, achievements, local persistence and collectible rendering</td>
+</tr>
+<tr>
+<td><code>input.ts</code>, <code>bindings.ts</code>, <code>touch.ts</code></td>
+<td>Keyboard, Gamepad API, remapping and pointer controls</td>
+</tr>
+<tr>
+<td><code>menu.ts</code>, <code>hud.ts</code>, <code>brand.ts</code>, <code>title.ts</code></td>
+<td>Screen navigation, score feedback and original lettering</td>
+</tr>
+<tr>
+<td><code>audio.ts</code>, <code>music.ts</code>, <code>synth*.ts</code></td>
+<td>Web Audio mixer, original sequences and worker-generated samples</td>
+</tr>
+</tbody>
+</table>
+<p>Vite hashes the build and writes the service worker from <code>scripts/sw.js</code>. All runtime assets ship locally. The WebP materials are checked in. To rebuild them with Chromium after changing the art, run <code>npm run bake:art</code>. Set <code>CHROMIUM_PATH</code> if needed. Regenerate icons from <code>scripts/icon.svg</code> with <code>sh scripts/icons.sh</code> and Inkscape 1.4+. Licenses for Three.js and the locally bundled Anton and Barlow Condensed fonts are in <a href="public/third-party.txt">third-party.txt</a>.</p>
+    </div>
+  </div>
+  
+  <!-- Theme Toggle Script -->
+  <script>
+    // Initialize theme icons on page load
+    function updateThemeIcon() {
+      const theme = document.documentElement.getAttribute('data-theme');
+      const lightIcon = document.getElementById('theme-icon-light');
+      const darkIcon = document.getElementById('theme-icon-dark');
+      
+      if (theme === 'dark') {
+        lightIcon.style.display = 'block';
+        darkIcon.style.display = 'none';
+      } else {
+        lightIcon.style.display = 'none';
+        darkIcon.style.display = 'block';
+      }
+    }
+    
+    // Toggle theme function
+    function toggleTheme() {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateThemeIcon();
+    }
+    
+    // Update icon on load
+    updateThemeIcon();
+    
+    // Listen for system theme changes
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      if (!localStorage.getItem('theme')) {
+        const newTheme = e.matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', newTheme);
+        updateThemeIcon();
+      }
+    });
+  </script>
+</body>
+</html>
