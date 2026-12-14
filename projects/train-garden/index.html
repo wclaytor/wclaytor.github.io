@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#09162c">
+  <meta name="description" content="Take a ride through a miniature winter village. Explore the model railway, listen to the bells and watch the snow fall.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="icon" href="./icon.svg">
+  <title>Winterlight Railway · A Little World of Holiday Magic</title>
+  <script type="module" crossorigin src="./assets/index-DYX3KKV0.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-ophL_lP_.css">
+</head>
+<body>
+  <main>
+    <canvas id="scene" tabindex="0" aria-label="A moving miniature railway. Drag to orbit, scroll or pinch to zoom."></canvas>
+    <div id="hud">
+      <div id="composition" hidden></div>
+      <header>
+        <div class="brand"><img src="./engine.svg" alt=""><div>Winterlight<small>Railway</small></div></div>
+        <div id="tools"></div>
+      </header>
+      <footer>
+        <div class="caption">Christmas Eve Village</div>
+        <nav aria-label="Railway controls"></nav>
+      </footer>
+      <aside hidden role="dialog" aria-labelledby="panel-title"></aside>
+      <pre hidden></pre>
+    </div>
+    <time id="clock" hidden></time>
+    <div id="toast" role="status"></div>
+    <div id="loading" role="status">
+      <img src="./engine.svg" alt="">
+      <h1>Winterlight Railway</h1>
+      <em>A Little World of Holiday Magic</em>
+      <div class="track">
+        <img src="./engine.svg" alt="">
+        <progress max="4" value="1" aria-label="Loading the railway"></progress>
+      </div>
+      <span>Lighting the lanterns…</span>
+    </div>
+    <noscript><style>#loading,#hud{display:none}</style>Enable JavaScript to visit Winterlight Railway.</noscript>
+  </main>
+</body>
+</html>

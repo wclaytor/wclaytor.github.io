@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Winterlight Railway</title>
+  <defs>
+    <radialGradient id="night" cy=".38">
+      <stop stop-color="#345478"/>
+      <stop offset=".65" stop-color="#102644"/>
+      <stop offset="1" stop-color="#08152a"/>
+    </radialGradient>
+    <linearGradient id="brass" x2=".3" y2="1">
+      <stop stop-color="#fff6c7"/>
+      <stop offset=".44" stop-color="#ffe6a0"/>
+      <stop offset=".82" stop-color="#b8843a"/>
+      <stop offset="1" stop-color="#f6d683"/>
+    </linearGradient>
+    <linearGradient id="red" x2="0" y2="1">
+      <stop stop-color="#d5443c"/>
+      <stop offset="1" stop-color="#76132a"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fffce0"/>
+      <stop offset=".12" stop-color="#ffdb7c" stop-opacity=".9"/>
+      <stop offset=".46" stop-color="#ffad38" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#ff7b1c" stop-opacity="0"/>
+    </radialGradient>
+    <path id="star" d="M0-26Q2-2 18 0Q2 2 0 26Q-2 2-18 0Q-2-2 0-26Z" fill="#fff4c7"/>
+    <g id="side">
+      <path d="M168 274H132V159Q194 132 256 132" fill="none" stroke="#06182c" stroke-width="18" stroke-linejoin="round"/>
+      <path d="M168 274H132V159Q194 132 256 132" fill="none" stroke="url(#brass)" stroke-width="10"/>
+      <path d="M147 247V178Q172 154 197 174V234Z" fill="url(#brass)"/>
+      <path d="M172 162V245M144 194H203" fill="none" stroke="#142540" stroke-width="6"/>
+      <rect x="115" y="247" width="60" height="71" rx="11" fill="url(#red)" stroke="#f6cc78" stroke-width="6"/>
+      <path d="M142 369L93 447H119L163 369" fill="url(#brass)"/>
+      <path d="M169 351L133 417L256 435V351" fill="#081b30" stroke="#edc274" stroke-width="8"/>
+      <path d="M192 362L166 420M218 362L205 426M256 362V433" stroke="#eaba69" stroke-width="9"/>
+      <use href="#star" transform="translate(108 117) scale(.86)"/>
+      <use href="#star" transform="translate(166 90) scale(.43)"/>
+      <use href="#star" transform="translate(72 220) scale(.52)"/>
+    </g>
+  </defs>
+  <rect width="512" height="512" fill="url(#night)"/>
+  <circle cx="256" cy="256" r="232" fill="none" stroke="url(#brass)" stroke-width="3" opacity=".85"/>
+  <path d="M132 161Q256 109 380 161V324H132Z" fill="#0a203d"/>
+  <use href="#side"/>
+  <use href="#side" transform="translate(512 0) scale(-1 1)"/>
+  <path d="M117 150Q256 81 395 150L385 168Q256 111 127 168Z" fill="url(#red)" stroke="url(#brass)" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M231 192V139L211 109V90H301V109L281 139V192Z" fill="#0c213c" stroke="url(#brass)" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="201" y="76" width="110" height="20" rx="6" fill="url(#brass)"/>
+  <circle cx="256" cy="253" r="96" fill="#0a192b" stroke="#061729" stroke-width="14"/>
+  <circle cx="256" cy="253" r="96" fill="#112b41" stroke="url(#brass)" stroke-width="10"/>
+  <circle cx="256" cy="253" r="79" fill="none" stroke="#ebbd6b" stroke-width="5" stroke-dasharray="1 17" stroke-linecap="round"/>
+  <circle cx="256" cy="253" r="61" fill="url(#red)" stroke="#ffdc94" stroke-width="6"/>
+  <circle cx="256" cy="253" r="40" fill="#091a31" stroke="#fed887" stroke-width="5"/>
+  <circle cx="256" cy="253" r="103" fill="url(#glow)"/>
+  <circle cx="256" cy="253" r="27" fill="#fff9cb"/>
+  <use href="#star" transform="translate(256 253) scale(1.9)"/>
+  <rect x="98" y="322" width="316" height="38" rx="7" fill="url(#red)" stroke="url(#brass)" stroke-width="7"/>
+  <circle cx="134" cy="340" r="24" fill="#0b1d33" stroke="#f0c879" stroke-width="7"/>
+  <circle cx="378" cy="340" r="24" fill="#0b1d33" stroke="#f0c879" stroke-width="7"/>
+  <path d="M212 341H300" stroke="#ffc984" stroke-width="8" stroke-linecap="round"/>
+</svg>

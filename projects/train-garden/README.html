@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Winterlight Railway">
+  <title>Winterlight Railway</title>
+  
+  <!-- Bootstrap Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  
+  <!-- Theme Initialization - Prevent FOUC -->
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  
+  <style>
+    /* CSS Variables for Theme */
+    :root {
+      /* Light theme colors */
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8f9fa;
+      --bg-code: #f5f5f5;
+      --text-primary: #1a202c;
+      --text-secondary: #4a5568;
+      --text-muted: #718096;
+      --border-color: #e2e8f0;
+      --link-color: #3b82f6;
+      --link-hover: #2563eb;
+      --shadow: rgba(0, 0, 0, 0.1);
+      --code-text: #d63384;
+      --blockquote-border: #3b82f6;
+      --blockquote-bg: #eff6ff;
+      --table-header-bg: #f1f5f9;
+      --highlight-bg: #fef3c7;
+    }
+    
+    [data-theme="dark"] {
+      /* Dark theme colors */
+      --bg-primary: #1a202c;
+      --bg-secondary: #2d3748;
+      --bg-code: #2d3748;
+      --text-primary: #f7fafc;
+      --text-secondary: #e2e8f0;
+      --text-muted: #a0aec0;
+      --border-color: #4a5568;
+      --link-color: #60a5fa;
+      --link-hover: #93c5fd;
+      --shadow: rgba(0, 0, 0, 0.3);
+      --code-text: #f687b3;
+      --blockquote-border: #60a5fa;
+      --blockquote-bg: #1e3a5f;
+      --table-header-bg: #374151;
+      --highlight-bg: #7c2d12;
+    }
+    
+    /* Prevent FOUC */
+    [x-cloak] { display: none !important; }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background-color: var(--bg-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+    
+    /* Header Styling */
+    header {
+      background-color: var(--bg-primary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 4px var(--shadow);
+    }
+    
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .header-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    /* Theme Toggle Button */
+    .theme-toggle {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      border-radius: 0.375rem;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      font-size: 1.25rem;
+    }
+    
+    .theme-toggle:hover {
+      background-color: var(--bg-secondary);
+    }
+    
+    .theme-toggle:active {
+      transform: scale(0.95);
+    }
+    
+    .theme-toggle i {
+      transition: transform 0.3s ease;
+    }
+    
+    /* Main Content Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    
+    @media (max-width: 768px) {
+      .container {
+        padding: 1rem;
+      }
+    }
+    
+    /* Content Styling */
+    .content {
+      background-color: var(--bg-primary);
+      border-radius: 0.5rem;
+      padding: 2rem;
+      box-shadow: 0 1px 3px var(--shadow);
+    }
+    
+    @media (max-width: 768px) {
+      .content {
+        padding: 1.5rem;
+      }
+    }
+    
+    /* Typography */
+    h1, h2, h3, h4, h5, h6 {
+      color: var(--text-primary);
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    
+    h1 { font-size: 2.5rem; margin-top: 0; }
+    h2 { font-size: 2rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; }
+    h3 { font-size: 1.5rem; }
+    h4 { font-size: 1.25rem; }
+    h5 { font-size: 1.125rem; }
+    h6 { font-size: 1rem; }
+    
+    @media (max-width: 768px) {
+      h1 { font-size: 2rem; }
+      h2 { font-size: 1.75rem; }
+      h3 { font-size: 1.375rem; }
+    }
+    
+    p {
+      margin-bottom: 1rem;
+      color: var(--text-secondary);
+    }
+    
+    /* Links */
+    a {
+      color: var(--link-color);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    
+    a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+    
+    /* Lists */
+    ul, ol {
+      margin-bottom: 1rem;
+      padding-left: 2rem;
+      color: var(--text-secondary);
+    }
+    
+    li {
+      margin-bottom: 0.5rem;
+    }
+    
+    ul ul, ol ol, ul ol, ol ul {
+      margin-top: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    /* Code */
+    code {
+      background-color: var(--bg-code);
+      color: var(--code-text);
+      padding: 0.2rem 0.4rem;
+      border-radius: 0.25rem;
+      font-family: 'Monaco', 'Courier New', monospace;
+      font-size: 0.875rem;
+    }
+    
+    pre {
+      background-color: var(--bg-code);
+      border: 1px solid var(--border-color);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      overflow-x: auto;
+      margin-bottom: 1rem;
+    }
+    
+    pre code {
+      background: none;
+      padding: 0;
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+    
+    /* Blockquotes */
+    blockquote {
+      border-left: 4px solid var(--blockquote-border);
+      background-color: var(--blockquote-bg);
+      padding: 1rem 1.5rem;
+      margin: 1rem 0;
+      border-radius: 0.25rem;
+    }
+    
+    blockquote p {
+      margin-bottom: 0;
+      color: var(--text-primary);
+    }
+    
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+      overflow-x: auto;
+      display: block;
+    }
+    
+    @media (min-width: 768px) {
+      table {
+        display: table;
+      }
+    }
+    
+    thead {
+      background-color: var(--table-header-bg);
+    }
+    
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    th {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    td {
+      color: var(--text-secondary);
+    }
+    
+    tr:hover {
+      background-color: var(--bg-secondary);
+    }
+    
+    /* Horizontal Rule */
+    hr {
+      border: none;
+      border-top: 2px solid var(--border-color);
+      margin: 2rem 0;
+    }
+    
+    /* Images */
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 0.5rem;
+      margin: 1rem 0;
+    }
+    
+    /* Strong and Emphasis */
+    strong {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    em {
+      font-style: italic;
+    }
+    
+    /* Smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Respect reduced motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    
+    /* Print styles */
+    @media print {
+      body {
+        background: white;
+        color: black;
+      }
+      
+      header {
+        position: static;
+        box-shadow: none;
+      }
+      
+      .theme-toggle {
+        display: none;
+      }
+      
+      a {
+        color: #0066cc;
+        text-decoration: underline;
+      }
+      
+      pre, blockquote {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header with Theme Toggle -->
+  <header>
+    <div class="header-content">
+      <h1 class="header-title">Winterlight Railway</h1>
+      <button 
+        class="theme-toggle" 
+        onclick="toggleTheme()"
+        aria-label="Toggle theme"
+        title="Toggle light/dark theme">
+        <i class="bi bi-sun-fill" id="theme-icon-light" style="display: none;"></i>
+        <i class="bi bi-moon-stars-fill" id="theme-icon-dark" style="display: none;"></i>
+      </button>
+    </div>
+  </header>
+  
+  <!-- Main Content -->
+  <div class="container">
+    <div class="content">
+      <h1 id="winterlight-railway">Winterlight Railway</h1>
+<p><em>A Little World of Holiday Magic</em></p>
+<p>Follow a steam engine across the trestle, ride in a passenger carriage, or take over the camera and explore a miniature town. Winterlight opens directly into a moving Three.js railway. It runs in the browser and keeps settings on the device.</p>
+<p><img alt="An illuminated red steam engine emerges from a tunnel above the village pond at twilight" src="docs/village.jpg" /></p>
+<h2 id="run-locally">Run locally</h2>
+<p>Use Node.js 24 LTS and npm. A modern WebGL 2 browser with hardware acceleration gives the best experience. The app also offers a still postcard gallery on devices without WebGL 2.</p>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>ci
+npm<span class="w"> </span>run<span class="w"> </span>dev
+</code></pre></div>
+
+<p>Open the local address printed by Vite. The development server serves live source changes. To try installation and offline play, stop the dev server and run the production build.</p>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>run<span class="w"> </span>build
+npm<span class="w"> </span>run<span class="w"> </span>preview
+</code></pre></div>
+
+<p>For hosting, serve the complete contents of <code>dist/</code> together from one directory on HTTPS. The build uses relative URLs and supports a subdirectory with a trailing slash. Serve JavaScript, JSON and the web manifest with their correct MIME types. Allow revalidation of <code>index.html</code> and <code>sw.js</code>. The hashed assets can use long cache lifetimes. Keep previous hashed files available during an update so an open tab can finish its session.</p>
+<h2 id="take-a-ride">Take a ride</h2>
+<ul>
+<li><strong>Worlds</strong> opens a gallery. Select <strong>Browse experiences</strong> for 18 combinations of lighting, weather, music, train and camera settings.</li>
+<li><strong>Train</strong> offers seven engines, eight carriage types, six routes and up to two additional trains. Try <strong>Multiple trains</strong> to operate the turnout. It locks while a train occupies the switch.</li>
+<li><strong>Camera</strong> includes ten views. Drag to orbit, scroll or pinch to zoom, and pan with the right mouse button or two fingers. Grab the scene during a camera move to take control. Save an angle under <strong>Saved viewpoints</strong>.</li>
+<li><strong>Weather</strong> and <strong>Lighting</strong> control the snow, wind, sky, time, window lights and village activity. Choose <strong>Camera → Model railroad table</strong> to see the layout from outside the miniature world.</li>
+<li><strong>Sound</strong> starts muted on every launch. Use the speaker, a sound control or a sound-making miniature to enable it. On small screens the mixer is under <strong>Settings → Sound mixer</strong>.</li>
+<li><strong>Photo</strong> offers pause, focus, depth of field, composition guides and PNG export. Choose a screen, square, portrait or landscape frame and a long edge from 1,280 to 3,840 pixels. Only the framed scenery appears in the file.</li>
+<li><strong>Settings → Ambient display</strong> can rotate worlds, change shots, show a local clock, dim overnight and stop on a sleep timer. Screen wake lock and fullscreen appear on supporting devices. Move the pointer, tap or press a key to restore the controls.</li>
+</ul>
+<h3 id="things-to-discover">Things to discover</h3>
+<table>
+<thead>
+<tr>
+<th>World</th>
+<th>Try this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Christmas Eve Village</td>
+<td>Light the tree, wave to the snowman by the pond and visit the windmill behind the oval.</td>
+</tr>
+<tr>
+<td>North Pole Express</td>
+<td>Follow the parcels on the conveyor, ring the workshop bell or feed the reindeer.</td>
+</tr>
+<tr>
+<td>Alpine Winter Wonderland</td>
+<td>Follow a cable car, visit the summit and watch the railway climb the spiral.</td>
+</tr>
+<tr>
+<td>Gingerbread Kingdom</td>
+<td>Find the candy music box among the iced buildings.</td>
+</tr>
+<tr>
+<td>Festival of Lights</td>
+<td>Spin a dreidel. Reopen Worlds to choose one of the eight Hanukkah nights.</td>
+</tr>
+<tr>
+<td>New Year’s Eve City</td>
+<td>Tap the clock tower to replay the countdown. Reopen Worlds to switch between simulated and local midnight.</td>
+</tr>
+</tbody>
+</table>
+<p>Tap the engine to sound its whistle or a carriage to follow its train. Try switching cottage lights and ringing the station bell. Five presents are tucked into each world. Their collection progress is stored separately from ride settings.</p>
+<p><img alt="Windmill above the sled run" src="docs/mill.webp" /><br />
+<img alt="Snowman and robin beside the skating pond" src="docs/pond.webp" /></p>
+<h3 id="keyboard-and-accessibility">Keyboard and accessibility</h3>
+<p>Tab through controls, use Enter or Space to activate a button, and use arrow keys on focused sliders and selectors. With focus on the scene, the arrow keys pan and Space pauses or resumes. <strong>H</strong> hides the controls and <strong>Escape</strong> closes a panel. <strong>Settings → Explore the scene</strong> exposes the miniature interactions as labeled buttons.</p>
+<p>The app respects the system preference for reduced motion at launch. Settings offer high contrast, slower motion, reduced flashes and a separate fireworks switch. For a stationary viewpoint, choose <strong>Free orbit</strong>. Use pause for a still scene.</p>
+<h3 id="save-and-share">Save and share</h3>
+<p>The latest settings restore on launch. <strong>Settings → Saved rides &amp; sharing</strong> provides named saves, duplication, deletion, JSON import and export, links and a factory reset. The reset leaves named saves and viewpoints intact. A copied link includes configuration in its URL fragment. It does not include personal labels or progress. Recipients need access to the same hosted build. An address pointing to localhost works on the originating computer.</p>
+<p>Settings live in localStorage for the current origin. Export settings before clearing site data or moving between hosts. The app validates incoming files, saved data and shared links before applying them.</p>
+<h2 id="install-and-use-offline">Install and use offline</h2>
+<ol>
+<li>Visit the production app over HTTPS or localhost. Open <strong>Settings → Offline &amp; install</strong> and wait for Christmas Eve Village to show <strong>Included offline</strong>.</li>
+<li>Visit another world or use the download icon beside its name. The panel reports the cached asset size, progress and availability for each world. Wait for <strong>Ready offline</strong> before disconnecting.</li>
+<li>Use <strong>Install Winterlight</strong> when the browser offers it, or choose the install option in the browser menu. On iPhone or iPad, open the site in Safari and choose <strong>Share → Add to Home Screen</strong>.</li>
+<li>Open the app again without a connection. Automatic rotation uses available worlds. Removing a download keeps saved rides and viewpoints. Browsers can evict cached assets when storage is low.</li>
+</ol>
+<p>The update notice points to <strong>Settings → Offline &amp; install → Update and reload</strong>. An incoming version prepares a separate cache, including previously saved worlds, before taking over. Other open tabs reload when the new worker takes control.</p>
+<h2 id="architecture">Architecture</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/main.ts</code>, <code>src/settings</code>, <code>src/ui</code></td>
+<td>Validated settings, presets, storage, accessible panels and app lifecycle</td>
+</tr>
+<tr>
+<td><code>src/core</code></td>
+<td>WebGL 2 rendering, adaptive resolution, simulation clock, picking and resource cleanup</td>
+</tr>
+<tr>
+<td><code>src/railway</code></td>
+<td>Arc-length route samples, banked track frames, block reservations, independent axle poses, signals and rolling stock</td>
+</tr>
+<tr>
+<td><code>src/landscape</code>, <code>src/village</code>, <code>src/effects</code></td>
+<td>Procedural scenery, instanced figures, sky, snow, halos and animated details</td>
+</tr>
+<tr>
+<td><code>public/worlds</code>, <code>src/landmarks</code></td>
+<td>Per-world settings and dynamically imported landmark builders</td>
+</tr>
+<tr>
+<td><code>src/cameras</code>, <code>src/audio</code></td>
+<td>Shot direction, orbit controls, photo lens and capture, synthesized instruments and spatial mixing</td>
+</tr>
+<tr>
+<td><code>src/pwa</code>, <code>vite.config.ts</code></td>
+<td>Manifest support, wake lock, versioned service worker and optional scene downloads</td>
+</tr>
+</tbody>
+</table>
+<h2 id="verification-and-credits">Verification and credits</h2>
+<p>Run <code>npm test</code> for the Node tests. To run the Chromium production check, install a Playwright browser once with <code>npx playwright install chromium</code>, then run <code>npm run test:browser</code>. Set <code>CHROMIUM_PATH</code> to use an installed Chromium executable instead. The browser check builds the app, starts a loopback preview with a fresh browser profile and closes both afterward.</p>
+<p>See the <a href="docs/verification.md">verification results, screenshots and limitations</a> and <a href="CREDITS.md">asset credits and licenses</a>.</p>
+    </div>
+  </div>
+  
+  <!-- Theme Toggle Script -->
+  <script>
+    // Initialize theme icons on page load
+    function updateThemeIcon() {
+      const theme = document.documentElement.getAttribute('data-theme');
+      const lightIcon = document.getElementById('theme-icon-light');
+      const darkIcon = document.getElementById('theme-icon-dark');
+      
+      if (theme === 'dark') {
+        lightIcon.style.display = 'block';
+        darkIcon.style.display = 'none';
+      } else {
+        lightIcon.style.display = 'none';
+        darkIcon.style.display = 'block';
+      }
+    }
+    
+    // Toggle theme function
+    function toggleTheme() {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateThemeIcon();
+    }
+    
+    // Update icon on load
+    updateThemeIcon();
+    
+    // Listen for system theme changes
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      if (!localStorage.getItem('theme')) {
+        const newTheme = e.matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', newTheme);
+        updateThemeIcon();
+      }
+    });
+  </script>
+</body>
+</html>
