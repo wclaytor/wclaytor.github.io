@@ -15,24 +15,34 @@ npm ci
 npm run dev
 ```
 
-Open the local address printed by Vite. The development server serves live source changes. To try installation and offline play, stop the dev server and run the production build.
+Open `http://localhost:25173/` for live source changes. To try installation and offline play, serve the production build on the separate preview port. Both servers can run at the same time.
 
 ```sh
 npm run build
 npm run preview
 ```
 
+Open `http://localhost:24173/` for preview. In a VS Code devcontainer, use the matching entries in the **Ports** panel. If an old `localhost:4173` URL shows another app, leave its data untouched and use the new preview URL. See the [devcontainer guide](.devcontainer/README.md#running-multiple-vite-apps) for forwarding, troubleshooting, and applying this setup to other apps.
+
 For hosting, serve the complete contents of `dist/` together from one directory on HTTPS. The build uses relative URLs and supports a subdirectory with a trailing slash. Serve JavaScript, JSON and the web manifest with their correct MIME types. Allow revalidation of `index.html` and `sw.js`. The hashed assets can use long cache lifetimes. Keep previous hashed files available during an update so an open tab can finish its session.
 
 ## Take a ride
 
 - **Worlds** opens a gallery. Select **Browse experiences** for 18 combinations of lighting, weather, music, train and camera settings.
-- **Train** offers seven engines, eight carriage types, six routes and up to two additional trains. Try **Multiple trains** to operate the turnout. It locks while a train occupies the switch.
+- **Train** offers seven engines, eight carriage types, seven routes and up to two additional trains. Try **Multiple trains** to operate the turnout. It locks while a train occupies the switch.
 - **Camera** includes ten views. Drag to orbit, scroll or pinch to zoom, and pan with the right mouse button or two fingers. Grab the scene during a camera move to take control. Save an angle under **Saved viewpoints**.
 - **Weather** and **Lighting** control the snow, wind, sky, time, window lights and village activity. Choose **Camera → Model railroad table** to see the layout from outside the miniature world.
 - **Sound** starts muted on every launch. Use the speaker, a sound control or a sound-making miniature to enable it. On small screens the mixer is under **Settings → Sound mixer**.
 - **Photo** offers pause, focus, depth of field, composition guides and PNG export. Choose a screen, square, portrait or landscape frame and a long edge from 1,280 to 3,840 pixels. Only the framed scenery appears in the file.
 - **Settings → Ambient display** can rotate worlds, change shots, show a local clock, dim overnight and stop on a sleep timer. Screen wake lock and fullscreen appear on supporting devices. Move the pointer, tap or press a key to restore the controls.
+
+### Ride the regional railway
+
+Pick a world, then choose **Train → Layout → Regional railway**. Leave **Stop at every station** on for a circuit of about 3 minutes and 8 seconds at the default speed and six-second dwell. The train leaves the village, passes the log pile at Pine Hollow, calls at Bellhaven beneath the belfry, climbs the viaduct to Starfall Pass and descends to Emberwick's water tower. The tunnel and trestle bring it home.
+
+**Camera → View → Station** moves between platforms as the selected train travels. Use **Visit a station** to stay at a particular stop in free orbit, or **Aerial** to see the entire line. Reverse direction to serve the stops in the opposite order. Choosing another world loads its usual layout, and saving a ride keeps the regional setting.
+
+[See the full tabletop and two station views](docs/verification.md#regional-views).
 
 ### Things to discover
 
@@ -87,4 +97,4 @@ The update notice points to **Settings → Offline & install → Update and relo
 
 Run `npm test` for the Node tests. To run the Chromium production check, install a Playwright browser once with `npx playwright install chromium`, then run `npm run test:browser`. Set `CHROMIUM_PATH` to use an installed Chromium executable instead. The browser check builds the app, starts a loopback preview with a fresh browser profile and closes both afterward.
 
-See the [verification results, screenshots and limitations](docs/verification.md) and [asset credits and licenses](CREDITS.md).
+Run `npm run test:ride` for two sampled circuits of the regional layout in Chromium. It accepts the same `CHROMIUM_PATH` override. See the [verification results, screenshots and limitations](docs/verification.md) and [asset credits and licenses](CREDITS.md).
