@@ -1,6 +1,6 @@
 const prefix = 'retro-racer/' + self.registration.scope + '/'
-const version = prefix + 'e6c6aabe6566dd'
-const files = ["./CREDITS.txt","./README.html","./assets/index-DzUCLdYE.js","./assets/index-NRg4Ycbn.css","./assets/oxanium-latin-600-normal-DNQhW0y0.woff","./assets/oxanium-latin-600-normal-DW9ldEDP.woff2","./assets/rajdhani-latin-700-normal-BPDUZo87.woff2","./assets/rajdhani-latin-700-normal-e0Uj8ZlN.woff","./icon-192.png","./icon-512.png","./ident.mp3","./index.html","./manifest.webmanifest","./mark.svg","./maskable-512.png"]
+const version = prefix + 'e6c2f6712fcfe5'
+const files = ["./CREDITS.txt","./README.html","./assets/index-BBUJK3t-.css","./assets/index-BfE9jmim.js","./assets/oxanium-latin-600-normal-DNQhW0y0.woff","./assets/oxanium-latin-600-normal-DW9ldEDP.woff2","./assets/rajdhani-latin-700-normal-BPDUZo87.woff2","./assets/rajdhani-latin-700-normal-e0Uj8ZlN.woff","./icon-192.png","./icon-512.png","./ident.mp3","./index.html","./manifest.webmanifest","./mark.svg","./maskable-512.png"]
 const paths = new Set(files.map((file) => new URL(file, self.registration.scope).pathname))
 self.addEventListener('install', (event) => {
   event.waitUntil(
