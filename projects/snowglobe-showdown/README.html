@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snowball Showdown • Game guide</title><link rel="icon" href="./icons/snowman-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef6ff;color:#163457;font:17px/1.6 system-ui,sans-serif}
+header{background:#072854;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
+header img{width:min(48%,236px)}header a{background:#cb1d38;color:white;text-decoration:none;padding:.5em 1em;font-weight:bold;border-radius:32px;border:2px solid #ffc94d}
+main{border-radius:16px;box-shadow:0 4px 16px #06285612;background:white;padding:clamp(18px,5vw,60px);max-width:1040px;margin:3vh auto;overflow-wrap:anywhere}
+h1,h2,h3{color:#0d4079;line-height:1.17}h2{margin-top:2em;border-bottom:2px solid #dcecff;padding-bottom:.4em}
+pre{padding:1em;background:#102a43;color:#f2f8ff;border-radius:9px;overflow:auto}
+code{font-size:.92em}p code,li code{background:#e6f3ff;border-radius:6px;padding:1px 5px}
+a{color:#045dab}blockquote{border-left:5px solid #ffc246;margin:1em 0;padding:1px 1em;background:#fff9de}
+table{border-collapse:collapse;display:block;overflow:auto}td,th{padding:.45em .71em;border:1px solid #c3dcf5;text-align:left}th{background:#e5f3ff}
+main img{max-width:100%;border-radius:12px}
+</style></head><body><header><img src="./assets/logo.webp" alt=""><a href="./">Play game</a></header><main><h1>Snowball Showdown</h1>
+<p><strong>Pack it. Throw it. Let it snow!</strong></p>
+<p>A first-person holiday arcade game for WebGL 2 browsers. Bounce off a toy drum, steer a charged throw over a market stall or dash along the roof of the North Pole Express. The game runs locally with AI rivals. No account, game server, ad service, paid API or runtime CDN is needed.</p>
+<blockquote>
+<p><strong>8 arenas · 8 modes · 10 characters · 15 power-ups</strong> — Any mode works in any arena. See the verification matrix and remaining device checks below.</p>
+</blockquote>
+<h2>Start here</h2>
+<p>Use Node.js 24 and npm. The Vite development server listens on port <strong>25174</strong>. The production preview uses <strong>24174</strong>. Both ports are fixed so port forwarding stays predictable.</p>
+<pre><code class="language-sh">npm install
+npm run dev
+</code></pre>
+<p>Visit <a href="http://localhost:25174/">localhost on port 25174</a>. Click <strong>Play</strong> for Snowball Mayhem. Choose <strong>Game Modes</strong> to switch modes or difficulty and <strong>Characters</strong> to switch abilities. Your selections apply immediately and persist on this origin. <strong>Holiday Worlds</strong> opens a gallery of playable arenas. Select a postcard to set your next arena. Choose <strong>Save offline</strong> to download it. Use the suggested mode button to switch rules or keep your current mode. <strong>How to Play</strong> includes input mappings and a present guide.</p>
+<h3>VS Code devcontainer</h3>
+<ol>
+<li>Install Docker, VS Code and the Dev Containers extension. Make sure the host has a .gitconfig file in your home directory for the Git configuration mount.</li>
+<li>Open the checkout root in VS Code and run <strong>Dev Containers → Reopen in Container</strong>. The configuration in <code>.devcontainer/devcontainer.json</code> uses the Microsoft Playwright image with preinstalled browsers. Its setup script runs <code>npm ci</code> and checks the browser package version. If you already have a container from an earlier commit, run <strong>Dev Containers → Rebuild Container</strong>.</li>
+<li>In the container terminal, run <code>npm run dev</code>. Open forwarded port 25174 in a desktop browser. Use the computer&#39;s GPU and a browser window that supports pointer lock. If pointer lock is unavailable, hold and drag to aim.</li>
+<li>For offline testing use the production build on port 24174. Keep the development origin separate from the installed game to avoid loading an old worker during edits.</li>
+</ol>
+<p>Both servers bind to all interfaces for container forwarding. Use trusted local networks and private port forwarding. A plain LAN IP over HTTP is generally ineligible for PWA installation and motion sensors. Use HTTPS for phone testing.</p>
+<h2>Production and installation</h2>
+<pre><code class="language-sh">npm ci
+npm test
+npm run build
+npm run preview
+</code></pre>
+<p>Open <a href="http://localhost:24174/">the production preview</a>. Build runs TypeScript checking, Vite, then <code>scripts/package.mjs</code>. The script renders this Markdown into a standalone <strong>dist/README.html</strong>, packages dependency notices as <code>dist/THIRD-PARTY.txt</code>, and creates a content-versioned <strong>dist/sw.js</strong> from the output inventory. Build files are ignored by Git.</p>
+<ul>
+<li><strong>Chrome and Edge</strong> — Open <strong>Install Game</strong>. Choose Install if the browser supplies its install prompt. Otherwise use the install item in the address bar or browser menu.</li>
+<li><strong>iPhone and iPad</strong> — In Safari, choose Share, Add to Home Screen, then Add. Open the resulting icon and let the village finish caching.</li>
+<li><strong>Android</strong> — In Chrome use Install app or Add to Home screen. On desktop Safari choose File, Add to Dock where supported.</li>
+<li><strong>Offline</strong> — Wait for the availability message in Install Game or Holiday Worlds. The first production visit downloads Christmas Village, shared assets and gallery postcards. In <strong>Holiday Worlds</strong>, choose <strong>Save offline</strong> for one arena or <strong>Save all</strong> for every world. Each saved postcard has a download badge. Playing an arena online also saves its scenery. Failed downloads can be retried. Check by reloading with networking disabled. Browser storage eviction or clearing site data removes cached data. Revisit online to restore the game. Game progress lives in local storage and can also be removed by clearing site data.</li>
+</ul>
+<h3>Deploying under GitHub Pages</h3>
+<p>The intended site is <a href="https://wclaytor.github.io/projects/snowball-showdown/">wclaytor.github.io/projects/snowball-showdown/</a>. Publish the <strong>contents</strong> of <code>dist/</code> into <code>projects/snowball-showdown/</code> in the Pages publishing tree. Keep <code>index.html</code>, <code>README.html</code>, <code>manifest.webmanifest</code>, <code>sw.js</code>, <code>THIRD-PARTY.txt</code>, <code>assets/</code>, <code>postcards/</code> and <code>icons/</code> together. For example, from this checkout with a separate local Pages checkout next to it, run the following after building.</p>
+<pre><code class="language-sh">mkdir -p ../wclaytor.github.io/projects/snowball-showdown
+cp -R dist/. ../wclaytor.github.io/projects/snowball-showdown/
+</code></pre>
+<p>Review and publish that site&#39;s changes using its normal process. Serving directly from <code>file://</code> cannot run a service worker. Static HTTPS hosting needs ordinary file serving, JavaScript MIME types and a trailing slash on the folder URL. No root-level fallback, root worker or special rewrite is needed. Prefer revalidation on <code>sw.js</code> and <code>index.html</code>.</p>
+<p>Vite uses <code>base: &#39;./&#39;</code>. The manifest id, scope and launch URL are all <code>./</code>. Registration uses <code>navigator.serviceWorker.register(&#39;./sw.js&#39;, { scope: &#39;./&#39;, updateViaCache: &#39;none&#39; })</code>. Cache names include the folder path and a hash of the worker template and shipped game files. Activation removes only earlier Snowball Showdown caches under this path. Only a known local asset or the game directory can be answered from the cache.</p>
+<p><code>README.html</code> is excluded from precaching and explicitly bypasses the fetch handler, even with a query string. Open it online at <a href="https://wclaytor.github.io/projects/snowball-showdown/README.html">the deployed guide path</a>. Unrelated requests, other PWAs, and unknown navigations pass through to the host. A separately installed parent worker should also exclude this project from any generic fallback for first visits.</p>
+<p>An update downloads the base game and previously saved arena packs into a new cache. Finish the current match before selecting <strong>Apply update</strong> from the menu. Closing all old tabs also lets the waiting worker activate. User saves are kept separately.</p>
+<h2>Field guide</h2>
+<p>Start by tapping for a quick throw. Hold to pack a larger ball and reveal the predicted arc. Release when a target crosses the dots. Charged balls are faster and drop less over the same distance. The charge guide accounts for the size of the snowball, cover and optional aim assistance. It stops at the start of the candy cane’s return path. A hit can interrupt a streak or knock a hat loose. Win close exchanges by dodging sideways while packing.</p>
+<ul>
+<li>Climb the steps onto a deck, crouch behind the drifts or skate over the frozen channel under the wooden bridges.</li>
+<li>Approach a bell and interact, or shoot it for an extra present. Use a cannon nearby to launch a mega shot. Crates, snowmen and built walls absorb shots before breaking.</li>
+<li>Collect a floating gift by walking through it. Its name and remaining time appear in the HUD. Switch between regular and special ammunition while a throwable effect lasts. Passive effects apply immediately.</li>
+<li>Find five hidden golden ornaments in each world, 40 in total. Finish the match to bank discoveries. Finish a match in a new arena to unlock its decorative globe. Display it on the title screen from <strong>Achievements → Snow globe collection</strong>. Daily and weekly tasks, achievements, personal bests and advent gifts are local to the selected profile. The advent calendar unlocks one door per UTC day from profile creation. Finish your first three matches to unlock the gift pack, fist pump and spin dance in order. Wardrobe colors cost 60 snowflakes or unlock through play and calendar gifts.</li>
+<li>Try Little Flurry for slower reactions and less accurate throwing, Snow Day for casual play, Blizzard for more active dodges, or Absolute Zero for faster decisions. Bots use the same collisions, movement and throwing rules.</li>
+</ul>
+<h3>Holiday Worlds</h3>
+<p>The postcards below come from the game renderer. Each world has its own music, movement features and cover. Select <strong>Suggested</strong> to try the pairing shown here.</p>
+<table>
+<thead>
+<tr>
+<th>Arena</th>
+<th>Suggested mode</th>
+<th>What to try</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="./postcards/0.webp" width="174" alt=""><br><strong>Christmas Village</strong></td>
+<td>Snowball Mayhem</td>
+<td>Get a view across the fountain from the balconies. Ring a bell to drop a present.</td>
+</tr>
+<tr>
+<td><img src="./postcards/1.webp" width="174" alt=""><br><strong>Santa’s Workshop</strong></td>
+<td>Holiday Team Battle</td>
+<td>Ride the belts behind moving parcels and take a lift to the upper gallery. Star drums launch you over cover. Hit a red star switch or interact beside it to reverse the belts and parcels for nine seconds.</td>
+</tr>
+<tr>
+<td><img src="./postcards/2.webp" width="174" alt=""><br><strong>Gingerbread Kingdom</strong></td>
+<td>Snowman Defense</td>
+<td>Shoot frosting walls to clear a shortcut. Use peppermint bridges to avoid slow chocolate and bounce from marshmallows.</td>
+</tr>
+<tr>
+<td><img src="./postcards/3.webp" width="174" alt=""><br><strong>Aurora Ice Palace</strong></td>
+<td>King of the Snow Hill</td>
+<td>Keep momentum while turning on the central ice. The glowing side gates teleport you across the palace.</td>
+</tr>
+<tr>
+<td><img src="./postcards/4.webp" width="174" alt=""><br><strong>Enchanted Evergreen Forest</strong></td>
+<td>Capture the Present</td>
+<td>Hit a pine when a rival is within 4.6 metres of it. Falling snow slows and damages nearby opponents. The tree needs three seconds to recover.</td>
+</tr>
+<tr>
+<td><img src="./postcards/5.webp" width="174" alt=""><br><strong>North Pole Express</strong></td>
+<td>Holiday Boss Battles</td>
+<td>Climb the steps to run the carriage roofs. Use the openings between windows to slip inside. Scenery travels around the stable deck.</td>
+</tr>
+<tr>
+<td><img src="./postcards/6.webp" width="174" alt=""><br><strong>Tropical Christmas</strong></td>
+<td>Endless Winter</td>
+<td>Cross the turquoise currents at an angle or take the planked bridges. Use the floats to jump to a lookout.</td>
+</tr>
+<tr>
+<td><img src="./postcards/7.webp" width="174" alt=""><br><strong>New Year’s Eve Rooftops</strong></td>
+<td>Target Practice</td>
+<td>Use the star pads near the sky bridges to leap across the fight. Timed games have a 30-second fireworks finale.</td>
+</tr>
+</tbody></table>
+<h3>Characters and abilities</h3>
+<img src="./assets/players.webp" width="560" alt="From left to right, Flurry, Pip, Captain Claus, Jingle and Cocoa, followed by Antler, Aurora, Big Marshmallow, Nutty and Tinsel">
+
+<p>Use <strong>Q</strong>, <strong>Y</strong> on a gamepad, or the lightning button on touch. Each ability has a 20-second cooldown. The name and remaining cooldown appear beside your wall supply.</p>
+<table>
+<thead>
+<tr>
+<th>Character</th>
+<th>Ability</th>
+<th>How to use it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Flurry</td>
+<td>Snow Decoy</td>
+<td>Drop a dancing double before stepping out of cover.</td>
+</tr>
+<tr>
+<td>Pip</td>
+<td>Belly Slide</td>
+<td>Slide low and fast to dodge incoming throws.</td>
+</tr>
+<tr>
+<td>Captain Claus</td>
+<td>Blizzard Barrage</td>
+<td>Sweep your aim across a group during an automatic volley.</td>
+</tr>
+<tr>
+<td>Jingle</td>
+<td>Jingle Dash</td>
+<td>Face a gap and dash through it.</td>
+</tr>
+<tr>
+<td>Cocoa</td>
+<td>Cookie Shield</td>
+<td>Block hits for five seconds while crossing open ground.</td>
+</tr>
+<tr>
+<td>Antler</td>
+<td>Reindeer Rush</td>
+<td>Charge into a group to push opponents away.</td>
+</tr>
+<tr>
+<td>Aurora</td>
+<td>Frost Nova</td>
+<td>Slow exposed opponents within ten metres.</td>
+</tr>
+<tr>
+<td>Big Marshmallow</td>
+<td>Mega Snowball</td>
+<td>Launch an explosive shot at a cluster of targets.</td>
+</tr>
+<tr>
+<td>Nutty</td>
+<td>Snow Fort</td>
+<td>Build reinforced cover without spending a wall charge.</td>
+</tr>
+<tr>
+<td>Tinsel</td>
+<td>Holiday Surprise</td>
+<td>Hide a snow trap in a parcel near an approach to your base.</td>
+</tr>
+</tbody></table>
+<h3>Match rules</h3>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Goal in any world</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Snowball Mayhem</td>
+<td>Free-for-all with five bots. First to 20 points or the leader when time runs out.</td>
+</tr>
+<tr>
+<td>Holiday Team Battle</td>
+<td>Stars against Diamonds, three per side. Reach 20 points or lead at the bell.</td>
+</tr>
+<tr>
+<td>Capture the Present</td>
+<td>Take the enemy gift back to your base three times. Knocked-out carriers lose the present.</td>
+</tr>
+<tr>
+<td>Snowman Defense</td>
+<td>Protect the giant snowman through four waves. Interact beside it during breaks to repair it and nearby defenses. Each wave improves throws.</td>
+</tr>
+<tr>
+<td>King of the Snow Hill</td>
+<td>Hold a rotating ring alone for 60 scoring seconds. The active area moves every 30 seconds.</td>
+</tr>
+<tr>
+<td>Target Practice</td>
+<td>Chain hits on moving targets and flying gifts in 90 seconds. Longer shots pay more.</td>
+</tr>
+<tr>
+<td>Endless Winter</td>
+<td>Survive on one life. Opponents and multipliers increase as time passes.</td>
+</tr>
+<tr>
+<td>Holiday Boss Battles</td>
+<td>Defeat Baron Blizzard and the Sugarplum King before the bell. Jump over close-range shockwaves.</td>
+</tr>
+</tbody></table>
+<h3>Controls</h3>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Keyboard and mouse</th>
+<th>Standard gamepad</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Move and aim</td>
+<td>WASD and mouse</td>
+<td>Left and right sticks</td>
+</tr>
+<tr>
+<td>Throw or charge</td>
+<td>Left click or hold and release</td>
+<td>RT</td>
+</tr>
+<tr>
+<td>Precision aim</td>
+<td>Right mouse</td>
+<td>LT</td>
+</tr>
+<tr>
+<td>Cancel a charge</td>
+<td>C or right click while holding</td>
+<td>LT while charging</td>
+</tr>
+<tr>
+<td>Sprint</td>
+<td>Shift</td>
+<td>Left stick press</td>
+</tr>
+<tr>
+<td>Jump, crouch or slide</td>
+<td>Space, Ctrl</td>
+<td>A, B</td>
+</tr>
+<tr>
+<td>Ability</td>
+<td>Q</td>
+<td>Y</td>
+</tr>
+<tr>
+<td>Interact</td>
+<td>E</td>
+<td>X</td>
+</tr>
+<tr>
+<td>Build, switch ammo</td>
+<td>F, R</td>
+<td>LB, RB</td>
+</tr>
+<tr>
+<td>Scoreboard</td>
+<td>Tab</td>
+<td>Select</td>
+</tr>
+<tr>
+<td>Emote</td>
+<td>V</td>
+<td>D-pad up or down</td>
+</tr>
+<tr>
+<td>Pause</td>
+<td>Escape</td>
+<td>Start</td>
+</tr>
+</tbody></table>
+<p>Navigate menus with D-pad or left stick, confirm with A, return with B, and adjust sliders with left and right. Use Settings to remap keyboard actions and adjust field of view, sensitivity, dead zone, assistance, motion, graphics and audio. A click or tap enables browser audio.</p>
+<p>On touch devices drag on the left to move, extend fully to sprint, and swipe on the right to look. Hold and drag the big snowflake to aim and release to throw. Tap the score for standings. The bolt triggers your ability, the hand interacts, and the bricks build a fort. The touch settings support mirrored placement, cluster offsets, opacity, sizing, assisted fire and optional motion aiming. In <strong>Settings → Touch → Arrange touch buttons</strong>, drag a button or select it and use the X and Y sliders. Portrait and landscape positions save separately. Reset restores the default arrangement for the current orientation. Landscape gives the most room. Gesture and controller vibration support varies by browser.</p>
+<h2>Architecture and balancing</h2>
+<ul>
+<li><strong>src/core/Match.ts</strong> owns a fixed-step offline simulation. A match consumes typed controls and emits discrete cues. The scene, HUD and audio consume that state separately. Real multiplayer would still require network transport, authority, clock synchronization and prediction.</li>
+<li><strong>src/physics/World.ts</strong> holds the collision map and a lightweight purpose-built physics engine. Player motion resolves against padded bounds and stepped floors. <strong>src/combat/Projectiles.ts</strong> sweeps each snowball over its step before contact or ricochet. <strong>src/ai/</strong> provides an occupancy grid, line-of-sight checks, steering and predictive aiming.</li>
+<li><strong>src/worlds/Atlas.ts</strong> defines all arena routes, surfaces, lifts, starts and collectible positions. <strong>src/worlds/packs/world1.ts</strong> through <strong>world7.ts</strong> are dynamically loaded artists that use <strong>Scenery.ts</strong> for shared ground, sky, light and surface rendering. World 0 ships with the core. Use <code>node scripts/postcards.mjs</code> with Playwright installed to regenerate all eight WebP thumbnails directly from the scenes.</li>
+<li><strong>src/core/Renderer.ts</strong>, <strong>Art.ts</strong> and <strong>src/worlds/</strong> build the arena. Three.js batches repeated static geometry. Presets cap pixel ratio and shadow costs. Automatic quality monitors frame intervals. A bounded particle pool, pooled projectile records and reusable primitive geometry limit churn. Characters and hands have independent procedural rigs. The miniature and character previews reuse the same WebGL context.</li>
+<li><strong>src/audio/Audio.ts</strong> synthesizes an original score and effects with Web Audio oscillators, filtered noise and positional panners. Each arena has its own melody and tempo. The score changes for bosses and the final minute.</li>
+<li><strong>src/input/</strong> normalizes mouse, keyboard, touch IDs and Gamepad state. <strong>src/ui/</strong> holds the responsive menu, 3D previews and HUD. <strong>src/main.ts</strong> coordinates transitions, focus handling, input, fixed simulation steps and interpolated frames.</li>
+<li><strong>src/progression/Save.ts</strong> stores settings and profiles as <code>snowball-showdown.v1</code> in localStorage. Saves are per browser and origin. There is no cloud sync. <strong>src/pwa/</strong> handles registration, progress, manual installation help and updates.</li>
+</ul>
+<h3>Tuning</h3>
+<p>Edit <strong>src/core/config.ts</strong> for the starting values. Distances are world units and times use seconds.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Initial value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Health, quick damage, charged damage</td>
+<td>100, 25, 50</td>
+</tr>
+<tr>
+<td>Charge, regular cooldown</td>
+<td>1.2, 0.55</td>
+</tr>
+<tr>
+<td>Quick and charged speeds, gravity</td>
+<td>24, 41, 13</td>
+</tr>
+<tr>
+<td>Walk and sprint speeds</td>
+<td>5, 8</td>
+</tr>
+<tr>
+<td>Respawn and protection</td>
+<td>3, 2</td>
+</tr>
+<tr>
+<td>Ability cooldown, gift duration</td>
+<td>20, 8</td>
+</tr>
+<tr>
+<td>Wall inventory, recharge, lifetime</td>
+<td>2, 10, 18</td>
+</tr>
+<tr>
+<td>Default match length and scoring target</td>
+<td>180, 20</td>
+</tr>
+<tr>
+<td>Vertical field of view</td>
+<td>80 degrees</td>
+</tr>
+<tr>
+<td>Simulation tick</td>
+<td>1/60 second</td>
+</tr>
+</tbody></table>
+<p>The difficulty table controls reaction delay, aim error, tactics and movement. Keep roster, powers and modes in their current order when editing labels. Their numeric IDs are persisted and referenced by the simulation. Village block dimensions, spawns and gifts are in World.ts. Special rule thresholds and timings are in Match.ts.</p>
+<h2>Assets and licensing</h2>
+<p>The eight arenas, characters, first-person mittens, particle effects, fabric, ground patterns, score and sound effects are created procedurally in this project. The character portraits are rendered from the selectable models with <code>node scripts/portraits.mjs</code>. Regenerating portraits and postcards requires Chromium with WebGL 2. These scripts use local ports 5191 and 5189 respectively. The rendered assets are included in the checkout. The original sleigh and reindeer are packaged as <code>public/assets/sleigh.glb</code>. Regenerate this prop with <code>node scripts/sleigh.mjs</code>. The logo, illustrated title globe, winter cabin background, menu sprite sheet and mountain panorama are original AI-generated game art. The install icons use the snowman portrait from the sprite sheet. No external asset downloads are needed at runtime.</p>
+<p>Three.js is distributed under MIT. Lucide uses ISC and includes MIT-licensed Feather contributions. Nunito by the Nunito Project Authors and Lilita One by Juan Montoreano use SIL Open Font License 1.1 via Fontsource. The production build copies the licenses from the installed packages into <a href="./THIRD-PARTY.txt">THIRD-PARTY.txt</a>. These licenses cover their respective dependencies. A license for redistribution of the project itself has not been selected.</p>
+<h2>Test commands</h2>
+<pre><code class="language-sh">npm test
+npm run test:season
+npm run build
+npx playwright install chromium
+npm run test:browser
+npm run test:replay
+</code></pre>
+<p>The deterministic season check runs every arena and mode with a stationary player. Each row lists the mode index, elapsed seconds, number of throws and final leading score or team scores. Endless Winter stops on elimination or after the test limit. This check exercises rules, routes and collisions. It cannot measure human difficulty.</p>
+<p>In the devcontainer, skip <code>npx playwright install chromium</code> because the browser is preinstalled. On other systems, setting <code>CHROMIUM_PATH</code> to an existing Chromium executable also skips the need to download a browser. Browser checks serve the built game from its intended nested path. Use <code>npm run format</code> for source formatting.</p>
+<h2>Playtest status and limitations</h2>
+<p>This review build contains eight arenas. The game is designed for browser WebGL 2 and modern touch devices. Frame-rate targets and physical hardware support require verification on real devices. See <code>CHECKLIST.md</code> in the source tree for the outstanding review items.</p>
+<h3>Verification matrix</h3>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Check performed in this workspace</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Development</td>
+<td>Node 24.22.3, npm 11.19.1, TypeScript and Vite on Linux. Development and production preview served on ports 25174 and 24174. The production build also passed under the devcontainer’s 512 MiB Node heap limit.</td>
+</tr>
+<tr>
+<td>Simulation</td>
+<td>23 passing Node tests including assisted Target Practice shots, incoming throw and footstep cues, cover, interception, charge cancellation, gravity, respawn protection, bot routing, stairs, all 10 abilities, all 15 gifts, targets, fort recharge, wave and boss transitions, capture and scoring. All 64 unattended matches reached an end condition.</td>
+</tr>
+<tr>
+<td>Production PWA</td>
+<td>Eight Playwright tests passed in headless Chromium 156 with SwiftShader. The production build was served at <code>/projects/snowball-showdown/</code> from a server without a navigation fallback. Confirmed worker scope, unrelated cache retention, uncached README navigation, offline page reload and offline Target Practice launch. Verified single-world saving, download failure and retry, all-world downloads and launches of all eight arenas after going offline and reloading. An upgrade test starts from a simulated older worker with an obsolete arena filename. Applying the update refreshed the saved arena, retained a sibling app cache and removed only the old game cache.</td>
+</tr>
+<tr>
+<td>Responsive menus</td>
+<td>Checked main button visibility and hit areas at 1440×900, 1024×768, 844×390, 667×375, 390×844 and 320×568. Verified settings, key changes, calendar, local profiles and the selected character portrait across reload. Checked all ten roster badges.</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Simulated standard Gamepad API menu navigation, mode selection, launch and pause. Independent touch pointer IDs for movement and throw, with a separate release. Mouse press and release during a replay check. Verified individual touch layout saving, mirroring, orientation changes and reset.</td>
+</tr>
+<tr>
+<td>Repeated rounds</td>
+<td><code>npm run test:replay</code> runs three abbreviated Mayhem rounds on a separate Vite server on 5189. The test changes match length in its own browser context and checks results, saves, restart and return to menu. A sample run showed 9.5, 9.9 and 10.0 MiB of JavaScript heap after garbage collection. This does not measure GPU memory or establish long-session stability.</td>
+</tr>
+</tbody></table>
+<p>The devcontainer image <code>mcr.microsoft.com/playwright:v1.66.1-noble</code> matches the locked <code>playwright-core</code> version. Docker reached the registry manifest, but the image pull received HTTP 403 in this environment. The Playwright browser download service also returned HTTP 403. The checks used host Node and Chromium. A full VS Code container session still needs verification.</p>
+<h3>Remaining checks and design limits</h3>
+<ul>
+<li>Native Safari, iOS, Android, Firefox, Edge, a physical controller, touch hardware, gyroscope, vibration, in-browser audio quality and standalone installation have not been tested. Chromium emulation exercises input logic only. Sustained 30/60 FPS, device thermals, memory pressure, upgrades on real devices and long sessions need hardware testing.</li>
+<li>Lighting uses ACES tone mapping, soft shadows, layered glow sprites and fog. Full-screen bloom, screen-space ambient occlusion and baked light maps remain outside this build. The home globe uses illustrated key art with snowfall and parallax. Hover or focus it to see the live miniature. Selecting it opens the animated postcard gallery. Rigs and most props are procedural. The flying sleigh is the packaged GLB. Audio is synthesized, including character reactions.</li>
+<li>Maps use stable, bounded floors. Scenery travels around the train. Rooftop spans use a continuous playable surface. The collision model uses simple cover bounds. Decorative overhangs, beams and snow do not always follow their visible outlines. Bots use a grid, local steering and line of sight. Complex stacked defenses can slow them down. Difficulty, scoring, collectible rates and boss pacing need human playtesting.</li>
+<li>Touch button layouts allow overlap. Use Reset to restore controls if a button is covered. Real multitouch comfort still needs testing on phones and tablets.</li>
+<li>Vite reports a production chunk-size advisory for the shared Three.js renderer. The complete static build is approximately 4 MiB. The install guide and third-party notices are network documents outside the game cache.</li>
+</ul>
+</main></body></html>
