@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+ <defs>
+  <linearGradient id="sky" x2="0.4" y2="1"><stop stop-color="#080a24"/><stop offset=".6" stop-color="#18296b"/><stop offset="1" stop-color="#56308b"/></linearGradient>
+  <linearGradient id="gold" x2=".15" y2="1"><stop stop-color="#fff7a9"/><stop offset=".5" stop-color="#ffbf35"/><stop offset="1" stop-color="#ff5733"/></linearGradient>
+  <linearGradient id="wing" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#97f5ff"/></linearGradient>
+ </defs>
+ <path fill="url(#sky)" d="M0 0H512V512H0Z"/>
+ <circle cx="256" cy="256" r="160" fill="#080c31" stroke="url(#gold)" stroke-width="26"/>
+ <g fill="#8efaff"><path d="M108 386L233 275L156 328ZM135 420L278 303L205 346Z"/></g>
+ <path stroke="#0b1434" stroke-linejoin="round" stroke-width="12" fill="url(#wing)" d="M428 130L288 350L258 277L181 235Z"/>
+ <path fill="#4197e2" d="M428 130L258 277L288 350Z"/>
+ <path fill="#ff6942" d="M203 221L168 211L330 163L283 185ZM308 347L322 383L377 245Z"/>
+ <path fill="#fff" d="M147 81L156 130L202 140L156 147L147 197L138 147L90 140L138 130Z"/>
+</svg>

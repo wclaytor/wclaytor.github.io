@@ -1,0 +1,19 @@
+{
+  "name": "Animal Traffic",
+  "short_name": "Animal Traffic",
+  "description": "Clear the crowded farm pen! A cozy 3D traffic-jam puzzle starring very cute farm animals.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#BDE7FF",
+  "theme_color": "#8BCB6B",
+  "categories": ["games", "entertainment", "kids"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

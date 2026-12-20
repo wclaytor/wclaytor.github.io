@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Planet Protector · Flight guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{color:#e7efff;background:#080f2a;font:17px/1.62 system-ui;margin:0}
+main{max-width:750px;margin:0 auto;padding:clamp(18px,5vw,48px)}
+h1,h2{line-height:1.16;color:#ffd360}h1{font-size:clamp(32px,7vw,55px)}h2{margin-top:1.65em}
+pre{padding:1em;overflow:auto;background:#141f44;border-radius:8px}code{color:#acfdff;overflow-wrap:anywhere}
+a{color:#8bebff}li{margin-bottom:.4em}main>a{display:inline-block;padding:.65em 1em;color:#121530;background:#ffd360;text-decoration:none;font-weight:bold;border-radius:.4em}
+</style></head><body><main><a href="./">Play Planet Protector →</a><h1>Planet Protector</h1>
+<p>A side-scrolling arcade rescue game for one player. Catch Lamplighters above a violet cloud ocean and bring them through either lighthouse ring. Each delivery lights more windows below.</p>
+<h2>Fly a rescue</h2>
+<ul>
+<li><strong>Keyboard</strong> — WASD or arrows to fly, Space to fire, Shift to boost, Escape to pause and Enter to start, confirm or retry.</li>
+<li><strong>Gamepad</strong> — Left stick or D-pad to fly, right trigger or bottom face button to fire, right shoulder or left face button to boost. Start pauses and the bottom button confirms.</li>
+<li><strong>Touch</strong> — Drag on the left to steer and tap Boost on the right. Auto-fire starts on. Settings lets you switch hands, move or resize controls, enable manual fire and change bindings.</li>
+<li><strong>Radar</strong> — Your cyan arrow sits in the outlined viewport. Gold diamonds are pilots, circles are gates and coral triangles are threats. A spinning diamond marks a cut parachute. Follow the edge arrow for the shortest route around the planet.</li>
+</ul>
+<p>Fly near a pilot to catch them. Carry up to two. Your last six seconds of flight form a gold ribbon. Cross a ring and the pulse follows that ribbon backward, clearing bullets and hitting each enemy once. A light enemy earns 100 points. Pulse kills climb from 1× to 5×. Each pilot earns 1,000 points and a pair adds 500 and a wider pulse.</p>
+<p>Save all five in a wave to repair one hull point. After three waves, dodge the Eclipse Ray’s marked sweeps and fire at its exposed joints. A rescue pulse can damage several joints even through the armor. Bonus pilots count separately from the perfect 15. Relaxed mode widens catches and slows falls.</p>
+<h2>Install and play offline</h2>
+<p>Use a current WebGL 2 browser. On HTTPS or localhost, wait for <strong>Ready offline</strong> on the first visit. Choose Install in a supporting browser, or Share → Add to Home Screen in Safari on iPhone or iPad. Settings includes platform help. Controls, preferences and records stay on the device. Clearing site data also clears the offline copy and records.</p>
+<h2>Run locally</h2>
+<p>Use Node 24 and npm, or reopen in the provided Playwright devcontainer. The setup script runs npm ci and checks the browser version. The dev and preview servers use fixed, separate ports.</p>
+<pre><code class="language-sh">npm ci
+npm run dev      # http://localhost:25731/
+npm run build
+npm run preview  # http://localhost:24731/
+</code></pre>
+<p>The service worker runs only in production builds. For browser tests outside the container, install Chromium with <code>npx playwright install chromium</code> or set <code>CHROMIUM_PATH</code> to an installed executable.</p>
+<pre><code class="language-sh">npm test
+npm run build
+npm run test:browser
+npm run report   # optional HTML report on port 29731
+</code></pre>
+<h2>Deploy to GitHub Pages</h2>
+<p>Copy the <strong>contents</strong> of <code>dist/</code> to <code>projects/planet-protector/</code> in the Pages publishing tree. Serve over HTTPS. The game entry is <code>./</code>, and the static project guide is <code>./README.html</code>. Link directly to the guide from the projects page. It contains no game scripts, manifest or worker registration and is excluded from offline routing.</p>
+<p>Vite assets, manifest and worker scope are relative. The build hashes the local game files for each cache version. New versions activate between runs. No backend, external media or account is needed.</p>
+<h2>Assets and credits</h2>
+<ul>
+<li>Original jet, characters, architecture, effects, title lettering, icons and flight logic were created for Planet Protector. The harbor and cloud paintings were generated with OpenAI image generation for this game. The Web Audio score and effects are synthesized locally.</li>
+<li>Three.js is distributed under the MIT license. Orbitron by The League of Moveable Type and Rajdhani by Indian Type Foundry are bundled via Fontsource under the SIL Open Font License. Full notices ship in <code>licenses.txt</code>.</li>
+</ul>
+<a href="./licenses.txt">Third-party licenses</a></main></body></html>

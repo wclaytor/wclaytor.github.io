@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animal Traffic: README</title>
+<link rel="icon" type="image/png" href="./icons/icon-192.png" />
+<meta name="robots" content="index,follow">
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; background: linear-gradient(#BDE7FF, #FFE9F2) fixed; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #3d2f24; }
+  main { max-width: 860px; margin: 32px auto; padding: 32px clamp(16px, 4vw, 48px); background: #fffaf3; border-radius: 24px; box-shadow: 0 12px 40px rgba(90,70,54,.18); }
+  h1, h2, h3 { color: #5a3e2b; line-height: 1.25; }
+  h1 { font-size: 2.2rem; margin-top: 0; }
+  h2 { border-bottom: 3px solid #E2B47A; padding-bottom: .2em; margin-top: 2em; }
+  a { color: #d9542f; }
+  code { background: #f3e6d4; padding: .1em .35em; border-radius: 6px; font-size: .92em; }
+  pre { background: #2f2620; color: #ffeedd; padding: 16px; border-radius: 12px; overflow: auto; }
+  pre code { background: none; padding: 0; color: inherit; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #e6d3bb; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: #f6e7d2; }
+  img { max-width: 100%; border-radius: 12px; }
+  .play { display: inline-block; margin: 8px 0 24px; padding: 12px 22px; background: #FF7A59; color: #fff; border-radius: 999px; text-decoration: none; font-weight: 700; box-shadow: 0 4px 0 #c4502f; }
+</style>
+</head>
+<body>
+<main>
+<a class="play" href="./">▶ Play Animal Traffic</a>
+<h1>Animal Traffic</h1>
+<p>A cozy 3D farm-animal traffic-jam puzzle. Tap an animal and it walks forward in a straight line until it leaves the pen, or bumps into something. Clear every animal from the pen to win.</p>
+<p>It is built with three.js, Vite and TypeScript, and ships as an installable Progressive Web App that works offline. Everything you see and hear is made by code: the animals, the island, the effects, the music and the sound effects. Apart from the app icons, there are no image, model or audio files to download.</p>
+<h2>Features</h2>
+<ul>
+<li><strong>64 levels in 4 worlds</strong>: Spring Meadow, Summer Pond, Autumn Harvest and Winter Night. Each world has 15 levels and a boss (Big Bertha, Captain Quackers, Sparky the Ram and the Fox King). Every level is checked by the solver, and its par is the shortest solution.</li>
+<li><strong>Six animals with their own quirks</strong>: chicks flutter over hay, ducks swim through ponds, pigs stop for a mud bath, woolly sheep push through electric fences, goats headbutt barrels, and cows are long.</li>
+<li><strong>Hazards and obstacles</strong>: wooden fences, hay bales, barrels, electric fences (some pulse on and off), mud, ponds, turntables, one-way gates, a roaming fox, sleepy animals and a storm timer.</li>
+<li><strong>Gentle rules</strong>: Undo and Restart are always free. A solver runs in the background and the Undo button glows (&quot;Hmm, they look stuck…&quot;) when no solution is left.</li>
+<li><strong>Stars, coins and boosters</strong>: 3 stars at par, 2 within par + 2. Coins buy boosters (Hint, Carrot Lure, Fence Snips, Time Freeze, Lasso), outfits and pen themes in the Barn Wardrobe. There is no real money anywhere.</li>
+<li><strong>Daily Puzzle</strong> generated from the date, with a streak counter.</li>
+<li><strong>Accessible</strong>: keyboard play, screen reader labels and announcements, reduced motion, colourblind-friendly shape cues, and touch targets of at least 44 px.</li>
+<li><strong>PWA</strong>: installable, fully offline after the first visit, with a &quot;New version available&quot; toast when you deploy an update.</li>
+</ul>
+<h2>How to play</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Touch / mouse</th>
+<th>Keyboard</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Walk an animal</td>
+<td>Tap it</td>
+<td>Pick with arrows or Tab, then Enter or Space</td>
+</tr>
+<tr>
+<td>Preview its path</td>
+<td>Press and hold (touch) or hover (mouse)</td>
+<td>Shown for the picked animal</td>
+</tr>
+<tr>
+<td>Undo</td>
+<td>Undo button</td>
+<td>Z</td>
+</tr>
+<tr>
+<td>Restart</td>
+<td>Restart button</td>
+<td>R</td>
+</tr>
+<tr>
+<td>Pause</td>
+<td>Pause button</td>
+<td>Escape</td>
+</tr>
+</tbody></table>
+<p>An animal that is blocked right away just bonks in place; that does not count as a move. Zaps and fox spooks send the animal back and cost a heart (3 per level).</p>
+<h2>Getting started</h2>
+<p>You need Node.js 22 or newer.</p>
+<pre><code class="language-bash">npm install
+npm run dev
+</code></pre>
+<p>The dev server runs on port <strong>25381</strong> and the preview server on port <strong>24381</strong>. Both are fixed (<code>strictPort</code>) so they never collide with other projects.</p>
+<h3>Dev container</h3>
+<p>The <code>.devcontainer/</code> folder uses the official Playwright image (<code>v1.66.1</code>, matching <code>@playwright/test</code>), so the browsers for end-to-end tests are already installed. It forwards:</p>
+<table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>25381</td>
+<td><code>npm run dev</code> (Animal Traffic, development)</td>
+</tr>
+<tr>
+<td>24381</td>
+<td><code>npm run preview</code> (Animal Traffic, preview of the production build)</td>
+</tr>
+<tr>
+<td>9323</td>
+<td><code>npm run test:e2e:report</code> (Playwright HTML report)</td>
+</tr>
+</tbody></table>
+<p>Open the forwarded port from the VS Code <strong>Ports</strong> panel.</p>
+<h3>Scripts</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>npm run dev</code></td>
+<td>Vite dev server with hot reload</td>
+</tr>
+<tr>
+<td><code>npm run build</code></td>
+<td>Type-check, then build to <code>dist/</code> (including <code>sw.js</code> and <code>README.html</code>)</td>
+</tr>
+<tr>
+<td><code>npm run preview</code></td>
+<td>Serve <code>dist/</code> locally</td>
+</tr>
+<tr>
+<td><code>npm test</code></td>
+<td>Vitest unit tests: every rule, the save format, and a solver check of all 64 levels</td>
+</tr>
+<tr>
+<td><code>npm run test:e2e</code></td>
+<td>Playwright smoke tests (desktop and phone) against the production build</td>
+</tr>
+<tr>
+<td><code>npm run test:e2e:report</code></td>
+<td>Open the last Playwright report</td>
+</tr>
+<tr>
+<td><code>npm run typecheck</code></td>
+<td>TypeScript only</td>
+</tr>
+<tr>
+<td><code>npm run levels</code></td>
+<td>Regenerate <code>src/levels/levels.json</code> (see <a href="#levels">Levels</a>)</td>
+</tr>
+<tr>
+<td><code>npm run icons</code></td>
+<td>Re-render the app icons from the in-game pig (needs <code>npm run dev</code> running)</td>
+</tr>
+</tbody></table>
+<p>Handy URLs while developing: <code>?map</code> opens the world map, <code>?level=w2-05</code> jumps into a level, <code>?editor=1</code> opens the level editor, <code>?showcase=1</code> shows every character, and <code>?speed=8</code> speeds up animations for automated runs.</p>
+<h2>Deploying to GitHub Pages (sub-folder)</h2>
+<p>The build uses relative URLs everywhere (<code>base: &#39;./&#39;</code>), so the same <code>dist/</code> works at any path, for example <code>https://&lt;user&gt;.github.io/projects/animal-traffic/</code>.</p>
+<ol>
+<li><code>npm run build</code></li>
+<li>Copy the <strong>contents</strong> of <code>dist/</code> into the folder in your Pages repository, for example <code>projects/animal-traffic/</code>.</li>
+<li>Commit and push your Pages repository.</li>
+</ol>
+<p><code>dist/</code> contains:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>index.html</code>, <code>assets/</code></td>
+<td>The game</td>
+</tr>
+<tr>
+<td><code>manifest.webmanifest</code>, <code>icons/</code></td>
+<td>Install metadata and icons (any + maskable, plus <code>apple-touch-icon.png</code>)</td>
+</tr>
+<tr>
+<td><code>sw.js</code></td>
+<td>Service worker, generated at build time</td>
+</tr>
+<tr>
+<td><code>README.html</code></td>
+<td>This README as a standalone page, for linking from a projects index</td>
+</tr>
+</tbody></table>
+<h3>Service worker and README.html</h3>
+<ul>
+<li>The service worker is registered with scope <code>./</code>, so it only controls the game&#39;s own folder.</li>
+<li>It precaches every built file and serves them cache-first. The cache name includes a hash of the build, and old caches are deleted on activation.</li>
+<li>It answers navigations <strong>only</strong> for <code>./</code> and <code>./index.html</code>. Any other page in the folder, such as <code>README.html</code>, goes straight to the network and never loads the game. <code>README.html</code> is also left out of the precache.</li>
+<li>When you deploy a new build, players see &quot;New version available: tap to refresh&quot;. The new version only takes over when they tap it, so nobody loses a level in progress.</li>
+</ul>
+<h2>Project structure</h2>
+<pre><code>src/
+  core/      Pure game logic: rules engine, solver, generator, seeded RNG (no DOM, no three.js)
+  render/    three.js scene: island, characters, props, materials, particles, tweens, GameView
+  game/      Session (undo history, boosters) and the solver worker client
+  workers/   Web Worker running the solver and the Daily Puzzle generator
+  ui/        HTML/CSS overlay: screens, map, wardrobe, modals, icons
+  audio/     Web Audio engine: synthesized voices, effects and music
+  storage/   Versioned local save with migrations
+  levels/    levels.json, world and level names
+  meta/      Boosters, outfits, pen themes and rewards
+  editor/    Hidden level editor
+  dev/       Character showcase and icon renderer
+scripts/     Level build, handmade levels, icon renderer, screenshot helpers
+vite-plugins/  README.html renderer and service worker generator
+tests/       Vitest unit tests
+e2e/         Playwright smoke tests
+</code></pre>
+<p>The engine is deterministic: <code>tapAnimal(ctx, state, id)</code> returns a new state plus a list of events, and the renderer animates those events from a queue. Input is never blocked by animations; a new tap fast-forwards the queue.</p>
+<h2>Levels</h2>
+<p>Levels live in <code>src/levels/levels.json</code>:</p>
+<pre><code class="language-json">{ &quot;version&quot;: 1, &quot;worlds&quot;: [ { &quot;id&quot;: &quot;w1&quot;, &quot;name&quot;: &quot;Spring Meadow&quot;, &quot;season&quot;: &quot;spring&quot;, &quot;blurb&quot;: &quot;…&quot;, &quot;levels&quot;: [ … ] } ] }
+</code></pre>
+<p><code>npm run levels</code> rebuilds the file. It takes the hand-made levels in <code>scripts/handmade.ts</code> (tutorials, mechanic introductions and Big Bertha), generates the rest with the seeded generator, scripts the other bosses, and verifies every level with the solver to set its par. <code>npm run levels -- w2</code> rebuilds one world only. If the build runs out of memory in the dev container, raise the heap: <code>NODE_OPTIONS=--max-old-space-size=2048 npm run levels</code>.</p>
+<h3>Level JSON format</h3>
+<p>Coordinates: <code>x</code> grows to the right (east), <code>y</code> grows downward (south). <code>N</code> means toward <code>y = 0</code>.</p>
+<pre><code class="language-jsonc">{
+  &quot;id&quot;: &quot;w1-03&quot;,                 // unique id
+  &quot;name&quot;: &quot;Bump!&quot;,               // optional display name
+  &quot;w&quot;: 6, &quot;h&quot;: 6,                // pen size, 5–9 each way
+  &quot;gates&quot;: [                     // open stretches of the outer fence
+    { &quot;side&quot;: &quot;E&quot;, &quot;from&quot;: 1, &quot;to&quot;: 3 }   // inclusive; x for N/S sides, y for E/W sides
+  ],
+  &quot;animals&quot;: [
+    {
+      &quot;id&quot;: &quot;cow1&quot;, &quot;type&quot;: &quot;cow&quot;,        // chick | duck | pig | sheep | goat | cow
+      &quot;x&quot;: 0, &quot;y&quot;: 2,                     // REAR cell; the body extends forward in `dir`
+      &quot;dir&quot;: &quot;E&quot;,                         // N | E | S | W, the way it walks
+      &quot;sleepy&quot;: true,                     // optional: the first tap only wakes it
+      &quot;skin&quot;: &quot;strawhat&quot;,                 // optional outfit
+      &quot;len&quot;: 3, &quot;wid&quot;: 2, &quot;boss&quot;: &quot;bertha&quot; // optional: boss sizes and styling
+    }
+  ],
+  &quot;obstacles&quot;: [                 // fence | hay | barrel | electric
+    { &quot;type&quot;: &quot;electric&quot;, &quot;x&quot;: 2, &quot;y&quot;: 1, &quot;pulse&quot;: { &quot;period&quot;: 2, &quot;phase&quot;: 0 } } // pulse: optional on/off cycle
+  ],
+  &quot;tiles&quot;: [                     // mud | pond | turntable | oneway
+    { &quot;type&quot;: &quot;oneway&quot;, &quot;x&quot;: 3, &quot;y&quot;: 3, &quot;dir&quot;: &quot;W&quot; }  // only enterable while moving in `dir`
+  ],
+  &quot;fox&quot;: { &quot;path&quot;: [[1, 1], [4, 1], [4, 4], [1, 4]] }, // closed loop; waypoints share a row or column
+  &quot;foxes&quot;: [],                   // extra foxes (Fox King)
+  &quot;timer&quot;: 90,                   // optional storm timer in seconds
+  &quot;moveLimit&quot;: 12,               // optional move limit
+  &quot;par&quot;: 7,                      // shortest solution (set by the solver)
+  &quot;waves&quot;: [ { &quot;animals&quot;: [] } ],                  // optional boss waves, dropped in when the pen is clear
+  &quot;pondGrowth&quot;: { &quot;every&quot;: 4, &quot;cells&quot;: [[2, 2]] }, // optional: a pond tile appears every N moves
+  &quot;boss&quot;: &quot;bertha&quot;,              // optional: bertha | quackers | sparky | foxking
+  &quot;tutorial&quot;: { &quot;text&quot;: &quot;Tap an animal…&quot;, &quot;point&quot;: &quot;pig&quot; } // optional hint line and pointing hand
+}
+</code></pre>
+<p>Animal lengths: chick and duck 1, pig, sheep and goat 2, cow 3.</p>
+<h3>Level editor</h3>
+<p>Open <code>?editor=1</code> (for example <code>http://localhost:25381/?editor=1</code>).</p>
+<ol>
+<li>Pick a tool from the palette: an animal, an obstacle, a tile, <strong>Sleepy</strong>, <strong>Fox path</strong> or the <strong>Eraser</strong>. Choose the facing with the arrow buttons.</li>
+<li>Click cells to paint. Animals are placed by their rear cell; click an animal&#39;s rear cell again with the same tool to rotate it. Click the dark ring around the grid to open or close gate segments.</li>
+<li>Set the name, size (5–9), storm timer, move limit and theme.</li>
+<li><strong>Solve</strong> checks the pen and sets par to the shortest solution, listing the moves.</li>
+<li><strong>▶ Test play</strong> plays it in 3D with the full HUD. Leave from the pause menu or the result card to return to the editor.</li>
+<li><strong>Export JSON</strong> downloads the level and copies it to the clipboard. <strong>Import from box</strong> reads the JSON in the text area. <strong>Load shipped level</strong> starts from any of the 64 levels.</li>
+</ol>
+<p>The draft is kept in local storage. To ship a level, paste it into <code>scripts/handmade.ts</code> (and reference it from <code>scripts/build-levels.ts</code>) or straight into <code>levels.json</code>, then run <code>npm test</code> to verify it.</p>
+<h2>Save data</h2>
+<p>Progress is stored in <code>localStorage</code> under <code>animal-traffic-save</code>, with a version number and step-by-step migrations. Settings include music and sound volume, vibration, reduced motion, colourblind patterns and graphics quality. <strong>Settings → Reset progress</strong> erases it.</p>
+<h2>Performance</h2>
+<ul>
+<li>Geometry and materials are shared and cached, grass, flowers and fence rails are instanced, and particles render in a single draw call.</li>
+<li>Device pixel ratio is capped at 2. On <strong>Auto</strong> quality the game measures frame time and steps down (shadows, pixel ratio, outline detail, grass density) when a device struggles.</li>
+<li>Rendering stops while the tab is hidden or a full-screen menu covers the scene; the solver and Daily Puzzle generator run in a Web Worker.</li>
+</ul>
+<h2>Credits</h2>
+<ul>
+<li>Original game design, code, procedural art, music and sound effects.</li>
+<li><a href="https://threejs.org/">three.js</a> (MIT).</li>
+<li>Fredoka font by the Fredoka Project Authors, SIL Open Font License 1.1, via <code>@fontsource/fredoka</code>.</li>
+<li>Built with <a href="https://vite.dev/">Vite</a>, <a href="https://www.typescriptlang.org/">TypeScript</a>, <a href="https://vitest.dev/">Vitest</a> and <a href="https://playwright.dev/">Playwright</a>.</li>
+</ul>
+
+</main>
+</body>
+</html>
