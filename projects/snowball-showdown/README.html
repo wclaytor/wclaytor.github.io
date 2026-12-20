@@ -57,6 +57,8 @@ cp -R dist/. ../wclaytor.github.io/projects/snowball-showdown/
 <h2>Field guide</h2>
 <p>Start by tapping for a quick throw. Hold to pack a larger ball and reveal the predicted arc. Release when a target crosses the dots. Charged balls are faster and drop less over the same distance. The charge guide accounts for the size of the snowball, cover and optional aim assistance. It stops at the start of the candy cane’s return path. A hit can interrupt a streak or knock a hat loose. Win close exchanges by dodging sideways while packing.</p>
 <ul>
+<li>Press jump again in mid-air for a double jump. A jump just after stepping off a ledge still counts as a ground jump, so the air jump stays available. Bounce pads keep the air jump too.</li>
+<li>Every fighter starts with 50 armor. It takes hits before warmth and its silver bar sits above the warmth bar. Avoid damage for 3 seconds and armor refills quickly. After 5 seconds warmth begins to return slowly. Any hit restarts both delays. Spawn protection, the Cookie Shield and the Snow Shield present still block hits completely. Bosses, the guarded snowman, defense waves, snow decoys and snow giants have no armor and do not regenerate. In Endless Winter warmth returns at half speed.</li>
 <li>Climb the steps onto a deck, crouch behind the drifts or skate over the frozen channel under the wooden bridges.</li>
 <li>Approach a bell and interact, or shoot it for an extra present. Use a cannon nearby to launch a mega shot. Crates, snowmen and built walls absorb shots before breaking.</li>
 <li>Collect a floating gift by walking through it. Its name and remaining time appear in the HUD. Switch between regular and special ammunition while a throwable effect lasts. Passive effects apply immediately.</li>
@@ -218,6 +220,7 @@ cp -R dist/. ../wclaytor.github.io/projects/snowball-showdown/
 <td>Defeat Baron Blizzard and the Sugarplum King before the bell. Jump over close-range shockwaves.</td>
 </tr>
 </tbody></table>
+<p>In every mode, armor absorbs damage before warmth, then armor and warmth regenerate after a few seconds without being hit. Bosses, the snowman, defense waves, decoys and snow giants are the exceptions.</p>
 <h3>Controls</h3>
 <table>
 <thead>
@@ -349,6 +352,18 @@ cp -R dist/. ../wclaytor.github.io/projects/snowball-showdown/
 <td>Simulation tick</td>
 <td>1/60 second</td>
 </tr>
+<tr>
+<td>Air jumps, air jump speed, coyote time</td>
+<td>1, 7, 0.1</td>
+</tr>
+<tr>
+<td>Armor, armor delay, armor regeneration per second</td>
+<td>50, 3, 25</td>
+</tr>
+<tr>
+<td>Warmth delay, warmth regeneration per second</td>
+<td>5, 6 (half in Endless Winter)</td>
+</tr>
 </tbody></table>
 <p>The difficulty table controls reaction delay, aim error, tactics and movement. Keep roster, powers and modes in their current order when editing labels. Their numeric IDs are persisted and referenced by the simulation. Village block dimensions, spawns and gifts are in World.ts. Special rule thresholds and timings are in Match.ts.</p>
 <h2>Assets and licensing</h2>
@@ -380,7 +395,7 @@ npm run test:replay
 </tr>
 <tr>
 <td>Simulation</td>
-<td>23 passing Node tests including assisted Target Practice shots, incoming throw and footstep cues, cover, interception, charge cancellation, gravity, respawn protection, bot routing, stairs, all 10 abilities, all 15 gifts, targets, fort recharge, wave and boss transitions, capture and scoring. All 64 unattended matches reached an end condition.</td>
+<td>29 passing Node tests including double jump, coyote time, armor absorption, regeneration, assisted Target Practice shots, incoming throw and footstep cues, cover, interception, charge cancellation, gravity, respawn protection, bot routing, stairs, all 10 abilities, all 15 gifts, targets, fort recharge, wave and boss transitions, capture and scoring. All 64 unattended matches reached an end condition.</td>
 </tr>
 <tr>
 <td>Production PWA</td>
