@@ -1,0 +1,25 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Last Wire to Mercy • the livery bell</title>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1">
+  <stop stop-color="#20474a"/><stop offset="1" stop-color="#091d22"/>
+ </linearGradient>
+ <linearGradient id="metal" x1="0" x2="1" y1="0" y2=".4">
+  <stop stop-color="#e5a052"/><stop offset=".35" stop-color="#fff2ba"/><stop offset=".7" stop-color="#ffcb72"/><stop offset="1" stop-color="#b86335"/>
+ </linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0H512V512H0Z"/>
+<circle cx="256" cy="256" r="184" stroke="#dfac67" fill="none" stroke-width="4"/>
+<circle cx="256" cy="256" r="166" fill="#ab4128"/>
+<path fill="#112c30" d="M0 285L70 267 111 250 127 251 137 215 165 214 190 254 212 277 320 223 345 214 364 229 378 258 450 282 512 242V512H0Z"/>
+<g stroke="#eeb76c" stroke-width="6" fill="none"><path d="M0 142Q62 178 134 174M386 173Q435 172 512 126M0 172Q62 203 123 200M390 193Q455 192 512 158"/></g>
+<path d="M125 383H387M154 405H358M209 427H303" fill="none" stroke="#bb693c" stroke-width="5"/>
+<g transform="rotate(-9 256 256)">
+<circle cx="256" cy="351" r="24" fill="url(#metal)" stroke="#122a2d" stroke-width="9"/>
+<path d="M255 163V130" stroke="#0e2628" stroke-width="41" stroke-linecap="round"/>
+<path d="M255 163V130" stroke="url(#metal)" stroke-width="18" stroke-linecap="round"/>
+<path fill="url(#metal)" stroke="#0e2628" stroke-width="11" stroke-linejoin="round" d="M142 323C190 276 141 154 256 148C371 154 322 276 370 323Z"/>
+<rect x="128" y="314" width="256" height="36" rx="16" fill="url(#metal)" stroke="#0e2628" stroke-width="10"/>
+<path fill="#122a2d" d="M256 189L269 222 305 224 277 247 286 282 256 262 226 282 235 247 207 224 243 222Z"/>
+</g>
+</svg>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Wire to Mercy · Field notes</title>
+<style>
+body{margin:0;background:#131916;color:#f2e4c7;font:1.16rem/1.6 Georgia,serif}
+main{max-width:820px;margin:auto;padding:32px 5vw 100px}
+h1,h2,h3{line-height:1.15;color:#ffcd83;margin-top:1.6em}
+h1{font-size:clamp(2.2em,6vw,3.8em);margin:.65em 0 .3em}
+a{color:#ffce87}nav a{display:inline-block;background:#a6381f;color:white;padding:.6em 1.1em;font: bold 1rem system-ui;text-decoration:none;margin:1em 0}
+pre,code{background:#242c25;padding:.2em;overflow:auto;overflow-wrap:anywhere}pre{padding:1em}img{width:100%;display:block}table{font-size:.93em;border-collapse:collapse}td,th{padding:.45em .6em;text-align:left;border:1px solid #856441}
+</style></head><body><main><nav><a href="./">Play Last Wire to Mercy →</a></nav><img src="./generated/yard.webp" alt="Concept art of Mercy Wash">
+<h1>Last Wire to Mercy</h1>
+<p>Arizona Territory, 1882. Thirteen families paid for their land. Follow the missing deeds from a livery in Mercy Wash to the last train at Mercy Junction.</p>
+<p><strong>Last Wire to Mercy</strong> is a first-person Western with a four-episode campaign, online PvP and offline bot practice. It runs on Three.js with WebGPU and automatic WebGL 2 fallback. Choose Deputy Mara Vale or stage driver Isaiah Reed, a County Six and one long gun. Both heroes can reach every ending.</p>
+<h2>Play the campaign</h2>
+<p>Start at the livery or open <strong>Episodes</strong> to ride straight to any of the four locations. After each episode, choose <strong>Next</strong> to keep going with your loadout, or <strong>Play again</strong> to try another route. Every episode has its own checkpoint. The journal keeps each ending you discover.</p>
+<ol>
+<li><strong>The Livery Bell</strong> — Shoot the bell to distract the crew, or save its one signal to make Silas Crow surrender. Use the covered lanes behind the shops to work around the wagon and reach the gates from the side. Clear each yard and use the center gates. Look for Inez under the Mercy Wash sign at the middle window of the telegraph office. Approach the counter and use it to send the names.</li>
+<li><strong>Blackglass Cut</strong> — Throw the tram switch to cross a flooded mine. Take cover behind the crates as the tram moves. A shot at the red steam valve buys you three seconds. At the far end, raise the landing bar and recover the ledger at No. 7.</li>
+<li><strong>The Rope Ferry</strong> — Cast off and guard the boat. If the winch sticks, shoot the striped target on the far bank or press Use on deck. Lower the gangway after docking and look for the red mail flag.</li>
+<li><strong>Mercy Junction</strong> — After clearing the rail yard, go left for the witness stand or right for the roundhouse roof. Use the gate on that side to commit to your route. Defend your position, then approach the brass seal or the telegraph key to expose the buyer.</li>
+</ol>
+<h2>PvP arenas</h2>
+<p>Select <strong>PvP arenas</strong> on the title screen. Choose a rule, map, hero and long gun. <strong>Join online</strong> puts up to eight riders in the same map and mode on the same server. The round clock starts when the first opponent arrives. <strong>Bot practice</strong> starts a separate local match with five computer opponents. Both options leave episode saves and the journal alone.</p>
+<ul>
+<li><strong>Deathmatch</strong> awards the round to the first rider with 10 kills. At four minutes the highest score wins. A tie is a draw.</li>
+<li><strong>King of the Hill</strong> splits riders between Gold and Blue. Stand inside the ring to score for your team. Opposing riders in the ring stop both teams scoring. The hill moves every 30 seconds. Hold it for 60 seconds in total or lead after four minutes.</li>
+<li><strong>Sundown Flats</strong> spans 76 × 68 m. Cut through the saloon or marshal’s office, or take the loading stairs for a view over Main Street.</li>
+<li><strong>Copperhead Ridge</strong> spans 92 × 78 m. Use the ore train for cover and link the stamp mill to the outer paths through the sandstone.</li>
+</ul>
+<p>Each death costs three seconds. Firing ends the two seconds of spawn protection early. Protected riders cannot capture the hill. Pause to see the scoreboard. Online matches keep running while the menu is open.</p>
+<h2>Graphics</h2>
+<p>Choose <strong>Settings → Render quality</strong> before starting an episode or match. Relaunch that episode or match to apply a change. WebGPU needs a compatible device, driver and browser on HTTPS or localhost. Add <code>?renderer=webgl2</code> to the game URL to force the fallback for comparison.</p>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Render settings</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Auto</td>
+<td>Adaptive resolution with a lighter profile for touch devices and small screens</td>
+</tr>
+<tr>
+<td>Low</td>
+<td>Up to 1280 × 720, 1024 px shadows and lighter scenery</td>
+</tr>
+<tr>
+<td>High</td>
+<td>Up to 1920 × 1080, multisampling and filtered 2048 px shadows</td>
+</tr>
+<tr>
+<td>Ultra</td>
+<td>Galaxy S20 Ultra target. Up to 2400 × 1080, adaptive resolution targeting 30 fps, filtered 2048 px shadows, surface relief, 8× anisotropic filtering and more vegetation</td>
+</tr>
+<tr>
+<td>Max</td>
+<td>Gaming PC target. Up to 3840 × 2160, ambient occlusion, bloom, live 4096 px shadows including actors, multisampled hands and the densest scenery</td>
+</tr>
+</tbody></table>
+<p>Resolution also depends on display size and browser pixel ratio. The device targets are tuning goals. Sustained frame rates and thermal behavior still need measurements on physical devices.</p>
+<h2>Controls</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Keyboard and mouse</th>
+<th>Standard controller</th>
+<th>Touch</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Move and look</td>
+<td>WASD and mouse or drag</td>
+<td>Left and right sticks</td>
+<td>Left stick and right drag</td>
+</tr>
+<tr>
+<td>Sprint and crouch</td>
+<td>Shift and C</td>
+<td>Left stick click and east</td>
+<td>Outer ring and Low</td>
+</tr>
+<tr>
+<td>Fire and aim</td>
+<td>Primary and secondary</td>
+<td>Right and left triggers</td>
+<td>Fire with drag and Aim</td>
+</tr>
+<tr>
+<td>Reload and swap</td>
+<td>R and Q</td>
+<td>West and north</td>
+<td>Load and tap ammo</td>
+</tr>
+<tr>
+<td>Use and pause</td>
+<td>E and Esc or P</td>
+<td>South and Menu</td>
+<td>Use and pause</td>
+</tr>
+<tr>
+<td>Menus</td>
+<td>Arrows, Enter, Esc</td>
+<td>D-pad, south, east</td>
+<td>Tap</td>
+</tr>
+</tbody></table>
+<p>When both guns are completely empty, reload once to collect six emergency rounds, then reload again to insert them. A retry restores your supplies and the state at the start of the current fight. Crossings start back at the near bank. The final checkpoint at Mercy Junction keeps your chosen side.</p>
+<h2>Offline play</h2>
+<p>Choose <strong>Play offline</strong> on the title screen, then <strong>Download all episodes</strong>. Wait for <strong>Offline ready</strong> before disconnecting. To install, use your browser’s install command or Share → Add to Home Screen on iPhone. Check the download inside the installed app because storage can be separate. Installation is optional.</p>
+<p>The game checks for updates when it opens, when you return to the title and every 30 seconds while the title is visible. A verified update reloads the title automatically. You can finish an episode before switching versions. If <strong>Update ready</strong> appears, close any other game tabs or installed windows, then choose <strong>Update ready → Apply update</strong>. The download menu shows the active build ID and lets you repair missing files.</p>
+<h2>Development</h2>
+<p>Use Node 24 and npm. The included Playwright devcontainer runs the clean install and checks for you.</p>
+<pre><code class="language-sh">npm ci
+npm test
+npm run dev
+</code></pre>
+<p>If you pull the multiplayer update into an existing container, run <code>npm run build</code> directly. The build and dev commands check <code>ws</code> and <code>@types/ws</code> before compiling. When a package is missing or out of date, npm restores the locked dependencies with install scripts disabled. The first repair needs registry access if the packages aren&#39;t cached. Subsequent builds with matching versions skip installation.</p>
+<p>Open <a href="http://localhost:25882/">http://localhost:25882/</a> for development with live edits. To build and serve the offline version on <a href="http://localhost:24882/">http://localhost:24882/</a>, run the following command.</p>
+<pre><code class="language-sh">npm run preview
+</code></pre>
+<p>Preview builds on startup. After editing files with preview running, run <code>npm run build</code> in another terminal or restart preview. The title checks for the new build on the next refresh or within 30 seconds. Compare the build ID in the download menu with <code>version</code> in <code>dist/pack.json</code>.</p>
+<p>If the browser still shows an older title, close other game tabs and hard-refresh once while online (<strong>Ctrl+Shift+R</strong> in Chrome on Windows or Linux, <strong>Cmd+Shift+R</strong> on Mac). You can also refresh normally and choose <strong>Play offline</strong> or <strong>Offline ready</strong> on the old title, then <strong>Apply update</strong>. This first upgrade brings in automatic updates and keeps your saves. Leave site data intact.</p>
+<h2>Portable build</h2>
+<p>Run <code>npm run portable</code> to put the client and a standalone Node server in <code>out/Last-Wire-to-Mercy/</code>. Copy this entire directory to a machine with Node 24. No dependency installation is needed on that machine. From the extracted folder run <code>node play.cjs</code> and open <a href="http://127.0.0.1:24882/">http://127.0.0.1:24882/</a>. To play together on a trusted local network, use <code>node play.cjs --lan</code> instead. This listens on all network interfaces and prints the addresses to open on the other devices.</p>
+<h2>Hosting matches</h2>
+<p>Both <code>npm run dev</code> and <code>npm run preview</code> include the WebSocket endpoint at <code>/match</code> on the same host as the game. For a local network test, open the same preview URL on both devices using the host’s LAN address and port 24882. Select the same map and mode. Plain HTTP on a LAN generally uses WebGL 2 and does not support offline installation.</p>
+<p>For a static client such as GitHub Pages, run a separate Node process with the project dependencies installed. An example production configuration follows. Replace both example domains with your own.</p>
+<pre><code class="language-sh">VITE_MATCH_URL=wss://matches.example.org/match npm run build
+GAME_ORIGIN=https://game.example.org PORT=25883 npm run matches
+</code></pre>
+<p>Serve <code>dist/</code> over HTTPS and forward WebSocket upgrades for <code>/match</code> to the Node process. It binds to 127.0.0.1 by default. Set <code>HOST</code> to change the bind address. <code>GAME_ORIGIN</code> is the exact origin of the client without a trailing slash or path. The server handles movement, shooting, damage, respawns and scores at 60 Hz and sends snapshots at 20 Hz. It keeps one temporary room per map and mode in memory. There are no accounts or persistent leaderboards. Static hosting by itself supports the campaign and bot practice.</p>
+<h2>GitHub Pages</h2>
+<p>Copy the <strong>contents</strong> of <code>dist/</code> together to <code>projects/wild-west/</code> in the Pages publishing source and serve over HTTPS. Open <a href="https://wclaytor.github.io/projects/wild-west/">the game</a> or link straight to <a href="https://wclaytor.github.io/projects/wild-west/README.html">the standalone README</a>. Vite URLs, manifest and service worker scope resolve against the game directory. Keep the trailing slash. No rewrite or domain-wide worker is required. The README has no app scripts and is outside the worker’s routing and inventory.</p>
+<h2>Verification</h2>
+<p>The devcontainer matches the Playwright version in the lockfile. For a local installation without Chromium, run <code>npx playwright install chromium</code> or set <code>CHROMIUM_PATH</code> to a compatible executable. Run the browser suite after a production build.</p>
+<pre><code class="language-sh">npm run build
+npm run test:browser
+</code></pre>
+<p>For full offline playthroughs, leave <code>npm run serve:test</code> running in another terminal. It serves the published files on loopback port 27882 under the same subfolder as Pages. Run the following commands one at a time.</p>
+<pre><code class="language-sh">npm run test:replay
+npm run test:campaign
+npm run test:devices
+npm run profile
+npm run profile -- mercy
+</code></pre>
+<p>The livery replay covers both endings, defeat and retry with mouse and keyboard. The campaign replay uses the <strong>Next</strong> links through the three later episodes, takes both routes at the junction and checks the journal after an offline reload. Add <code>-- --stills</code> to that command to capture the crossings and evidence. The device tests exercise synthetic touch and controller input. The profiler uses a real browser clock. It samples the split yard by default, or the second encounter of <code>cut</code>, <code>ferry</code> or <code>mercy</code> when given that argument. For supported hardware, set <code>HARDWARE=1</code> to omit the software-rendering flag and check the reported renderer. Regenerate the reference frames with <code>node scripts/stills.mjs</code> and the silent control clips with <code>npm run capture</code>. Record the offline handoff and its audio with <code>node scripts/window.mjs</code>. The clips require FFmpeg with libx264 and drawtext, plus DejaVu Sans at the path in the script.</p>
+<p>See the <a href="https://github.com/wclaytor/wild-west/blob/main/docs/QA.md">QA report and control captures</a>, <a href="https://github.com/wclaytor/wild-west/blob/main/docs/AUTHORING.md">content authoring notes</a> and <a href="https://github.com/wclaytor/wild-west/blob/main/docs/RIGHTS.md">rights inventory</a>. Physical device testing and human playtests are still pending.</p>
+</main></body></html>

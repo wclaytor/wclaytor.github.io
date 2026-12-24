@@ -49,13 +49,18 @@ npm run preview
 <h2>Take a ride</h2>
 <ul>
 <li><strong>Worlds</strong> opens a gallery. Select <strong>Browse experiences</strong> for 18 combinations of lighting, weather, music, train and camera settings.</li>
-<li><strong>Train</strong> offers seven engines, eight carriage types, seven routes and up to two additional trains. Try <strong>Multiple trains</strong> to operate the turnout. It locks while a train occupies the switch.</li>
+<li><strong>Train</strong> offers seven engines, eight carriage types, eight routes and up to two additional trains. Try <strong>Multiple trains</strong> to operate the turnout. It locks while a train occupies the switch.</li>
 <li><strong>Camera</strong> includes ten views. Drag to orbit, scroll or pinch to zoom, and pan with the right mouse button or two fingers. Grab the scene during a camera move to take control. Save an angle under <strong>Saved viewpoints</strong>.</li>
 <li><strong>Weather</strong> and <strong>Lighting</strong> control the snow, wind, sky, time, window lights and village activity. Choose <strong>Camera → Model railroad table</strong> to see the layout from outside the miniature world.</li>
 <li><strong>Sound</strong> starts muted on every launch. Use the speaker, a sound control or a sound-making miniature to enable it. On small screens the mixer is under <strong>Settings → Sound mixer</strong>.</li>
 <li><strong>Photo</strong> offers pause, focus, depth of field, composition guides and PNG export. Choose a screen, square, portrait or landscape frame and a long edge from 1,280 to 3,840 pixels. Only the framed scenery appears in the file.</li>
 <li><strong>Settings → Ambient display</strong> can rotate worlds, change shots, show a local clock, dim overnight and stop on a sleep timer. Screen wake lock and fullscreen appear on supporting devices. Move the pointer, tap or press a key to restore the controls.</li>
 </ul>
+<h3>Explore Grand Train Garden</h3>
+<p>Choose <strong>Train → Layout → Grand Train Garden</strong> for a ten-stop trip of about <strong>8 minutes 46 seconds</strong> at the default settings. Cross the arched viaduct at Starfall Pass, ride into the glass train shed at Port Aurora Central and follow the river home through the orchards. Turn on <strong>Camera → Model railroad table</strong> to see the whole exhibition.</p>
+<p><img src="readme/docs/grand/central.jpg" alt="Port Aurora Central and its illuminated skyline"></p>
+<p><strong>Camera → Visit a station</strong> takes you to a platform. <strong>Camera → Scenic views</strong> includes the instrument works, brewery, streetcar avenue and harbor cranes. With sound and music enabled, tap the Bellhaven works to play a four-bar waltz.</p>
+<p><a href="https://github.com/wclaytor/train-garden/blob/main/docs/grand-garden.md">See the exhibition, timetable, screenshots and performance measurements</a>.</p>
 <h3>Ride the regional railway</h3>
 <p>Pick a world, then choose <strong>Train → Layout → Regional railway</strong>. Leave <strong>Stop at every station</strong> on for a circuit of about 3 minutes and 8 seconds at the default speed and six-second dwell. The train leaves the village, passes the log pile at Pine Hollow, calls at Bellhaven beneath the belfry, climbs the viaduct to Starfall Pass and descends to Emberwick&#39;s water tower. The tunnel and trestle bring it home.</p>
 <p><strong>Camera → View → Station</strong> moves between platforms as the selected train travels. Use <strong>Visit a station</strong> to stay at a particular stop in free orbit, or <strong>Aerial</strong> to see the entire line. Reverse direction to serve the stops in the opposite order. Choosing another world loads its usual layout, and saving a ride keeps the regional setting.</p>
@@ -149,7 +154,7 @@ npm run preview
 </tbody></table>
 <h2>Verification and credits</h2>
 <p>Run <code>npm test</code> for the Node tests. To run the Chromium production check, install a Playwright browser once with <code>npx playwright install chromium</code>, then run <code>npm run test:browser</code>. Set <code>CHROMIUM_PATH</code> to use an installed Chromium executable instead. The browser check builds the app, starts a loopback preview with a fresh browser profile and closes both afterward.</p>
-<p>Run <code>npm run test:ride</code> for two sampled circuits of the regional layout in Chromium. It accepts the same <code>CHROMIUM_PATH</code> override. See the <a href="https://github.com/wclaytor/train-garden/blob/main/docs/verification.md">verification results, screenshots and limitations</a> and <a href="https://github.com/wclaytor/train-garden/blob/main/CREDITS.md">asset credits and licenses</a>.</p>
+<p>Run <code>npm run test:ride</code> for two sampled circuits of the regional layout in Chromium. Run <code>npm run test:garden</code> for the three Grand Train Garden journeys and <code>npm run test:frames</code> for the drawing-buffer and photo regression checks. All three accept the same <code>CHROMIUM_PATH</code> override. See the <a href="https://github.com/wclaytor/train-garden/blob/main/docs/verification.md">verification results, screenshots and limitations</a> and <a href="https://github.com/wclaytor/train-garden/blob/main/CREDITS.md">asset credits and licenses</a>.</p>
 </main>
 </body>
 </html>
