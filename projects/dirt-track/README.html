@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loud Dirt: about the project</title>
+<link rel="icon" href="./app-icons/favicon-32.png">
+<style>
+  :root { color-scheme: dark }
+  body { margin: 0; background: #0E1B33; color: #fff; font: 600 18px/1.6 'Barlow Semi Condensed', system-ui, sans-serif }
+  main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 5rem }
+  h1, h2, h3 { font-family: 'League Gothic', 'Arial Narrow', sans-serif; font-weight: 400; line-height: 1.1 }
+  h1 { font-size: 3.6rem; margin: 0 0 1rem } h2 { font-size: 2.2rem; margin: 2.5rem 0 .6rem } h3 { font-size: 1.6rem }
+  a { color: #FFC400 } img { max-width: 100%; height: auto; display: block }
+  code { font: 500 .88em/1.4 ui-monospace, Consolas, monospace; background: rgba(255,255,255,.1); padding: .1em .35em }
+  pre { background: #000; padding: 1rem; overflow-x: auto } pre code { background: none; padding: 0 }
+  table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto } th, td { text-align: left; padding: .45rem .8rem .45rem 0; border-bottom: 1px solid rgba(255,255,255,.25) }
+  @font-face { font-family: 'League Gothic'; src: url('./fonts/league-gothic-400.woff2') format('woff2') }
+  @font-face { font-family: 'Barlow Semi Condensed'; font-weight: 600; src: url('./fonts/barlow-semi-condensed-600.woff2') format('woff2') }
+</style>
+</head>
+<body><main>
+<h1>Loud Dirt</h1>
+<p>Dirt track racing with jumps, stunts, big engines and a loud guitar. It runs in the browser, installs as an app and plays offline. Drive it with a keyboard, a game controller or your thumbs.</p>
+<p><strong><a href="https://wclaytor.github.io/projects/dirt-track/">Play it</a></strong></p>
+<h2>How to drive</h2>
+<p>Sideways is normal. Turn in, stay on the gas and let the back step out. More gas opens the slide, less gas tightens the line.</p>
+<p>Watch the dirt. Dark and damp has grip. Where everybody drives it dries out, turns pale and shiny, and goes slick. Later in a race it pays to move up.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Keyboard</th>
+<th>Controller</th>
+<th>Phone</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Steer, turn in the air</td>
+<td>A D or arrows</td>
+<td>Left stick</td>
+<td>Left thumb, anywhere on the left</td>
+</tr>
+<tr>
+<td>Gas, brake</td>
+<td>W S or arrows</td>
+<td>Right and left trigger</td>
+<td>Pedals on the right. Slide up for more gas</td>
+</tr>
+<tr>
+<td>Slide. Hold for tricks in the air</td>
+<td>Space</td>
+<td>A / Cross</td>
+<td>Slide button</td>
+</tr>
+<tr>
+<td>Go LOUD</td>
+<td>Shift</td>
+<td>X / Square, or right bumper</td>
+<td>LOUD button</td>
+</tr>
+<tr>
+<td>Move the wing (Banshee)</td>
+<td>Q E</td>
+<td>D-pad up and down</td>
+<td>Wing slider</td>
+</tr>
+<tr>
+<td>Look back, change camera</td>
+<td>C, V</td>
+<td>Left bumper, right stick click</td>
+<td></td>
+</tr>
+<tr>
+<td>Back on track (hold)</td>
+<td>R</td>
+<td>Y / Triangle</td>
+<td>Button appears when stuck</td>
+</tr>
+<tr>
+<td>Pause</td>
+<td>Esc</td>
+<td>Menu</td>
+<td>Pause button</td>
+</tr>
+</tbody></table>
+<p>On an iPhone the game is only full screen when you add it to your Home Screen: tap Share, then Add to Home Screen.</p>
+<h2>Work on it</h2>
+<p>You need Node 22.18 or newer, or open the folder in the dev container.</p>
+<pre><code>npm install
+npm run dev
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>npm run dev</code></td>
+<td>Development server on port 25471</td>
+</tr>
+<tr>
+<td><code>npm run build</code></td>
+<td>Type check, then build into <code>dist/</code></td>
+</tr>
+<tr>
+<td><code>npm run preview</code></td>
+<td>Serve the build on port 24471</td>
+</tr>
+<tr>
+<td><code>npm test</code></td>
+<td>Simulation and logic tests, no browser needed</td>
+</tr>
+<tr>
+<td><code>npm run e2e</code></td>
+<td>Browser tests against the build</td>
+</tr>
+<tr>
+<td><code>npm run validate</code></td>
+<td>Rebuild every track and check that every jump can be cleared</td>
+</tr>
+<tr>
+<td><code>npm run numbers</code></td>
+<td>Measure 0 to 62, top speed and lap time for each car</td>
+</tr>
+<tr>
+<td><code>npm run soak laps</code></td>
+<td>20 laps of every track in every car, about a minute</td>
+</tr>
+<tr>
+<td><code>npm run soak races</code></td>
+<td>100 full races at every difficulty, about 25 minutes</td>
+</tr>
+<tr>
+<td><code>npm run feel</code></td>
+<td>Can a slow, clumsy driver hold a slide? Simulated keys, stick and thumb</td>
+</tr>
+</tbody></table>
+<p>Add <code>?debug=1</code> to the address for the debug panel: free camera (F, then I J K L), pause (P), step one frame (N), jump along the lap, colors for the dirt, what every rival is thinking (O), and a slider for every number in <code>src/data/</code>. <strong>Copy changes</strong> gives you the ones you moved as JSON.</p>
+<p>The ports are reserved for this project so it can run next to others in their own containers.</p>
+<h3>Put it online</h3>
+<p><code>npm run build</code> writes everything to <code>dist/</code>. Copy that folder to <code>projects/dirt-track/</code> in the <code>wclaytor.github.io</code> repository. All paths are relative, so it works in any folder. <code>dist/README.html</code> is this page. It stands alone and never starts the game, even after the game is installed.</p>
+<h3>Where things are</h3>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>What is inside</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>src/data/</code></td>
+<td>Every number that can be tuned: cars, tracks, dirt, rivals, difficulty</td>
+</tr>
+<tr>
+<td><code>src/sim/</code></td>
+<td>Cars, tires, dirt, jumps, opponents and race rules. Runs without a browser</td>
+</tr>
+<tr>
+<td><code>src/render/</code></td>
+<td>Everything you see</td>
+</tr>
+<tr>
+<td><code>src/audio/</code></td>
+<td>Engines, crowd and songs</td>
+</tr>
+<tr>
+<td><code>src/input/</code></td>
+<td>Keyboard, controller and touch</td>
+</tr>
+<tr>
+<td><code>src/ui/</code>, <code>src/app/</code></td>
+<td>Screens, saving, offline</td>
+</tr>
+<tr>
+<td><code>docs/look/</code></td>
+<td>The game next to the pictures it was designed from</td>
+</tr>
+<tr>
+<td><code>docs/loud-dirt-design-package/</code></td>
+<td>The original brief, left as it arrived</td>
+</tr>
+</tbody></table>
+<p><a href="https://github.com/wclaytor/dirt-track/blob/main/DECISIONS.md">DECISIONS.md</a> records what was changed from the brief and why.</p>
+<h2>Licenses</h2>
+<p>Fonts are under the SIL Open Font License. three.js and Workbox are MIT, Rapier is Apache 2.0. The details are in <a href="https://github.com/wclaytor/dirt-track/tree/main/licenses"><code>licenses/</code></a>. Names of tracks, drivers, sponsors and songs are invented working names and have not been cleared.</p>
+
+</main></body>
+</html>
