@@ -39,7 +39,7 @@
 <li><strong>Stars, coins and boosters</strong>: 3 stars at par, 2 within par + 2. Coins buy boosters (Hint, Carrot Lure, Fence Snips, Time Freeze, Lasso), outfits and pen themes in the Barn Wardrobe. There is no real money anywhere.</li>
 <li><strong>Daily Puzzle</strong> generated from the date, with a streak counter.</li>
 <li><strong>Accessible</strong>: keyboard play, screen reader labels and announcements, reduced motion, colourblind-friendly shape cues, and touch targets of at least 44 px.</li>
-<li><strong>PWA</strong>: installable, fully offline after the first visit, with a &quot;New version available&quot; toast when you deploy an update.</li>
+<li><strong>PWA</strong>: installable, fully offline after the first visit, and it updates itself when you deploy a new build.</li>
 </ul>
 <h2>How to play</h2>
 <table>
@@ -189,7 +189,7 @@ npm run dev
 <li>The service worker is registered with scope <code>./</code>, so it only controls the game&#39;s own folder.</li>
 <li>It precaches every built file and serves them cache-first. The cache name includes a hash of the build, and old caches are deleted on activation.</li>
 <li>It answers navigations <strong>only</strong> for <code>./</code> and <code>./index.html</code>. Any other page in the folder, such as <code>README.html</code>, goes straight to the network and never loads the game. <code>README.html</code> is also left out of the precache.</li>
-<li>When you deploy a new build, players see &quot;New version available: tap to refresh&quot;. The new version only takes over when they tap it, so nobody loses a level in progress.</li>
+<li>The game looks for a new build on every launch and whenever it returns to the foreground. On the title screen the new version is applied right away. Anywhere else, players see &quot;New version available: tap to refresh&quot; and it only takes over when they tap it, so nobody loses a level in progress. GitHub Pages can take about 10 minutes to serve a new build.</li>
 </ul>
 <h2>Project structure</h2>
 <pre><code>src/

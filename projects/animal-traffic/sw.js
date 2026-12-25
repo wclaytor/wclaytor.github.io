@@ -1,12 +1,12 @@
 /* Animal Traffic service worker. Generated at build time from vite-plugins/sw-template.js. */
-const VERSION = "697de23a6e81";
+const VERSION = "dd292917b910";
 const CACHE = 'animal-traffic-' + VERSION;
 const PRECACHE = [
   "./",
   "./assets/accessories-r_1eK0LN.js",
-  "./assets/app-B7hcUjwI.js",
+  "./assets/app-CQ7xGfeg.js",
   "./assets/characters-CueQtcj_.js",
-  "./assets/editor-f16zpMuC.js",
+  "./assets/editor-CyiXui9M.js",
   "./assets/fredoka-latin-400-normal-17JuUzdy.woff2",
   "./assets/fredoka-latin-400-normal-DbXSrOeS.woff",
   "./assets/fredoka-latin-500-normal-B0JifZgm.woff2",
@@ -16,7 +16,7 @@ const PRECACHE = [
   "./assets/fredoka-latin-700-normal-BOIZVyIN.woff2",
   "./assets/fredoka-latin-700-normal-C8FeHd3X.woff",
   "./assets/icon-CgTEYf8e.js",
-  "./assets/index-DRw5mMZC.js",
+  "./assets/index-DJWMD6B5.js",
   "./assets/index-ldhyXX1x.css",
   "./assets/showcase-wF7keVn3.js",
   "./assets/solver.worker-C-KLfJLB.js",
