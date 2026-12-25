@@ -1,0 +1,19 @@
+{
+  "name": "Catch And Release",
+  "short_name": "Catch And Release",
+  "description": "A quiet fishing game. First light, a dock, and nowhere to be.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "handle_links": "not-preferred",
+  "orientation": "landscape",
+  "background_color": "#2b3a3f",
+  "theme_color": "#2b3a3f",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
