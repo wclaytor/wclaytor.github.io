@@ -1,7 +1,7 @@
 // Vite injects the final asset list and content digest at the end of the build.
 const prefix = 'skatepark:' + self.registration.scope + ':'
-const current = prefix + 'f03817386c308fb90b5c20f3'
-const assets = ["art/figure.bin","art/graffiti.webp","assets/anton-latin-400-normal-Byf51wtH.woff2","assets/barlow-condensed-latin-700-normal-v1xN8_Wq.woff2","assets/barlow-condensed-latin-800-normal-BKzMuPgK.woff2","assets/index-DCAxPfbi.js","assets/index-DFKsbLs_.css","assets/synth-h6luc1AN.js","assets/synth.worker-_sMsH6LG.js","assets/three-dw2-jeLy.js","icon-192.png","icon-512.png","icon-maskable.png","index.html","manifest.webmanifest","third-party.txt"]
+const current = prefix + 'f8aa64cb6073f5f2367bba71'
+const assets = ["art/figure.bin","art/graffiti.webp","assets/anton-latin-400-normal-Byf51wtH.woff2","assets/barlow-condensed-latin-700-normal-v1xN8_Wq.woff2","assets/barlow-condensed-latin-800-normal-BKzMuPgK.woff2","assets/index-BQprKZfS.js","assets/index-DFKsbLs_.css","assets/synth-h6luc1AN.js","assets/synth.worker-_sMsH6LG.js","assets/three-VVy80c-3.js","icon-192.png","icon-512.png","icon-maskable.png","index.html","manifest.webmanifest","third-party.txt"]
 const urls = new Set(assets.map(path => new URL(path, self.registration.scope).href))
 
 self.addEventListener('install', event => {
