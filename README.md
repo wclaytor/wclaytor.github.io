@@ -239,6 +239,14 @@ A beautiful, offline-capable Progressive Web App for creating and presenting Mar
 
 ---
 
+## Games & Experiments
+
+The homepage shows only the featured projects. Games and experiments are kept on their own page, `projects/index.html`, which is deliberately not linked from the homepage and is marked `noindex`.
+
+When a project is ready to be featured, move its card from `projects/index.html` to the Featured Projects grid in `index.html`, then add `projects/` to the start of its relative links and drop `../` from any asset paths.
+
+---
+
 ## Additional Projects
 
 ### Alpine PWA Template
@@ -322,7 +330,7 @@ wclaytor.github.io/
 │   └── resume/
 │       └── william_claytor_resume-2025.html
 ├── projects/
-│   ├── index.html          # Projects gallery page
+│   ├── index.html          # Games and experiments (unlisted: not linked from the homepage)
 │   ├── alpine-resume/
 │   ├── alpine-markdown-presentation/
 │   ├── alpine-pwa-template/
