@@ -1,61 +1,871 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="refresh" content="0; url=https://wclaytor.github.io/#projects">
-    <link rel="canonical" href="https://wclaytor.github.io/#projects">
-    <title>Redirecting to Projects...</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            margin: 0;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            text-align: center;
-        }
-        .redirect-message {
-            padding: 2rem;
-        }
-        .redirect-message h1 {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-        }
-        .redirect-message p {
-            font-size: 1.1rem;
-            margin-bottom: 1.5rem;
-        }
-        .redirect-message a {
-            color: white;
-            text-decoration: underline;
-        }
-        .spinner {
-            width: 40px;
-            height: 40px;
-            margin: 1rem auto;
-            border: 4px solid rgba(255, 255, 255, 0.3);
-            border-top-color: white;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-    </style>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Browser games and experiments by William Claytor." />
+    <meta name="author" content="William Claytor" />
+    <!-- Unlisted page: nothing on the main page links here, and search engines are asked not to index it. -->
+    <meta name="robots" content="noindex" />
+
+    <title>Games &amp; Experiments | William Claytor</title>
+    <link rel="icon" type="image/x-icon" href="../assets/favicon.ico" />
+    <!-- Google fonts-->
+    <link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet" />
+    <!-- Core theme CSS (includes Bootstrap)-->
+    <link href="../css/styles.css" rel="stylesheet" />
 </head>
+
 <body>
-    <div class="redirect-message">
-        <h1>Redirecting to Projects</h1>
-        <div class="spinner"></div>
-        <p>If you are not redirected automatically, <a href="https://wclaytor.github.io/#projects">click here</a>.</p>
-    </div>
-    <script>
-        // JavaScript fallback for redirect
-        window.location.href = 'https://wclaytor.github.io/#projects';
-    </script>
+    <!--
+        Games and experiments live here until they are ready for the main page.
+        To promote one, move its card into the Featured Projects grid in ../index.html
+        and add "projects/" to the start of its relative links (and drop "../" from asset paths).
+    -->
+    <main class="projects-section bg-light" id="projects">
+        <div class="container px-4 px-lg-5">
+            <div class="row gx-4 gx-lg-5 justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h1 class="h2 text-black mb-4">Games &amp; Experiments</h1>
+                    <p class="text-black-50">
+                        Projects in progress, from playable games to creative and technical experiments.
+                    </p>
+                    <a href="../index.html">&larr; Back to main page</a>
+                </div>
+            </div>
+
+            <!-- Games Section -->
+            <div class="games-section mt-5 pt-5 border-top">
+                <div class="row gx-4 gx-lg-5 justify-content-center mb-4">
+                    <div class="col-lg-8 text-center">
+                        <div class="d-flex align-items-center justify-content-center gap-2 mb-3">
+                            <svg class="games-icon" style="width: 28px; height: 28px;"
+                                xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="6" y1="12" x2="10" y2="12"></line>
+                                <line x1="8" y1="10" x2="8" y2="14"></line>
+                                <line x1="15" y1="13" x2="15.01" y2="13"></line>
+                                <line x1="18" y1="11" x2="18.01" y2="11"></line>
+                                <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                            </svg>
+                            <h2 class="h3 text-black mb-0">Games</h2>
+                        </div>
+                        <p class="text-black-50 small">
+                            Browser games to play on a phone, tablet or desktop.
+                            Each one installs as an app and can be played offline.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Games Grid (justify-content-center centres a lone card on the last row) -->
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+
+                    <!-- Snowball Showdown Card -->
+                    <div class="col-lg-5 col-md-6 mb-4">
+                        <div class="card h-100 shadow-sm game-card">
+                            <div class="game-badge">
+                                <span class="badge">
+                                    <svg style="width: 12px; height: 12px; margin-right: 4px;"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <line x1="6" y1="12" x2="10" y2="12"></line>
+                                        <line x1="8" y1="10" x2="8" y2="14"></line>
+                                        <line x1="15" y1="13" x2="15.01" y2="13"></line>
+                                        <line x1="18" y1="11" x2="18.01" y2="11"></line>
+                                        <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                                    </svg>
+                                    Game
+                                </span>
+                            </div>
+                            <img class="card-img-top" src="snowball-showdown/postcards/0.webp"
+                                alt="Snowball Showdown: a snowy Christmas village square with a lit tree, snowmen, a clock tower and Santa's sleigh flying over the mountains"
+                                loading="lazy" width="720" height="450"
+                                style="height: 180px; object-fit: cover; object-position: center;" />
+                            <div class="card-body">
+                                <a href="snowball-showdown/index.html" class="text-decoration-none">
+                                    <h5 class="card-title text-primary">Snowball Showdown</h5>
+                                </a>
+                                <p class="card-text text-black-50 small">
+                                    Installable first-person 3D snowball arcade game across eight holiday worlds.
+                                    Mix modes, characters and power-ups against AI rivals. Works offline.
+                                </p>
+                                <div class="d-flex flex-wrap gap-1 mb-2">
+                                    <span class="badge bg-light text-dark border">Three.js</span>
+                                    <span class="badge bg-light text-dark border">WebGL2</span>
+                                    <span class="badge bg-light text-dark border">Web Audio</span>
+                                    <span class="badge bg-light text-dark border">PWA</span>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent border-top-0 pt-0">
+                                <a href="snowball-showdown/index.html"
+                                    class="btn btn-outline-game btn-sm">
+                                    <svg style="width: 14px; height: 14px; margin-right: 4px;"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                    Play
+                                </a>
+                                <a href="snowball-showdown/README.html" class="btn btn-link btn-sm text-muted">
+                                    README
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skatepark Card -->
+                    <div class="col-lg-5 col-md-6 mb-4">
+                        <div class="card h-100 shadow-sm game-card">
+                            <div class="game-badge">
+                                <span class="badge">
+                                    <svg style="width: 12px; height: 12px; margin-right: 4px;"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <line x1="6" y1="12" x2="10" y2="12"></line>
+                                        <line x1="8" y1="10" x2="8" y2="14"></line>
+                                        <line x1="15" y1="13" x2="15.01" y2="13"></line>
+                                        <line x1="18" y1="11" x2="18.01" y2="11"></line>
+                                        <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                                    </svg>
+                                    Game
+                                </span>
+                            </div>
+                            <img class="card-img-top" src="skatepark/docs/grind.jpg"
+                                alt="Skatepark: a skater grinds a rail toward a beachside park with palm trees and a Ferris wheel at sunset"
+                                loading="lazy" width="1600" height="900"
+                                style="height: 180px; object-fit: cover; object-position: center 45%;" />
+                            <div class="card-body">
+                                <a href="skatepark/index.html" class="text-decoration-none">
+                                    <h5 class="card-title text-primary">Skatepark</h5>
+                                </a>
+                                <p class="card-text text-black-50 small">
+                                    Golden hour 3D skateboarding game. Grind rails, string combos and chase
+                                    scores across six modes with keyboard, controller or touch. Works offline.
+                                </p>
+                                <div class="d-flex flex-wrap gap-1 mb-2">
+                                    <span class="badge bg-light text-dark border">Three.js</span>
+                                    <span class="badge bg-light text-dark border">WebGL2</span>
+                                    <span class="badge bg-light text-dark border">Gamepad API</span>
+                                    <span class="badge bg-light text-dark border">PWA</span>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent border-top-0 pt-0">
+                                <a href="skatepark/index.html"
+                                    class="btn btn-outline-game btn-sm">
+                                    <svg style="width: 14px; height: 14px; margin-right: 4px;"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                    Play
+                                </a>
+                                <a href="skatepark/README.html" class="btn btn-link btn-sm text-muted">
+                                    README
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Retro Racer Card -->
+                    <div class="col-lg-5 col-md-6 mb-4">
+                        <div class="card h-100 shadow-sm game-card">
+                            <div class="game-badge">
+                                <span class="badge">
+                                    <svg style="width: 12px; height: 12px; margin-right: 4px;"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <line x1="6" y1="12" x2="10" y2="12"></line>
+                                        <line x1="8" y1="10" x2="8" y2="14"></line>
+                                        <line x1="15" y1="13" x2="15.01" y2="13"></line>
+                                        <line x1="18" y1="11" x2="18.01" y2="11"></line>
+                                        <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                                    </svg>
+                                    Game
+                                </span>
+                            </div>
+                            <img class="card-img-top" src="../assets/img/retro-racer.jpg"
+                                alt="Retro Racer: a white 1980s sports car chases rivals toward a gold-lit arch bridge at night"
+                                loading="lazy" width="1280" height="720"
+                                style="height: 180px; object-fit: cover; object-position: center 35%;" />
+                            <div class="card-body">
+                                <a href="retro-racer/index.html" class="text-decoration-none">
+                                    <h5 class="card-title text-primary">Retro Racer</h5>
+                                </a>
+                                <p class="card-text text-black-50 small">
+                                    1986-style 3D arcade racer. Race the midnight harbor across three circuits
+                                    and three cars, with stunts, ghosts and an original score. Works offline.
+                                </p>
+                                <div class="d-flex flex-wrap gap-1 mb-2">
+                                    <span class="badge bg-light text-dark border">Three.js</span>
+                                    <span class="badge bg-light text-dark border">WebGL2</span>
+                                    <span class="badge bg-light text-dark border">Gamepad API</span>
+                                    <span class="badge bg-light text-dark border">PWA</span>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent border-top-0 pt-0">
+                                <a href="retro-racer/index.html"
+                                    class="btn btn-outline-game btn-sm">
+                                    <svg style="width: 14px; height: 14px; margin-right: 4px;"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                    Play
+                                </a>
+                                <a href="retro-racer/README.html" class="btn btn-link btn-sm text-muted">
+                                    README
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Loud Dirt Card -->
+                    <div class="col-lg-5 col-md-6 mb-4">
+                        <div class="card h-100 shadow-sm game-card">
+                            <div class="game-badge">
+                                <span class="badge">
+                                    <svg style="width: 12px; height: 12px; margin-right: 4px;"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <line x1="6" y1="12" x2="10" y2="12"></line>
+                                        <line x1="8" y1="10" x2="8" y2="14"></line>
+                                        <line x1="15" y1="13" x2="15.01" y2="13"></line>
+                                        <line x1="18" y1="11" x2="18.01" y2="11"></line>
+                                        <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                                    </svg>
+                                    Game
+                                </span>
+                            </div>
+                            <img class="card-img-top" src="dirt-track/posters/copperhead.jpg"
+                                alt="Loud Dirt: stock cars sliding through a dirt oval turn at sunset"
+                                loading="lazy" width="960" height="540"
+                                style="height: 180px; object-fit: cover; object-position: center;" />
+                            <div class="card-body">
+                                <a href="dirt-track/index.html" class="text-decoration-none">
+                                    <h5 class="card-title text-primary">Loud Dirt</h5>
+                                </a>
+                                <p class="card-text text-black-50 small">
+                                    Dirt track racing with jumps, stunts, big engines and a loud guitar. Slide six
+                                    cars around six tracks with keyboard, controller or touch. Works offline.
+                                </p>
+                                <div class="d-flex flex-wrap gap-1 mb-2">
+                                    <span class="badge bg-light text-dark border">Three.js</span>
+                                    <span class="badge bg-light text-dark border">Rapier</span>
+                                    <span class="badge bg-light text-dark border">Gamepad API</span>
+                                    <span class="badge bg-light text-dark border">PWA</span>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent border-top-0 pt-0">
+                                <a href="dirt-track/index.html"
+                                    class="btn btn-outline-game btn-sm">
+                                    <svg style="width: 14px; height: 14px; margin-right: 4px;"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                    Play
+                                </a>
+                                <a href="dirt-track/README.html" class="btn btn-link btn-sm text-muted">
+                                    README
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Planet Protector Card -->
+                    <div class="col-lg-5 col-md-6 mb-4">
+                        <div class="card h-100 shadow-sm game-card">
+                            <div class="game-badge">
+                                <span class="badge">
+                                    <svg style="width: 12px; height: 12px; margin-right: 4px;"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <line x1="6" y1="12" x2="10" y2="12"></line>
+                                        <line x1="8" y1="10" x2="8" y2="14"></line>
+                                        <line x1="15" y1="13" x2="15.01" y2="13"></line>
+                                        <line x1="18" y1="11" x2="18.01" y2="11"></line>
+                                        <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                                    </svg>
+                                    Game
+                                </span>
+                            </div>
+                            <img class="card-img-top" src="planet-protector/harbor.webp"
+                                alt="Planet Protector: a solar eclipse over a violet cloud ocean beside a cliffside town and lighthouse"
+                                loading="lazy" width="1672" height="941"
+                                style="height: 180px; object-fit: cover; object-position: center;" />
+                            <div class="card-body">
+                                <a href="planet-protector/index.html" class="text-decoration-none">
+                                    <h5 class="card-title text-primary">Planet Protector</h5>
+                                </a>
+                                <p class="card-text text-black-50 small">
+                                    Side-scrolling arcade rescue flight. Catch falling pilots, thread the lighthouse
+                                    rings and face the Eclipse Ray with keyboard, controller or touch. Works offline.
+                                </p>
+                                <div class="d-flex flex-wrap gap-1 mb-2">
+                                    <span class="badge bg-light text-dark border">Three.js</span>
+                                    <span class="badge bg-light text-dark border">WebGL2</span>
+                                    <span class="badge bg-light text-dark border">Gamepad API</span>
+                                    <span class="badge bg-light text-dark border">PWA</span>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent border-top-0 pt-0">
+                                <a href="planet-protector/index.html"
+                                    class="btn btn-outline-game btn-sm">
+                                    <svg style="width: 14px; height: 14px; margin-right: 4px;"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                    Play
+                                </a>
+                                <a href="planet-protector/README.html" class="btn btn-link btn-sm text-muted">
+                                    README
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Last Wire to Mercy Card -->
+                    <div class="col-lg-5 col-md-6 mb-4">
+                        <div class="card h-100 shadow-sm game-card">
+                            <div class="game-badge">
+                                <span class="badge">
+                                    <svg style="width: 12px; height: 12px; margin-right: 4px;"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <line x1="6" y1="12" x2="10" y2="12"></line>
+                                        <line x1="8" y1="10" x2="8" y2="14"></line>
+                                        <line x1="15" y1="13" x2="15.01" y2="13"></line>
+                                        <line x1="18" y1="11" x2="18.01" y2="11"></line>
+                                        <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                                    </svg>
+                                    Game
+                                </span>
+                            </div>
+                            <img class="card-img-top" src="wild-west/generated/yard.webp"
+                                alt="Last Wire to Mercy: first-person view of a gloved hand holding a revolver in a sunlit livery yard with a covered wagon"
+                                loading="lazy" width="1672" height="941"
+                                style="height: 180px; object-fit: cover; object-position: center;" />
+                            <div class="card-body">
+                                <a href="wild-west/index.html" class="text-decoration-none">
+                                    <h5 class="card-title text-primary">Last Wire to Mercy</h5>
+                                </a>
+                                <p class="card-text text-black-50 small">
+                                    First-person Western set in 1882 Arizona. Follow thirteen stolen deeds through four
+                                    story episodes, or face bots in two arenas. Episodes can be saved for offline play.
+                                </p>
+                                <div class="d-flex flex-wrap gap-1 mb-2">
+                                    <span class="badge bg-light text-dark border">Three.js</span>
+                                    <span class="badge bg-light text-dark border">WebGPU</span>
+                                    <span class="badge bg-light text-dark border">Gamepad API</span>
+                                    <span class="badge bg-light text-dark border">PWA</span>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent border-top-0 pt-0">
+                                <a href="wild-west/index.html"
+                                    class="btn btn-outline-game btn-sm">
+                                    <svg style="width: 14px; height: 14px; margin-right: 4px;"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                    Play
+                                </a>
+                                <a href="wild-west/README.html" class="btn btn-link btn-sm text-muted">
+                                    README
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Animal Traffic Card -->
+                    <div class="col-lg-5 col-md-6 mb-4">
+                        <div class="card h-100 shadow-sm game-card">
+                            <div class="game-badge">
+                                <span class="badge">
+                                    <svg style="width: 12px; height: 12px; margin-right: 4px;"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <line x1="6" y1="12" x2="10" y2="12"></line>
+                                        <line x1="8" y1="10" x2="8" y2="14"></line>
+                                        <line x1="15" y1="13" x2="15.01" y2="13"></line>
+                                        <line x1="18" y1="11" x2="18.01" y2="11"></line>
+                                        <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                                    </svg>
+                                    Game
+                                </span>
+                            </div>
+                            <img class="card-img-top" src="animal-traffic/icons/icon-512.png"
+                                alt="Animal Traffic: a wide-eyed pink cartoon pig on a green background"
+                                loading="lazy" width="512" height="512"
+                                style="height: 180px; object-fit: cover; object-position: center 30%;" />
+                            <div class="card-body">
+                                <a href="animal-traffic/index.html" class="text-decoration-none">
+                                    <h5 class="card-title text-primary">Animal Traffic</h5>
+                                </a>
+                                <p class="card-text text-black-50 small">
+                                    Cozy 3D traffic-jam puzzle starring farm animals. Clear the crowded pen across
+                                    64 levels in four seasonal worlds, plus a daily puzzle. Works offline.
+                                </p>
+                                <div class="d-flex flex-wrap gap-1 mb-2">
+                                    <span class="badge bg-light text-dark border">Three.js</span>
+                                    <span class="badge bg-light text-dark border">TypeScript</span>
+                                    <span class="badge bg-light text-dark border">Web Audio</span>
+                                    <span class="badge bg-light text-dark border">PWA</span>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent border-top-0 pt-0">
+                                <a href="animal-traffic/index.html"
+                                    class="btn btn-outline-game btn-sm">
+                                    <svg style="width: 14px; height: 14px; margin-right: 4px;"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                    Play
+                                </a>
+                                <a href="animal-traffic/README.html" class="btn btn-link btn-sm text-muted">
+                                    README
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Catch And Release Card -->
+                    <div class="col-lg-5 col-md-6 mb-4">
+                        <div class="card h-100 shadow-sm game-card">
+                            <div class="game-badge">
+                                <span class="badge">
+                                    <svg style="width: 12px; height: 12px; margin-right: 4px;"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <line x1="6" y1="12" x2="10" y2="12"></line>
+                                        <line x1="8" y1="10" x2="8" y2="14"></line>
+                                        <line x1="15" y1="13" x2="15.01" y2="13"></line>
+                                        <line x1="18" y1="11" x2="18.01" y2="11"></line>
+                                        <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                                    </svg>
+                                    Game
+                                </span>
+                            </div>
+                            <img class="card-img-top" src="catch-and-release/docs/screenshots/ready.jpg"
+                                alt="Catch And Release: a fishing rod held over a wooden dock on a misty lake at first light"
+                                loading="lazy" width="1180" height="820"
+                                style="height: 180px; object-fit: cover; object-position: center;" />
+                            <div class="card-body">
+                                <a href="catch-and-release/index.html" class="text-decoration-none">
+                                    <h5 class="card-title text-primary">Catch And Release</h5>
+                                </a>
+                                <p class="card-text text-black-50 small">
+                                    A quiet 3D fishing game. Cast into a lake, a river, the Chesapeake Bay and the
+                                    ocean surf for 23 kinds of fish, and let every one go. Works offline.
+                                </p>
+                                <div class="d-flex flex-wrap gap-1 mb-2">
+                                    <span class="badge bg-light text-dark border">Three.js</span>
+                                    <span class="badge bg-light text-dark border">WebGL2</span>
+                                    <span class="badge bg-light text-dark border">Web Audio</span>
+                                    <span class="badge bg-light text-dark border">PWA</span>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent border-top-0 pt-0">
+                                <a href="catch-and-release/index.html"
+                                    class="btn btn-outline-game btn-sm">
+                                    <svg style="width: 14px; height: 14px; margin-right: 4px;"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                    Play
+                                </a>
+                                <a href="catch-and-release/README.html" class="btn btn-link btn-sm text-muted">
+                                    README
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Experiments Section -->
+            <div class="experiments-section mt-5 pt-5 border-top">
+                <div class="row gx-4 gx-lg-5 justify-content-center mb-4">
+                    <div class="col-lg-8 text-center">
+                        <div class="d-flex align-items-center justify-content-center gap-2 mb-3">
+                            <svg class="text-warning" style="width: 28px; height: 28px;"
+                                xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 3h6v2H9z"></path>
+                                <path d="M10 5v4.5l-4 6.5h12l-4-6.5V5"></path>
+                                <path d="M6 16v5a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-5"></path>
+                                <circle cx="12" cy="18" r="1"></circle>
+                            </svg>
+                            <h2 class="h3 text-black mb-0">Experiments</h2>
+                        </div>
+                        <p class="text-black-50 small">
+                            A sandbox for creative explorations, prototypes, and technical experiments.
+                            These projects are works-in-progress showcasing new ideas and techniques.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Experiments Grid (justify-content-center centres a lone card on the last row) -->
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+
+                    <!-- Ember & Hearth (Fireplace) Card -->
+                    <div class="col-lg-5 col-md-6 mb-4">
+                        <div class="card h-100 shadow-sm experiment-card">
+                            <div class="experiment-badge">
+                                <span class="badge bg-warning text-dark">
+                                    <svg style="width: 12px; height: 12px; margin-right: 4px;"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M9 3h6v2H9z"></path>
+                                        <path d="M10 5v4.5l-4 6.5h12l-4-6.5V5"></path>
+                                    </svg>
+                                    Experiment
+                                </span>
+                            </div>
+                            <img class="card-img-top" src="fireplace/thumbs/room0.webp"
+                                alt="Ember &amp; Hearth: a crackling fire in a stone fireplace with candles on the mantel"
+                                loading="lazy" width="350" height="197"
+                                style="height: 180px; object-fit: cover; object-position: center;" />
+                            <div class="card-body">
+                                <a href="fireplace/index.html" class="text-decoration-none">
+                                    <h5 class="card-title text-primary">Ember &amp; Hearth</h5>
+                                </a>
+                                <p class="card-text text-black-50 small">
+                                    Installable fireplace PWA with a live 3D fire, six rooms, a customizable
+                                    mantel and a synthesized soundscape. Works offline.
+                                </p>
+                                <div class="d-flex flex-wrap gap-1 mb-2">
+                                    <span class="badge bg-light text-dark border">Three.js</span>
+                                    <span class="badge bg-light text-dark border">WebGL2</span>
+                                    <span class="badge bg-light text-dark border">Web Audio</span>
+                                    <span class="badge bg-light text-dark border">PWA</span>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent border-top-0 pt-0">
+                                <a href="fireplace/index.html"
+                                    class="btn btn-outline-warning btn-sm text-dark">
+                                    <svg style="width: 14px; height: 14px; margin-right: 4px;"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                    Launch
+                                </a>
+                                <a href="fireplace/README.html" class="btn btn-link btn-sm text-muted">
+                                    README
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Snowglobe Card -->
+                    <div class="col-lg-5 col-md-6 mb-4">
+                        <div class="card h-100 shadow-sm experiment-card">
+                            <div class="experiment-badge">
+                                <span class="badge bg-warning text-dark">
+                                    <svg style="width: 12px; height: 12px; margin-right: 4px;"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M9 3h6v2H9z"></path>
+                                        <path d="M10 5v4.5l-4 6.5h12l-4-6.5V5"></path>
+                                    </svg>
+                                    Experiment
+                                </span>
+                            </div>
+                            <img class="card-img-top bg-white" src="snowglobe/thumbnails/0.webp"
+                                alt="Snowglobe: a snow-covered Christmas village with a lit tree and clock tower inside a glass globe on a wooden pedestal"
+                                loading="lazy" width="480" height="480"
+                                style="height: 180px; object-fit: contain; object-position: center; padding: 0.5rem;" />
+                            <div class="card-body">
+                                <a href="snowglobe/index.html" class="text-decoration-none">
+                                    <h5 class="card-title text-primary">Snowglobe</h5>
+                                </a>
+                                <p class="card-text text-black-50 small">
+                                    Installable 3D snow globe with eight winter scenes. Shake the snow,
+                                    engrave the pedestal and share it as a link or PNG. Works offline.
+                                </p>
+                                <div class="d-flex flex-wrap gap-1 mb-2">
+                                    <span class="badge bg-light text-dark border">Three.js</span>
+                                    <span class="badge bg-light text-dark border">WebGL2</span>
+                                    <span class="badge bg-light text-dark border">Web Audio</span>
+                                    <span class="badge bg-light text-dark border">PWA</span>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent border-top-0 pt-0">
+                                <a href="snowglobe/index.html"
+                                    class="btn btn-outline-warning btn-sm text-dark">
+                                    <svg style="width: 14px; height: 14px; margin-right: 4px;"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                    Launch
+                                </a>
+                                <a href="snowglobe/README.html" class="btn btn-link btn-sm text-muted">
+                                    README
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Winterlight Railway Card -->
+                    <div class="col-lg-5 col-md-6 mb-4">
+                        <div class="card h-100 shadow-sm experiment-card">
+                            <div class="experiment-badge">
+                                <span class="badge bg-warning text-dark">
+                                    <svg style="width: 12px; height: 12px; margin-right: 4px;"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M9 3h6v2H9z"></path>
+                                        <path d="M10 5v4.5l-4 6.5h12l-4-6.5V5"></path>
+                                    </svg>
+                                    Experiment
+                                </span>
+                            </div>
+                            <img class="card-img-top" src="train-garden/gallery/0.webp"
+                                alt="Winterlight Railway: a red steam engine crosses a trestle past a lit Christmas tree and village station under a full moon"
+                                loading="lazy" width="620" height="400"
+                                style="height: 180px; object-fit: cover; object-position: center;" />
+                            <div class="card-body">
+                                <a href="train-garden/index.html" class="text-decoration-none">
+                                    <h5 class="card-title text-primary">Winterlight Railway</h5>
+                                </a>
+                                <p class="card-text text-black-50 small">
+                                    Installable 3D model railway through six holiday worlds. Choose engines and
+                                    routes, ride along or take the camera, and find hidden presents. Works offline.
+                                </p>
+                                <div class="d-flex flex-wrap gap-1 mb-2">
+                                    <span class="badge bg-light text-dark border">Three.js</span>
+                                    <span class="badge bg-light text-dark border">WebGL2</span>
+                                    <span class="badge bg-light text-dark border">Web Audio</span>
+                                    <span class="badge bg-light text-dark border">PWA</span>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent border-top-0 pt-0">
+                                <a href="train-garden/index.html"
+                                    class="btn btn-outline-warning btn-sm text-dark">
+                                    <svg style="width: 14px; height: 14px; margin-right: 4px;"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                    Launch
+                                </a>
+                                <a href="train-garden/README.html" class="btn btn-link btn-sm text-muted">
+                                    README
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Whorl Card -->
+                    <div class="col-lg-5 col-md-6 mb-4">
+                        <div class="card h-100 shadow-sm experiment-card">
+                            <div class="experiment-badge">
+                                <span class="badge bg-warning text-dark">
+                                    <svg style="width: 12px; height: 12px; margin-right: 4px;"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M9 3h6v2H9z"></path>
+                                        <path d="M10 5v4.5l-4 6.5h12l-4-6.5V5"></path>
+                                    </svg>
+                                    Experiment
+                                </span>
+                            </div>
+                            <img class="card-img-top" src="whorl/docs/demo/whorl-demo-poster.png"
+                                alt="Whorl: a grid of 16 instrument pads beside a Strudel code snippet and effect knobs"
+                                loading="lazy" width="1280" height="720"
+                                style="height: 180px; object-fit: cover; object-position: center top;" />
+                            <div class="card-body">
+                                <a href="whorl/index.html" class="text-decoration-none">
+                                    <h5 class="card-title text-primary">Whorl</h5>
+                                </a>
+                                <p class="card-text text-black-50 small">
+                                    Pad instrument for phones and tablets that writes Strudel code. Play pads,
+                                    build loops and arrange songs, then edit or export the code.
+                                </p>
+                                <div class="d-flex flex-wrap gap-1 mb-2">
+                                    <span class="badge bg-light text-dark border">Strudel</span>
+                                    <span class="badge bg-light text-dark border">Web Audio</span>
+                                    <span class="badge bg-light text-dark border">PWA</span>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent border-top-0 pt-0">
+                                <a href="whorl/index.html"
+                                    class="btn btn-outline-warning btn-sm text-dark">
+                                    <svg style="width: 14px; height: 14px; margin-right: 4px;"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                    Launch
+                                </a>
+                                <a href="whorl/README.html" class="btn btn-link btn-sm text-muted">
+                                    README
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pyrotechnica Card -->
+                    <div class="col-lg-5 col-md-6 mb-4">
+                        <div class="card h-100 shadow-sm experiment-card">
+                            <div class="experiment-badge">
+                                <span class="badge bg-warning text-dark">
+                                    <svg style="width: 12px; height: 12px; margin-right: 4px;"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M9 3h6v2H9z"></path>
+                                        <path d="M10 5v4.5l-4 6.5h12l-4-6.5V5"></path>
+                                    </svg>
+                                    Experiment
+                                </span>
+                            </div>
+                            <img class="card-img-top" src="../assets/img/pyrotechnica.jpg"
+                                alt="Pyrotechnica Fireworks Simulator"
+                                style="height: 180px; object-fit: cover; object-position: center;" />
+                            <div class="card-body">
+                                <a href="pyrotechnica/index.html" class="text-decoration-none">
+                                    <h5 class="card-title text-primary">Pyrotechnica</h5>
+                                </a>
+                                <p class="card-text text-black-50 small">
+                                    Fireworks design and performance tool. Create sequences and
+                                    choreograph shows with the timeline editor.
+                                </p>
+                                <div class="d-flex flex-wrap gap-1 mb-2">
+                                    <span class="badge bg-light text-dark border">Vanilla JS</span>
+                                    <span class="badge bg-light text-dark border">Canvas</span>
+                                    <span class="badge bg-light text-dark border">Web Audio</span>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent border-top-0 pt-0">
+                                <a href="pyrotechnica/index.html"
+                                    class="btn btn-outline-warning btn-sm text-dark">
+                                    <svg style="width: 14px; height: 14px; margin-right: 4px;"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                    Launch
+                                </a>
+                                <a href="pyrotechnica/README.html" class="btn btn-link btn-sm text-muted">
+                                    README
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Background Transformer Card -->
+                    <div class="col-lg-5 col-md-6 mb-4">
+                        <div class="card h-100 shadow-sm experiment-card">
+                            <div class="experiment-badge">
+                                <span class="badge bg-warning text-dark">
+                                    <svg style="width: 12px; height: 12px; margin-right: 4px;"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M9 3h6v2H9z"></path>
+                                        <path d="M10 5v4.5l-4 6.5h12l-4-6.5V5"></path>
+                                    </svg>
+                                    Experiment
+                                </span>
+                            </div>
+                            <div class="card-img-top"
+                                style="height: 180px; background: linear-gradient(135deg, rgba(100, 161, 157, 0.85) 0%, rgba(40, 80, 100, 0.75) 50%, rgba(0, 0, 0, 0.95) 100%), url('../assets/img/bg-masthead.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center;">
+                                <svg style="width: 56px; height: 56px; color: rgba(255,255,255,0.9);"
+                                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+                                    <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+                                    <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+                                    <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+                                    <path
+                                        d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.555C21.965 6.012 17.461 2 12 2z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div class="card-body">
+                                <a href="alpine-background-transformer/index.html"
+                                    class="text-decoration-none">
+                                    <h5 class="card-title text-primary">Background Transformer</h5>
+                                </a>
+                                <p class="card-text text-black-50 small">
+                                    Interactive CSS gradient editor for experimenting with the site's
+                                    unified background theming system.
+                                </p>
+                                <div class="d-flex flex-wrap gap-1 mb-2">
+                                    <span class="badge bg-light text-dark border">Alpine.js</span>
+                                    <span class="badge bg-light text-dark border">CSS Gradients</span>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent border-top-0 pt-0">
+                                <a href="alpine-background-transformer/index.html"
+                                    class="btn btn-outline-warning btn-sm text-dark">
+                                    <svg style="width: 14px; height: 14px; margin-right: 4px;"
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                    Launch
+                                </a>
+                                <a href="alpine-background-transformer/README.html"
+                                    class="btn btn-link btn-sm text-muted">
+                                    README
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer-->
+    <footer class="footer bg-black small text-center text-white-50">
+        <div class="container px-4 px-lg-5">Copyright &copy; William Claytor 2023 - <span id="current-year"></span>
+        </div>
+    </footer>
+
+    <!-- Core theme JS-->
+    <script src="../js/scripts.js"></script>
 </body>
+
 </html>
