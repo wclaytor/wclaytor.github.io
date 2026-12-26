@@ -171,7 +171,7 @@ npm run preview
 <li>Fill Special by banking combos. Press J + K for a Pacific Flip or K + I for a Tidal Spin. The controller equivalents are the corresponding face buttons and right bumper. <strong>Trick Guide</strong> has five pages of moves and combinations.</li>
 </ul>
 <h2>Graphics</h2>
-<p><strong>Settings → Graphics</strong> has five levels, and the game rebuilds the current park when you change it. <strong>Settings → Frame rate</strong> shows frames per second and the resolution being drawn.</p>
+<p><strong>Settings → Graphics</strong> has five levels, and the game rebuilds the current park when you change it. A run in progress waits while the new level loads. <strong>Settings → Frame rate</strong> shows frames per second and the resolution being drawn.</p>
 <table>
 <thead>
 <tr>
@@ -207,6 +207,13 @@ npm run preview
 </tr>
 </tbody></table>
 <p>The pictures in this guide were drawn on Ultra.</p>
+<p>The game only offers levels your device can handle, and the note under the setting says why the others are off:</p>
+<ul>
+<li>Known slow graphics chips, software rendering, small texture limits and little memory rule out the upper levels from the start.</li>
+<li>A level that stays below 20 frames per second for several seconds is switched off until your next visit, and the game steps down.</li>
+<li>A level that crashes the page or the graphics card within its first seconds is switched off for a week.</li>
+</ul>
+<p>If the game misjudges your device, add <code>?graphics=all</code> to the address to choose any level. It never steps down then.</p>
 <p>If Ultra feels slow on a phone, check that the phone isn&#39;t in a power saving mode and that the browser is up to date, then try Adaptive.</p>
 <h2>Modes and progression</h2>
 <table>
@@ -255,6 +262,7 @@ npm run test:browser
 <li>The simulation tests cover slope contacts, half-pipe re-entry, spin landings through 900°, rails, bails, IK, camera obstruction, all eight gaps, all 15 items, timers, progression and replay.</li>
 <li>The contact tests pose the real skater against every tall wall in every park, along rails and on ledges, and measure that no part of the body or board is inside them.</li>
 <li>Playwright checks keyboard events, remapping, synthetic standard gamepad events, emulated multi-touch, menu navigation, environment changes, live scoring at all four speeds, save restoration and offline operation. The PWA check uses an isolated persistent Chromium profile.</li>
+<li>The graphics test changes levels and checks that the page keeps drawing meanwhile, and that a level that crawls or loses the graphics card is switched off. Run one of its checks with <code>node tests/graphics.browser.mjs change</code>.</li>
 <li>Physical controller vibration, mobile installation, device orientation, speaker output and sustained frame rates on desktop or mobile GPUs still need hardware verification. The graphics levels were tuned without a physical GPU, so check them with <strong>Settings → Frame rate</strong> on your own device.</li>
 </ul>
 <h2>Adding a city</h2>
@@ -285,8 +293,12 @@ npm run test:browser
 <td>Batches, artwork, ocean, beach, buildings, trees and their materials</td>
 </tr>
 <tr>
-<td><code>quality.ts</code>, <code>render.ts</code>, <code>passes.ts</code></td>
-<td>The table of graphics levels, resolution scaling and the full-screen passes</td>
+<td><code>quality.ts</code>, <code>limits.ts</code>, <code>render.ts</code>, <code>passes.ts</code></td>
+<td>The table of graphics levels, which of them a device gets, resolution scaling and the full-screen passes</td>
+</tr>
+<tr>
+<td><code>loading.ts</code></td>
+<td>Splitting long work into steps, so the page keeps responding while a level loads</td>
 </tr>
 <tr>
 <td><code>shading.ts</code>, <code>sky.ts</code>, <code>sunlight.ts</code>, <code>surfaces.ts</code>, <code>finishes.ts</code></td>
