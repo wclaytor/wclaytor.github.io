@@ -224,3 +224,196 @@ The skaters' heads and hands are made from the MakeHuman base mesh, morph
 targets and weights (https://github.com/makehumancommunity/makehuman), which
 its authors released under CC0 1.0 Universal
 (https://creativecommons.org/publicdomain/zero/1.0/).
+
+Soundtrack
+==========
+
+The songs are original. They are played on these recorded instruments:
+
+Muldjord Kit, by Lars Muldjord (https://www.muldjord.com/), and DRSKit, by
+Lars Muldjord and Bent Bisballe Nyeng, drum kits made for DrumGizmo
+(https://drumgizmo.org/). Both are licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/) and were mixed and processed.
+
+jRhodes3d, a Rhodes Mark I sampled by Jeffrey Learman
+(https://github.com/sfzinstruments/jlearman.jRhodes3d), licensed under
+CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), mixed and processed.
+
+Black and Green Guitars, Black and Blue Basses, Gogodze Phu Vol II, Meatbass,
+Weresax and 272 Merry Orks, by Karoryfer Samples
+(https://github.com/sfzinstruments), released under CC0 1.0 Universal.
+
+A vinyl recording from the Sonic Pi samples (https://sonic-pi.net/), released
+under CC0 1.0 Universal.
+
+MuseScore General
+=================
+
+The orchestral instruments in the soundtrack come from the MuseScore General
+SoundFont, under the MIT License.
+
+Copyright (c) 2000-2002, 2008 Frank Wen (FluidR3)
+Copyright (c) 2002 Ethan Winer (Temple Blocks)
+Copyright (c) 2014-2017 Michael Cowgill (FluidR3Mono)
+Copyright (c) 2016 Michael Schorsch (Drumline Cymbals)
+Copyright (c) 2018-2019 S. Christian Collins (MuseScore General)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Sound effects
+=============
+
+The sounds of the skaters and the parks are cut and mixed from these
+recordings, which their authors released on Freesound under CC0 1.0 Universal
+(https://creativecommons.org/publicdomain/zero/1.0/).
+
+000600
+  BodyFall, freesound.org/s/187136
+011-_11919_1-1011111
+  cars + MUNI train + walking, freesound.org/s/332562
+21100495
+  skateboard grinding on metal rail, freesound.org/s/655371
+  skateboard grinding on concreate slab, freesound.org/s/655372
+Adam_N
+  Body fall_04, freesound.org/s/346692
+  Body fall_03, freesound.org/s/346693
+  Body fall_02, freesound.org/s/346694
+  Body fall_01, freesound.org/s/346695
+AmazingRolo
+  tram bell, freesound.org/s/448366
+Ambientsoundapp
+  Skateboarders, freesound.org/s/536225
+blaukreuz
+  120308_TimesSquareOp02, freesound.org/s/212194
+Bruno_Garcez
+  Skateboard rolling down wooden bridge, freesound.org/s/243762
+  Skateboard hitting metal rail, freesound.org/s/243766
+  Skateboard, Handling, freesound.org/s/243767
+bruno.auzet
+  strong wind on coastal path, freesound.org/s/706471
+bspiller5
+  BPS-SKATEBOARDING RIDING-Concrete Skatepark-Transition-Cruising, freesound.org/s/478162
+  BPS-SKATEBOARDING GRINDS-Slides-Concrete Ledge-Multiple Lands-1, freesound.org/s/478164
+  BPS-SKATEBOARDING RIDING-City Street-Pushing-Fast-Long Strides-1, freesound.org/s/478165
+  BPS-SKATEBOARDING GRINDS-Concrete Halfpipe-Truck Grinds, freesound.org/s/478166
+C-V
+  Skateboarding Rail Slide, freesound.org/s/845524
+callumgrgbrrgbrvb
+  Footsteps on concrete, freesound.org/s/431902
+conleec
+  MISC_Police_Siren_Wailer_Static_001, freesound.org/s/159753
+Danjocross
+  Clean fast Swoosh, freesound.org/s/507466
+Donmann
+  Car by Med Smart Car DonFX, freesound.org/s/233465
+  Car by med 2 SUV's at once DonFX, freesound.org/s/233470
+  Car by med Toyota SUV 2 DonFX, freesound.org/s/233471
+  Car by med Mazda and SUV DonFX, freesound.org/s/233472
+exuberate
+  Foghorn_GoldenGateBridge_0312, freesound.org/s/140898
+FoolBoyMedia
+  Crowd Cheer, freesound.org/s/397434
+FOSSarts
+  skateboard pennyboard crashing, freesound.org/s/669936
+  Skateboard crash, freesound.org/s/669937
+gokalp_gonen
+  Small_City_Birds_Distant_Vehicles_Ambient, freesound.org/s/640600
+graihwing
+  San Francisco Ferry Building Clock Tower at Noon, freesound.org/s/578082
+HowardV
+  small crowd cheering, freesound.org/s/264377
+ihitokage
+  Body falling on the ground 1, freesound.org/s/395331
+  Woosh 10, freesound.org/s/395336
+jarrondesnudo
+  Powerslide, freesound.org/s/581378
+jjjeahh
+  traffic, freesound.org/s/319184
+kyles
+  footsteps shoes walk road asphalt hard, freesound.org/s/637556
+lmryan3
+  Liam_Ryan_001_SkateboardWheel, freesound.org/s/619961
+MattyCauldron
+  Skating, freesound.org/s/765875
+mbezzola
+  Skateboard_Faky_Heel_Flip, freesound.org/s/105054
+  Skateboard_Geraeusch_I, freesound.org/s/105055
+  Skateboard_Geraeusch_XV, freesound.org/s/105069
+  Skateboard_Heel_Flip, freesound.org/s/105073
+  Skateboard_Inward_Heel_Flip, freesound.org/s/105074
+  Skateboard_Ollie_Pop_Shove-It, freesound.org/s/105076
+  Skateboard_Pop_Shove-It, freesound.org/s/105077
+  Skateboard_Pop_Shove-It_Revert, freesound.org/s/105078
+  Skateboard_Pop_Shove-It_Revert_II, freesound.org/s/105079
+  Skateboard_Slide_I, freesound.org/s/105082
+mealwyrm
+  skateboard noises, freesound.org/s/495817
+memuse
+  flapping cloth, freesound.org/s/280205
+nathanvladimirovich
+  Staten Island Ferry Horn (Close), freesound.org/s/261847
+neotronable
+  Skateboarding Indoors, freesound.org/s/346380
+newagesoup
+  VSH-14-fist-slam-concrete wall-short, freesound.org/s/369109
+nico-audio
+  SPRTSkate_Drop-skateboard-ground-concrete_01, freesound.org/s/717547
+nolimitkid
+  skateboard ollie, freesound.org/s/515229
+  skateboard drop, freesound.org/s/515231
+  skateboards props, freesound.org/s/515233
+PHetish
+  skateboard_ride, freesound.org/s/398883
+Piement_infernal
+  Skate tuile, freesound.org/s/713530
+PostProdDog
+  Repositioning a Body on Gritty Concrete, freesound.org/s/535762
+qubodup
+  Clean Whoosh Sound, freesound.org/s/60013
+richardemoore
+  WavesOnTheShore, freesound.org/s/260263
+rokenjocu
+  Skateboard Drop.1, freesound.org/s/262081
+  Skateboard Metal Grinding, freesound.org/s/262085
+Ryding
+  Skinnjacka, freesound.org/s/97167
+SanChago
+  Skatepark, freesound.org/s/478147
+Sheyvan
+  Impact - Skateboard 1 (7), freesound.org/s/568434
+Soojay
+  Seagulls / gaviotas clean wildtrack, freesound.org/s/462462
+SpliceSound
+  Footsteps, Tile, Male Tennis Shoes, Scuffs, freesound.org/s/170499
+squashy555
+  Seagull on beach, freesound.org/s/353416
+tithe
+  Bell Tower at NC State University, freesound.org/s/253104
+tjandrasounds
+  Taking and Flipping Skateboard, freesound.org/s/196703
+Tom_Kaszuba
+  Waves Lapping Shore., freesound.org/s/659002
+Vital_Sounds
+  city street cafe outside seating area, freesound.org/s/534479
+YevgVerh
+  Ocean_coast_04_092025_0659AM, freesound.org/s/827530
+yfjesse
+  Rest Stop Metal Pole, freesound.org/s/734237
+Yoyodaman234
+  concrete footstep 1, freesound.org/s/166509

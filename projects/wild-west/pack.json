@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "18999e234f133e2560",
+  "version": "f1845fa68781dc127a",
   "shell": [
     {
       "url": "./assets/alegreya-latin-500-normal-B7TqNLeg.woff",
@@ -15,16 +15,16 @@
       "hash": "53addbca37745d63946bfb8fefc33570c075a91d5463c4194139b6a2efad3930"
     },
     {
-      "url": "./assets/index-BgpjJ1GD.js",
-      "bytes": 47566,
-      "gzip": 17534,
-      "hash": "16acb50dcfe858afb9d4bcf23f4d01b123d3f8b910a19723ff260ee40d22d2c4"
+      "url": "./assets/index-DeWuOQQd.js",
+      "bytes": 81298,
+      "gzip": 41289,
+      "hash": "24e436b5a6b0b3d19aade7a40393b94e058a3c814b08114dec8f3b01fb486e65"
     },
     {
-      "url": "./assets/index-Bh7QkfQR.css",
-      "bytes": 11871,
-      "gzip": 3905,
-      "hash": "9a0486ce80248e9a7def917e84698a49b98db1bb632a80e77390d49e1345fed6"
+      "url": "./assets/index-Dmzq_Pji.css",
+      "bytes": 20249,
+      "gzip": 5899,
+      "hash": "8a9a26ae6cdbf9b9987340715099676f7a57788b0a899a579415aaad675976f0"
     },
     {
       "url": "./assets/oswald-latin-500-normal-B-eyT0Dw.woff2",
@@ -63,16 +63,16 @@
       "hash": "00de26ff9e435fb8f9e3ad15877f9deb4b70f3945ae0abcf7f0ed278d593014b"
     },
     {
-      "url": "./assets/settings-ClPheDCa.js",
-      "bytes": 20749,
-      "gzip": 9147,
-      "hash": "d48a0b52e743088d79a648afc30004e6418eac21a2b720a0682c9b83010f272b"
+      "url": "./assets/settings-BgHvXfWI.js",
+      "bytes": 328894,
+      "gzip": 95132,
+      "hash": "10866bc12a1bd61be8eeadc5cfe0a515ad3fe0c8d7cdb45e84249493621af760"
     },
     {
-      "url": "./assets/settings-DCPvZnZb.css",
-      "bytes": 3562,
-      "gzip": 1331,
-      "hash": "3ca49237ec433af2b5685119411ce1345ba4aa7c1c0250ce7a9f88c424fa477b"
+      "url": "./assets/settings-C-jPA3pR.css",
+      "bytes": 4996,
+      "gzip": 1725,
+      "hash": "92cf1290979b6e181ca442293c7761e7c4373c03d6854a0475db2961cd7f8bd4"
     },
     {
       "url": "./generated/cast.webp",
@@ -107,8 +107,8 @@
     {
       "url": "./index.html",
       "bytes": 1136,
-      "gzip": 563,
-      "hash": "9e2ecff4f6d1409049f2a078ecbea82272f310cf764b131eb6cc2a5d9f91c357"
+      "gzip": 565,
+      "hash": "68476a49d32a928d2579bbcb80bde116316f666718278c31dae62baa3fe3d689"
     },
     {
       "url": "./manifest.webmanifest",
@@ -119,178 +119,70 @@
   ],
   "episode": [
     {
-      "url": "./assets/game-Cbg99lE3.css",
-      "bytes": 5296,
-      "gzip": 1822,
-      "hash": "c787ab46bf9740dfe3ee81a114abbeb2ccee1116c9770cce5b64a7eb05e7c3ea"
+      "url": "./assets/game-BDHsqkum.css",
+      "bytes": 8869,
+      "gzip": 2893,
+      "hash": "27dfa0ead0ae95b27084d77e0b11cfaebb2124826ac33e97b52cfb0e11a7e11f"
     },
     {
-      "url": "./assets/game-cTNx8rXl.js",
-      "bytes": 1133393,
-      "gzip": 327540,
-      "hash": "d65a5e040abb5a035c4845424459100db61a21de7a7b2eaa252bec795e6234cd"
+      "url": "./assets/game-Bowq4x-3.js",
+      "bytes": 1056655,
+      "gzip": 329661,
+      "hash": "35efc28cc167bb284e4f1971c57bc76fd97f90005ed20c70c0a5c3b3aef1655e"
     },
     {
       "url": "./audio/Call.flac",
-      "bytes": 1007291,
-      "gzip": 999497,
-      "hash": "f20e7f84e264ecf0127eff93f60510152025eb90fcd884e5d38cfa03072fb814"
+      "bytes": 214238,
+      "gzip": 202126,
+      "hash": "dc6a6e4180e2ef65b7ffff0d0c4284b5561306acc80c676eb1469cc8c4dfc41b"
+    },
+    {
+      "url": "./audio/Effects.flac",
+      "bytes": 2520074,
+      "gzip": 2472764,
+      "hash": "6ba98eb02f4a96d795eff66b196123207ea7344b04992746ec8d29584d79b97b"
+    },
+    {
+      "url": "./audio/River.flac",
+      "bytes": 722578,
+      "gzip": 714701,
+      "hash": "7ba052ce99fa8f883afeb8e6ae79d532eed94cd0a01748fcc4dadb01bfaf18db"
     },
     {
       "url": "./audio/Spurs.flac",
-      "bytes": 932866,
-      "gzip": 925051,
-      "hash": "e5432937f5f17bdfc6f33f5aabaf6ff0fd3a7e7c9ff92da2b71a58abd049d188"
+      "bytes": 2534030,
+      "gzip": 2526680,
+      "hash": "bbfd86f1fbff4d65cb09a47b297ec58f344dd5273137014994787668b239ae9f"
+    },
+    {
+      "url": "./audio/Station.flac",
+      "bytes": 691877,
+      "gzip": 683989,
+      "hash": "4860efa75bebfa4048584945af9eb79a3a570353d88017c4e0a77b717c0fe1ea"
+    },
+    {
+      "url": "./audio/Sunset.flac",
+      "bytes": 1255451,
+      "gzip": 1238767,
+      "hash": "58be660e931aa42816babd771ce18dbfe59c9409fc69621a5255d81eddd79824"
     },
     {
       "url": "./audio/Trail.flac",
-      "bytes": 699234,
-      "gzip": 691122,
-      "hash": "4fd354b9c5dd261c4f2cefccaf07fd01ed3029c8e8016d064047dfc8f8cff0b1"
+      "bytes": 1061810,
+      "gzip": 1053529,
+      "hash": "3400b612a964f8c7eb250d020a907797e6c7cdbd40a4fdef1cc63b42ea51b880"
     },
     {
       "url": "./audio/Upright.flac",
-      "bytes": 342026,
-      "gzip": 310887,
-      "hash": "bf9ce8be35eb62aace9814a5176bc9855346389e50874ba9f44f38ec181208e6"
+      "bytes": 487073,
+      "gzip": 465048,
+      "hash": "35e0a0296d862a8cb7ab3fe576e6ad45a018ee3d65c205e762b4fae84882903f"
     },
     {
-      "url": "./audio/coda.flac",
-      "bytes": 400884,
-      "gzip": 391646,
-      "hash": "fc9e066182f60a25bbc85a58c8f3482503c1401a8a2809af4c5aecafa0240c90"
-    },
-    {
-      "url": "./audio/crow.flac",
-      "bytes": 33161,
-      "gzip": 25009,
-      "hash": "2736ccfabee43ab682f1d116ed323124570adb82df4d1f4256e1d166b02c4a1d"
-    },
-    {
-      "url": "./audio/cutA.flac",
-      "bytes": 55380,
-      "gzip": 47251,
-      "hash": "5fee0d480502d71447aba5ee09d61cac33d60925217b5427ee622a94b3311322"
-    },
-    {
-      "url": "./audio/cutB.flac",
-      "bytes": 34068,
-      "gzip": 25950,
-      "hash": "4501765c6137cc42fae224f811f5e587a1e2c18f328ab131974b20129b68bf4f"
-    },
-    {
-      "url": "./audio/cutC.flac",
-      "bytes": 40861,
-      "gzip": 32728,
-      "hash": "6d847bf192e09e4dae79ae2689e02bf61a56a0f740e1c2532f1436b6116364a3"
-    },
-    {
-      "url": "./audio/cutLedger.flac",
-      "bytes": 54957,
-      "gzip": 46831,
-      "hash": "9578d787c345c5ddf99e869e27cb8874adf136fb5c8b9d82307fc59dfffbadf4"
-    },
-    {
-      "url": "./audio/down.flac",
-      "bytes": 57939,
-      "gzip": 49819,
-      "hash": "10e60ad128f282b3cc3c93cd793783e945f476f4c1bae7091adc9f9c321d0347"
-    },
-    {
-      "url": "./audio/ferryA.flac",
-      "bytes": 41998,
-      "gzip": 33852,
-      "hash": "4d68b3e1372f7b2c42e4448e900983ba294b146338329daa6975c290d69a77c9"
-    },
-    {
-      "url": "./audio/ferryB.flac",
-      "bytes": 38126,
-      "gzip": 29981,
-      "hash": "bdbe2bdba7831c6df40337468c38a85947c5e977d80431d2299a2ba8dfe296e0"
-    },
-    {
-      "url": "./audio/ferryC.flac",
-      "bytes": 28229,
-      "gzip": 20088,
-      "hash": "26e40ec69f9f178c13fe3349314513de457a0f0c2c0b50129df4f80d87295468"
-    },
-    {
-      "url": "./audio/ferryMail.flac",
-      "bytes": 60634,
-      "gzip": 52465,
-      "hash": "97b788e1c5491c96c160d6c4ba015538255de702088fc43668c9082e7f3e5d70"
-    },
-    {
-      "url": "./audio/hand.flac",
-      "bytes": 49672,
-      "gzip": 41539,
-      "hash": "552cf86e6bb4dafcaaf051e0a3981d56365db6b10309edf79060c0ada38de0f8"
-    },
-    {
-      "url": "./audio/inez.flac",
-      "bytes": 44341,
-      "gzip": 36190,
-      "hash": "cc33b6bdb77444e20292cfab81bde8980e9c4317dc8cf00d398e1d942bac1ee3"
-    },
-    {
-      "url": "./audio/isaiah.flac",
-      "bytes": 50756,
-      "gzip": 42630,
-      "hash": "1345686ddde72343628356efb2017af0a113ea33081eb53d41bca196a11bc11b"
-    },
-    {
-      "url": "./audio/mara.flac",
-      "bytes": 48774,
-      "gzip": 40620,
-      "hash": "9a42189655abaeeb8449508ac35169773cbe102580cef6456fa6e11cc3576eb2"
-    },
-    {
-      "url": "./audio/mercyA.flac",
-      "bytes": 53840,
-      "gzip": 45715,
-      "hash": "58eb4ece3d00e15e9b310d2332cfd0ee620f4dd5ddfb55d9cd7e2a3c79866f66"
-    },
-    {
-      "url": "./audio/mercyB.flac",
-      "bytes": 75737,
-      "gzip": 67624,
-      "hash": "45291bfb608df6dd34bd0bf4c367721bf440e0bacbf79a3fb4915144d19dd5f0"
-    },
-    {
-      "url": "./audio/mercyC.flac",
-      "bytes": 34605,
-      "gzip": 26470,
-      "hash": "ea7377c7dcdfb41626b22bed06b8b7476b3268a3059044fcf880122d8b97c3c2"
-    },
-    {
-      "url": "./audio/mercyCourt.flac",
-      "bytes": 83257,
-      "gzip": 75145,
-      "hash": "b80294467f9e2b7a72cd04c0527ebc848d341cd69ce96fbd0c66bc74e2e88459"
-    },
-    {
-      "url": "./audio/mercyPress.flac",
-      "bytes": 84670,
-      "gzip": 76555,
-      "hash": "d74e1a828cf09dc0c63540c7cdacb2dff37facbf8801384db1e8b215a05fc2b3"
-    },
-    {
-      "url": "./audio/wire.flac",
-      "bytes": 52453,
-      "gzip": 44334,
-      "hash": "6a5871f752854c54dc31f755c06dd1b98e33ea72691c1c2445b4325eb1765b2c"
-    },
-    {
-      "url": "./audio/witnessed.flac",
-      "bytes": 58869,
-      "gzip": 50714,
-      "hash": "c86bdbdeaafece3efdcf9c7350c866cb9036c21e06387a34563de684b1498e45"
-    },
-    {
-      "url": "./audio/yield.flac",
-      "bytes": 45987,
-      "gzip": 37812,
-      "hash": "bce5299b7b84f9d1ff957d3a8717089f808231ded9468d0e01bc589292c6c0d0"
+      "url": "./audio/Wash.flac",
+      "bytes": 1481876,
+      "gzip": 1474230,
+      "hash": "19615abc43bf2b9c108275b812787581f7038d37f947b25f910f483b9fc0be78"
     },
     {
       "url": "./generated/cut.glb",
@@ -329,16 +221,1072 @@
       "hash": "f44d0c386fe8fda49e89262e20f74e2851346c4f0f730a51b188269e10965d3e"
     },
     {
+      "url": "./materials/adobe-n.webp",
+      "bytes": 463576,
+      "gzip": 463739,
+      "hash": "36de97bfb2623851df723019c4db22c32f79940c47bb5eb09f4782f35da720a3"
+    },
+    {
+      "url": "./materials/adobe-r.webp",
+      "bytes": 43814,
+      "gzip": 43847,
+      "hash": "fc4bff5da6df55f077a427edf3fde64ea1754526b69d7e740e7e90c11055567c"
+    },
+    {
+      "url": "./materials/adobe.webp",
+      "bytes": 293632,
+      "gzip": 293740,
+      "hash": "c446d4b5dfc4b3b309e359cfe5c33d80ae8e446731c2bc00a13fbe3461921114"
+    },
+    {
+      "url": "./materials/cloth-n.webp",
+      "bytes": 90220,
+      "gzip": 90268,
+      "hash": "1a0e33c1d364c4d63c80366bd1297eb540595f6d698a407ef90d2bba9c45e9ec"
+    },
+    {
+      "url": "./materials/cloth-r.webp",
+      "bytes": 15574,
+      "gzip": 15597,
+      "hash": "e0645ab68c710ae05a843c8f2714091be982c80e0300b0595cca5632491e4653"
+    },
+    {
+      "url": "./materials/cloth.webp",
+      "bytes": 102098,
+      "gzip": 102151,
+      "hash": "4c44a52061b23bc803035f69824a6c69d0a724c07568f3aea7d39fe20b5ea09d"
+    },
+    {
+      "url": "./materials/iron-n.webp",
+      "bytes": 7862,
+      "gzip": 7885,
+      "hash": "1079254baf724c49c3c2cc9a96f0d861ce2928ef94f6c1f7834d3e2c821d7c31"
+    },
+    {
+      "url": "./materials/iron-r.webp",
+      "bytes": 3290,
+      "gzip": 3313,
+      "hash": "0756fc672a2e5979763ee06eb141d63dc7527f6443c9d82dcddd755849f9c4c4"
+    },
+    {
+      "url": "./materials/iron.webp",
+      "bytes": 56872,
+      "gzip": 56910,
+      "hash": "9da9d8e5809be3f138d0cc5062aae5cca24a900f0df066c2856811039f498aa2"
+    },
+    {
+      "url": "./materials/leather-n.webp",
+      "bytes": 55676,
+      "gzip": 55714,
+      "hash": "6be8a58344f073a7cdd694fde941c2b569b859d147f3a44d9194fafedf1dc5a7"
+    },
+    {
+      "url": "./materials/leather-r.webp",
+      "bytes": 24248,
+      "gzip": 24276,
+      "hash": "1e24c6ccb6383d01c4eb1ade4c4b86233507ef2eb96b8fa79f8b13040a05e2c6"
+    },
+    {
+      "url": "./materials/leather.webp",
+      "bytes": 67528,
+      "gzip": 67571,
+      "hash": "b7fc69f8d0ff4c002b0f1b26426c5fc41780e07fb3aaaaf34d5912dceb5ee7e9"
+    },
+    {
+      "url": "./materials/paint-n.webp",
+      "bytes": 31206,
+      "gzip": 31234,
+      "hash": "f5b1209f5046f345e471da3906909c698503ab2a37249bff623868e62b953dab"
+    },
+    {
+      "url": "./materials/paint-r.webp",
+      "bytes": 6204,
+      "gzip": 6227,
+      "hash": "ae0ce186947e329d00eae97d5f6b8742076b82facef17082dfb2cad13f438470"
+    },
+    {
+      "url": "./materials/paint.webp",
+      "bytes": 32912,
+      "gzip": 32945,
+      "hash": "14c3cf6d771ef96be7c502fab0d694aed20c5ea54232924b4e45addbe6ca9629"
+    },
+    {
+      "url": "./materials/planks-n.webp",
+      "bytes": 93882,
+      "gzip": 93930,
+      "hash": "dfcb9065bacb82687e35c829c7e89d14aaa8b985d004f65d263c3fe945bfdfcc"
+    },
+    {
+      "url": "./materials/planks-r.webp",
+      "bytes": 12924,
+      "gzip": 12947,
+      "hash": "1459d3f471e2113814348eb32f636a5522bbd9bce239521f46dd27ff3c5ff64c"
+    },
+    {
+      "url": "./materials/planks.webp",
+      "bytes": 322158,
+      "gzip": 322276,
+      "hash": "8b8f830b2b36fae03928d47532aedf68651602dc7005066c255694d410d6cc35"
+    },
+    {
+      "url": "./materials/plaster-n.webp",
+      "bytes": 236676,
+      "gzip": 236769,
+      "hash": "9b423d3ded64f901e2a44bbd4ffb6801ccca52c9604a4b110282a3ed451ee748"
+    },
+    {
+      "url": "./materials/plaster-r.webp",
+      "bytes": 18594,
+      "gzip": 18622,
+      "hash": "9364dc0af6271d08d0226b34cee96dbc41dc5b45cfceb2f1416d0cc4cd25be73"
+    },
+    {
+      "url": "./materials/plaster.webp",
+      "bytes": 216454,
+      "gzip": 216542,
+      "hash": "284869b8b1cc813401dca5d87e9866277b045ee85ec124253961b1059ae68cf2"
+    },
+    {
+      "url": "./materials/road-n.webp",
+      "bytes": 498100,
+      "gzip": 498273,
+      "hash": "c6fc62432184879682b9c8bbb7f0388aa3740d51f3dafc44ce42989cd40b1428"
+    },
+    {
+      "url": "./materials/road-r.webp",
+      "bytes": 23702,
+      "gzip": 23730,
+      "hash": "d5614a3159d64ffe217cd774df49cbbbe2e41e349aee213640079ce594d1d045"
+    },
+    {
+      "url": "./materials/road.webp",
+      "bytes": 315598,
+      "gzip": 315716,
+      "hash": "feff6ed56b248cad9fdf229f1828a21003895a6874ee52ae9f03ee8d7efbfcbd"
+    },
+    {
+      "url": "./materials/rock-n.webp",
+      "bytes": 343456,
+      "gzip": 343579,
+      "hash": "0eeb7d6eab54098a264f7c8e731117fd01e1186b49baa3c8a1caf00809621a10"
+    },
+    {
+      "url": "./materials/rock-r.webp",
+      "bytes": 27290,
+      "gzip": 27318,
+      "hash": "3cb958f865233604cf0631e06b33052d42d72420ab0678d0eb6a32aa7d24ec72"
+    },
+    {
+      "url": "./materials/rock.webp",
+      "bytes": 282806,
+      "gzip": 282914,
+      "hash": "c674157ffd19d91da1192bf9fc0b9eff5b03901c52ae57f8a4e8166d10b8bf0a"
+    },
+    {
+      "url": "./materials/soil-n.webp",
+      "bytes": 452580,
+      "gzip": 452738,
+      "hash": "946729d6e8d0a3739d68a54b61614e8a97e2f31678308c31fd8f9164ab143d92"
+    },
+    {
+      "url": "./materials/soil-r.webp",
+      "bytes": 59264,
+      "gzip": 59302,
+      "hash": "04a97c4cccbadfd2794066c7f163188288fae36984fc5b77f17fec483e6f0021"
+    },
+    {
+      "url": "./materials/soil.webp",
+      "bytes": 355902,
+      "gzip": 356030,
+      "hash": "c83d326dc2b0ce4e2670a0ddf97fe12c5f6449b1ce6b5356859377248e3cab85"
+    },
+    {
+      "url": "./materials/straw-n.webp",
+      "bytes": 87928,
+      "gzip": 87976,
+      "hash": "94382e4860e806354b4b6867849346356ae717c62bc62ee90c854de488ad6ded"
+    },
+    {
+      "url": "./materials/straw-r.webp",
+      "bytes": 6020,
+      "gzip": 6043,
+      "hash": "8e3478c651beb0629ac9082935eeb1686a1322fe27396b20a534c5b9367e8aab"
+    },
+    {
+      "url": "./materials/straw.webp",
+      "bytes": 98320,
+      "gzip": 98371,
+      "hash": "5188d4d79ac17f6ddc24280dbf489f86d25bbb970f436bbb34f5cae254e2b6bf"
+    },
+    {
+      "url": "./materials/timber-n.webp",
+      "bytes": 241244,
+      "gzip": 241337,
+      "hash": "f31b434c903543575a098014c06861566c95a6485c1632626a166c09e93abf55"
+    },
+    {
+      "url": "./materials/timber-r.webp",
+      "bytes": 18140,
+      "gzip": 18168,
+      "hash": "afce898b5e72f92356a28945a5152cf44883cb9b6b076a401ec10a226cff5dd4"
+    },
+    {
+      "url": "./materials/timber.webp",
+      "bytes": 293214,
+      "gzip": 293322,
+      "hash": "95019aabbf4115aaaef0f80519eb5a5206783692e07426bc0e8ec8b51839d965"
+    },
+    {
+      "url": "./materials/tin-n.webp",
+      "bytes": 261456,
+      "gzip": 261554,
+      "hash": "72a6fa3c57d567585d099660e38443e7ebe19d6a30c1a2a2e15d9f9ab06b4c0c"
+    },
+    {
+      "url": "./materials/tin-r.webp",
+      "bytes": 22688,
+      "gzip": 22716,
+      "hash": "b4d0e6301f46b3af4c900cab84b5867430143bc24e2acb59ff639fb879528ece"
+    },
+    {
+      "url": "./materials/tin.webp",
+      "bytes": 187352,
+      "gzip": 187430,
+      "hash": "24be9bfe1e10f32fa7d1733e3c1dc799863c3b33a5a51861c40f6e65b0cf1390"
+    },
+    {
+      "url": "./models/horse-head.bin",
+      "bytes": 99808,
+      "gzip": 80535,
+      "hash": "3c184c5ce758a04a2de8b3154b365236bb9ece8cef5eab1faf13ef81d6727420"
+    },
+    {
+      "url": "./models/horse.bin",
+      "bytes": 165232,
+      "gzip": 129648,
+      "hash": "2eee049f9d854439686c9340125757293e1dd9227c3a2e97683d66bed1fdf0b7"
+    },
+    {
       "url": "./scenery/basin.webp",
       "bytes": 365866,
       "gzip": 365999,
       "hash": "da7a311496dbfd9fbb8eb5cc7c9b59667736b84d048acf7c7feacb363d81ea75"
     },
     {
+      "url": "./scenery/gun-cinder.webp",
+      "bytes": 16114,
+      "gzip": 15798,
+      "hash": "9fd9d3c24b69a7bc063746b4c6e0c5288e942f7f76d9899ecd381b953dc74a57"
+    },
+    {
+      "url": "./scenery/gun-double.webp",
+      "bytes": 16342,
+      "gzip": 16047,
+      "hash": "3a1405ee022f663e49fd3c71ed4cc836068d452b486f4ac077547c603401d79c"
+    },
+    {
+      "url": "./scenery/gun-lever.webp",
+      "bytes": 17040,
+      "gzip": 16760,
+      "hash": "3e43d68d3660d35697c26298d6c807acc476c9108d9be8530fd1565a7ca888ef"
+    },
+    {
+      "url": "./scenery/gun-mesa.webp",
+      "bytes": 18152,
+      "gzip": 17894,
+      "hash": "d139339365a143bc228ab2067a887ca33112c28564270da9181c53d038099b33"
+    },
+    {
+      "url": "./scenery/gun-six.webp",
+      "bytes": 11120,
+      "gzip": 10760,
+      "hash": "8f9776edfa480b742f2c3c8b5446bcad762fa2245d9854af95cf9ba4262df4e9"
+    },
+    {
+      "url": "./scenery/gun-spur.webp",
+      "bytes": 11330,
+      "gzip": 10992,
+      "hash": "d081dc2378b9500c00512317bbd395087f40b743174c4472b74186a431ed44d0"
+    },
+    {
       "url": "./scenery/materials.webp",
       "bytes": 961352,
       "gzip": 961665,
       "hash": "245b45fc9a24bef04aa441cda962812a377049027ae3069d683d0a10551ad4f2"
+    },
+    {
+      "url": "./voice/bark.bell.boone.0.mp3",
+      "bytes": 14324,
+      "gzip": 13415,
+      "hash": "96fdc67fb3a9215483f098b797ff4fee7409c3157b0b7ed1310990b4f6517802"
+    },
+    {
+      "url": "./voice/bark.bell.cal.0.mp3",
+      "bytes": 23390,
+      "gzip": 20678,
+      "hash": "28187e6e684d9715c16634f2bcb05e1b9e1c78b5a2fcf2e5d308331cf584449c"
+    },
+    {
+      "url": "./voice/bark.bell.dobbs.0.mp3",
+      "bytes": 22888,
+      "gzip": 20372,
+      "hash": "29d232c41b8f4054cbd9cfad5cd3f9711372907856f0c4ef4bb0a90c6b62f4c5"
+    },
+    {
+      "url": "./voice/bark.bell.teague.0.mp3",
+      "bytes": 14583,
+      "gzip": 13631,
+      "hash": "de93f8a5582f2b377d8edeb93f514c27d65df0ade332f6a130e3d1bf2f433acc"
+    },
+    {
+      "url": "./voice/bark.flank.boone.0.mp3",
+      "bytes": 15183,
+      "gzip": 14224,
+      "hash": "d7ab74f43ebb699ba13ffddabb513d653cca12d611003ad878be09a76c2fa83e"
+    },
+    {
+      "url": "./voice/bark.flank.cal.0.mp3",
+      "bytes": 10678,
+      "gzip": 10051,
+      "hash": "80c95e1f5dd1048398757a948e200415d447f6420e147e3a6070fdf2f53d296f"
+    },
+    {
+      "url": "./voice/bark.flank.dobbs.0.mp3",
+      "bytes": 12229,
+      "gzip": 11399,
+      "hash": "1637f9fe0d3986d883c147a18a1beb9bad6857dfa09edcf7f88b71161bc01bd2"
+    },
+    {
+      "url": "./voice/bark.flank.teague.0.mp3",
+      "bytes": 13408,
+      "gzip": 12735,
+      "hash": "3caf1c4d35605dde569e98893c2f896125014fbaa958a20574b9c7c923f1bd5f"
+    },
+    {
+      "url": "./voice/bark.hurt.boone.0.mp3",
+      "bytes": 13091,
+      "gzip": 12002,
+      "hash": "7b9687338aaa3db7ecdb53ce4c4edb779893e60729875873c5b31af826da7613"
+    },
+    {
+      "url": "./voice/bark.hurt.cal.0.mp3",
+      "bytes": 14402,
+      "gzip": 12071,
+      "hash": "81fb03ebd766edeb2b2b023e91a24bafcdc5b43920c7a14d72f597989119d881"
+    },
+    {
+      "url": "./voice/bark.hurt.dobbs.0.mp3",
+      "bytes": 12493,
+      "gzip": 10969,
+      "hash": "08a743b2c7d627ba6fb0052a66cec79e333797e2ce31d662a20ecfbd8d76685e"
+    },
+    {
+      "url": "./voice/bark.hurt.teague.0.mp3",
+      "bytes": 22793,
+      "gzip": 21000,
+      "hash": "93e94a007622aadda98defd0e2444af9f11099cb398f21ce10b32c555bdc7f13"
+    },
+    {
+      "url": "./voice/bark.mandown.boone.0.mp3",
+      "bytes": 15654,
+      "gzip": 14746,
+      "hash": "de1e8564caa6130dc988ae73f7a6e86c6dbaedc2c86aaeba9ab9201eb57aca28"
+    },
+    {
+      "url": "./voice/bark.mandown.cal.0.mp3",
+      "bytes": 20540,
+      "gzip": 18730,
+      "hash": "9387e6929f6083716f6e814ddf76ddb6a5c7783073b5bd671cd9acda75a821fa"
+    },
+    {
+      "url": "./voice/bark.mandown.dobbs.0.mp3",
+      "bytes": 16445,
+      "gzip": 11344,
+      "hash": "52a46fc5e8bc0b0c72c07e1633a7d009d1f0813f3ef8d11cd118dacfac94a9d9"
+    },
+    {
+      "url": "./voice/bark.mandown.teague.0.mp3",
+      "bytes": 14640,
+      "gzip": 13741,
+      "hash": "aa21639678d38987ffec38b42bd52427db8afa99cb4ed0821f73f7d35dd2def7"
+    },
+    {
+      "url": "./voice/bark.nerves.boone.0.mp3",
+      "bytes": 34233,
+      "gzip": 32072,
+      "hash": "4c7c23243e2e5f42829f20c2f011ff09a3654f1712d9a0748a77e8a144ecdae0"
+    },
+    {
+      "url": "./voice/bark.nerves.cal.0.mp3",
+      "bytes": 10933,
+      "gzip": 10174,
+      "hash": "60e9c1b7b181ccfbd94c127b9ac94bc1d91981dcccc3a54f0a7baec6bc23f091"
+    },
+    {
+      "url": "./voice/bark.nerves.dobbs.0.mp3",
+      "bytes": 14767,
+      "gzip": 13600,
+      "hash": "d264c595326a4d1b47c34ebaa3f0100ab0efa491c3cb883411da98cdc9756278"
+    },
+    {
+      "url": "./voice/bark.nerves.teague.0.mp3",
+      "bytes": 19066,
+      "gzip": 18102,
+      "hash": "73135adaf4b7d4906bc14fe4fba31cc4dd4ca1be323ee7405a425e2f13e65b5d"
+    },
+    {
+      "url": "./voice/bark.search.boone.0.mp3",
+      "bytes": 19274,
+      "gzip": 16638,
+      "hash": "52c82de7a85dcee0baf97f1fa3b6ce89976425ec8b1546464c2441a6bf3ae599"
+    },
+    {
+      "url": "./voice/bark.search.cal.0.mp3",
+      "bytes": 9996,
+      "gzip": 9127,
+      "hash": "7688fe42a72b829c93fb5c908bcacf1cc657a79ab080acd2414c6dd05a14456d"
+    },
+    {
+      "url": "./voice/bark.search.dobbs.0.mp3",
+      "bytes": 8328,
+      "gzip": 7534,
+      "hash": "662b7549ddb594b63d26cc5de1b849c127fa0b728f87d36baf59e67548bb92e0"
+    },
+    {
+      "url": "./voice/bark.search.teague.0.mp3",
+      "bytes": 9426,
+      "gzip": 8744,
+      "hash": "a1b17b5f28fbb888e7c60c178ce33d048121f5f9b9a8a0cc69a01a068c734266"
+    },
+    {
+      "url": "./voice/bark.spot.boone.0.mp3",
+      "bytes": 10341,
+      "gzip": 9334,
+      "hash": "f5c6299d55df9f86bee28997508ce94fb20751501f2664ea278b0fcbb678419b"
+    },
+    {
+      "url": "./voice/bark.spot.cal.0.mp3",
+      "bytes": 10129,
+      "gzip": 9334,
+      "hash": "b9cb757b3db2becb844cb665516bb7b5509c91141f2544cb83ad90f82d243557"
+    },
+    {
+      "url": "./voice/bark.spot.dobbs.0.mp3",
+      "bytes": 12445,
+      "gzip": 11555,
+      "hash": "b3f4218f63f416e24c3098cf34658c25295a16213b5f5a4c7396c9d480d4ac9b"
+    },
+    {
+      "url": "./voice/bark.spot.teague.0.mp3",
+      "bytes": 10521,
+      "gzip": 9678,
+      "hash": "4eff13a99dbc5be616c8d1fc99c798bdec34697eedd89a3781e4b1372ccd1c0c"
+    },
+    {
+      "url": "./voice/cut.books.isaiah.mp3",
+      "bytes": 29652,
+      "gzip": 28577,
+      "hash": "f0699eb4fb5ffca2788d7d7d8904f4248d287179e6f70b9262705c235c70b422"
+    },
+    {
+      "url": "./voice/cut.books.mara.mp3",
+      "bytes": 15000,
+      "gzip": 14134,
+      "hash": "a21e1db4c1307d25a81ae7dde11abb96d9eead8d163bd057604506f8c170937a"
+    },
+    {
+      "url": "./voice/cut.burn.teague.mp3",
+      "bytes": 23518,
+      "gzip": 20713,
+      "hash": "ddf601cfc6e73eee014167932a4ef0b8f5db1bf4888300ddf608f22851f3ad91"
+    },
+    {
+      "url": "./voice/cut.cable.isaiah.mp3",
+      "bytes": 42115,
+      "gzip": 40924,
+      "hash": "cea003772a0299a95861f8d51318e2b24bcc0708fca967d453bb9f808902f340"
+    },
+    {
+      "url": "./voice/cut.cable.mara.mp3",
+      "bytes": 22857,
+      "gzip": 20642,
+      "hash": "2ffd8323b43062190976702e79763e7a3900b7b124dee2811225ba6a462be6c0"
+    },
+    {
+      "url": "./voice/cut.closed.teague.mp3",
+      "bytes": 21283,
+      "gzip": 20387,
+      "hash": "01ba89a7b01538e0636fc05a39c72f2b440a0b3f1f25d6f92f3f0702ffdafcd1"
+    },
+    {
+      "url": "./voice/cut.end.isaiah.mp3",
+      "bytes": 98954,
+      "gzip": 96282,
+      "hash": "5c0e5895cddb30dfa77106ef8d8e126bc397e4bb780986865a4d6547d5aaa2b4"
+    },
+    {
+      "url": "./voice/cut.end.mara.mp3",
+      "bytes": 63410,
+      "gzip": 61021,
+      "hash": "aecedee955522a5e2c25e90445bf51886548ef58ee63dc421b35b2107a22ad96"
+    },
+    {
+      "url": "./voice/cut.intro1.isaiah.mp3",
+      "bytes": 87506,
+      "gzip": 86162,
+      "hash": "80066d8c24dfb50090f13857b49158fc799d0166277e68aaa1a4c44d240ee060"
+    },
+    {
+      "url": "./voice/cut.intro1.mara.mp3",
+      "bytes": 84239,
+      "gzip": 79762,
+      "hash": "acb1f4a9d511f716e4a12c4c5f7cd15a576b7e854e080004b79b01f1b9e00883"
+    },
+    {
+      "url": "./voice/cut.intro2.isaiah.mp3",
+      "bytes": 75747,
+      "gzip": 74311,
+      "hash": "2ab849ebfd847edaa9ae60bca30334dd6ae1e453d65aa933a927d31c0c53a3f1"
+    },
+    {
+      "url": "./voice/cut.intro2.mara.mp3",
+      "bytes": 42034,
+      "gzip": 40650,
+      "hash": "e1b2f802415fea8bcd721184c04bae5f04a77705d4cb938eee6aafc1cb5079e2"
+    },
+    {
+      "url": "./voice/cut.known.boone-isaiah.mp3",
+      "bytes": 29509,
+      "gzip": 27542,
+      "hash": "49aae17640cb5c86be4e844d3730e8a3812142add5e728f32f213807ecccd1ec"
+    },
+    {
+      "url": "./voice/cut.known.boone-mara.mp3",
+      "bytes": 28965,
+      "gzip": 26078,
+      "hash": "79747b7cddd0301989fc2ca33859170c045919d6d74f3c0147b0ac0944e9eb45"
+    },
+    {
+      "url": "./voice/cut.leave.isaiah.mp3",
+      "bytes": 19691,
+      "gzip": 18852,
+      "hash": "a236515e821e43632747a71bd4a672358becb1de2a6f8bfd96f0916b6921cfcd"
+    },
+    {
+      "url": "./voice/cut.leave.mara.mp3",
+      "bytes": 15571,
+      "gzip": 14424,
+      "hash": "737fd11ec7aa96a0b2c160359aff85f83ee3aa73700eafefdb787a9b8c815c55"
+    },
+    {
+      "url": "./voice/cut.read1.isaiah.mp3",
+      "bytes": 56483,
+      "gzip": 55084,
+      "hash": "95b156c81537ea4c0a83c27296023d7f1b9a64fa7e8044da23e292ad5b590a3a"
+    },
+    {
+      "url": "./voice/cut.read1.mara.mp3",
+      "bytes": 50928,
+      "gzip": 42606,
+      "hash": "b6afb2a525471e3107c9fc05d0845ace9e6982c7834e0b9272b0b23866d4d997"
+    },
+    {
+      "url": "./voice/cut.read2.isaiah.mp3",
+      "bytes": 53075,
+      "gzip": 49960,
+      "hash": "15fa0ed7a4924729d434bb5bfa63915d7e1442eb5405244e504d9b35944be26a"
+    },
+    {
+      "url": "./voice/cut.read2.mara.mp3",
+      "bytes": 28158,
+      "gzip": 25826,
+      "hash": "0f216fc315cc0f79b4002172b5cd63a389e1d4067da66a69bb2fa2b95fe12143"
+    },
+    {
+      "url": "./voice/cut.steam.boone.mp3",
+      "bytes": 23624,
+      "gzip": 22254,
+      "hash": "53e21cf115586e6842114ebb7faa1e109fba233a3287f1b9222ba3a08f002a96"
+    },
+    {
+      "url": "./voice/cut.tram.teague.mp3",
+      "bytes": 28108,
+      "gzip": 27242,
+      "hash": "437ceea416e9f05d120509271b014cffaa97ca0c2cce74bb84f86e49fa156412"
+    },
+    {
+      "url": "./voice/cut.valve.isaiah.mp3",
+      "bytes": 45700,
+      "gzip": 42995,
+      "hash": "b6c8a69598376fb024d29bbecadf33ff89823d0f088f42b8074563df743fc8d2"
+    },
+    {
+      "url": "./voice/cut.valve.mara.mp3",
+      "bytes": 34012,
+      "gzip": 31113,
+      "hash": "dc09eb657fcb22f0b7b5c4807c1fd805d3fcf69d47fe15cccea8090c409ab2c6"
+    },
+    {
+      "url": "./voice/ferry.board.hatch.mp3",
+      "bytes": 26800,
+      "gzip": 25705,
+      "hash": "49f19712306ca4af440fb1a34e538d19fcbef9f49a9ce7040e0709fcf26ecf58"
+    },
+    {
+      "url": "./voice/ferry.cap.hatch.mp3",
+      "bytes": 63449,
+      "gzip": 62336,
+      "hash": "2cfabe1ed015ef941e46718eacba644b699d247896636e56c5cd47194bb100a9"
+    },
+    {
+      "url": "./voice/ferry.end.isaiah.mp3",
+      "bytes": 83066,
+      "gzip": 81438,
+      "hash": "86ee5735c8239760e3cfa88dde9f6c7a11fa86edf284f144a0bcbb2eaab34fa0"
+    },
+    {
+      "url": "./voice/ferry.end.mara.mp3",
+      "bytes": 51277,
+      "gzip": 45921,
+      "hash": "6b718fa187f07e214a422065c03e8f18bf3467e4ce05949d17b08db42fff52b5"
+    },
+    {
+      "url": "./voice/ferry.hello.isaiah.mp3",
+      "bytes": 29845,
+      "gzip": 28930,
+      "hash": "aaaf2ca3f6a2735932e9abf8869022f845ee8cc8db61bd5ecf6c62bc3cfeab0f"
+    },
+    {
+      "url": "./voice/ferry.hello.mara.mp3",
+      "bytes": 33213,
+      "gzip": 28840,
+      "hash": "243e3fbea7d873313b24820e69a48c27be6de741f910cbadaecbb736b7665411"
+    },
+    {
+      "url": "./voice/ferry.intro1.isaiah.mp3",
+      "bytes": 126671,
+      "gzip": 124688,
+      "hash": "66ba7a48625da99f65b5db58efd8913da0a288e3a95667527c42f374286062ed"
+    },
+    {
+      "url": "./voice/ferry.intro1.mara.mp3",
+      "bytes": 69541,
+      "gzip": 65166,
+      "hash": "6192cc5ec1fc36db5d798a2218e97992c3004780eb993c8cb80e0125884936d6"
+    },
+    {
+      "url": "./voice/ferry.intro2.isaiah.mp3",
+      "bytes": 63062,
+      "gzip": 61902,
+      "hash": "8dfa977cd6ce2af1fb9a318eaa913ad246273f255361294472494819bcb71134"
+    },
+    {
+      "url": "./voice/ferry.intro2.mara.mp3",
+      "bytes": 52297,
+      "gzip": 48317,
+      "hash": "2e37c5a84c7acb47d223df4d3979ff5ee32330f2357c6363e0cf96ae15e821f1"
+    },
+    {
+      "url": "./voice/ferry.loose.hatch.mp3",
+      "bytes": 11671,
+      "gzip": 11006,
+      "hash": "974e5a8c30c8d054501f49383cfdf2cd665349a5d9f9eb86ac966cb838156082"
+    },
+    {
+      "url": "./voice/ferry.low.hatch.mp3",
+      "bytes": 37668,
+      "gzip": 35268,
+      "hash": "56508580d8b3f9f4cc9416cf93d6e46b749ec636aead760dedbec3237815a515"
+    },
+    {
+      "url": "./voice/ferry.mail.hatch.mp3",
+      "bytes": 25694,
+      "gzip": 24790,
+      "hash": "b0fd47141a156b4755ada7daba0aeb9b37c4fb5e80cf9fd3d4314ad896db84b2"
+    },
+    {
+      "url": "./voice/ferry.pen.hatch.mp3",
+      "bytes": 58772,
+      "gzip": 54085,
+      "hash": "6e5e4d04ca078a22b9a995d9a0bfc9c94cbdaaa665f9a7d61860490807a92ad0"
+    },
+    {
+      "url": "./voice/ferry.pike.isaiah.mp3",
+      "bytes": 30962,
+      "gzip": 29915,
+      "hash": "9c8313c48c10f3a5bdd115d17a58abc219586e8d9e6dbd24b7a974bd60f72c6b"
+    },
+    {
+      "url": "./voice/ferry.pike.mara.mp3",
+      "bytes": 19081,
+      "gzip": 18049,
+      "hash": "b53a400d8f2414bbc8a3b6e5ed995f5a8fc7dd961e0ce47e2b4f417d8b9d5319"
+    },
+    {
+      "url": "./voice/ferry.sack.boone.mp3",
+      "bytes": 23490,
+      "gzip": 21694,
+      "hash": "2bf81518a53fc5fda4cd3a9f383421ed9a439e677039791ff64bc80af39e0c0e"
+    },
+    {
+      "url": "./voice/ferry.snag.hatch.mp3",
+      "bytes": 54507,
+      "gzip": 51304,
+      "hash": "867c6cbba5ebae1aac8c1c1ba333f1561375a2327c9eb8cbc6181c65fa2bac28"
+    },
+    {
+      "url": "./voice/ferry.tips.hatch.mp3",
+      "bytes": 16637,
+      "gzip": 14663,
+      "hash": "cdc9848a481ab699de4be58fb917e0c870be3b9dbd73ebdee40f117064932626"
+    },
+    {
+      "url": "./voice/livery.alone.inez.mp3",
+      "bytes": 60246,
+      "gzip": 57000,
+      "hash": "ad501890af745be54de1cbc7cc737ccc71366dfca87f2631a06904e7ba0ff4bc"
+    },
+    {
+      "url": "./voice/livery.bell.inez.mp3",
+      "bytes": 52282,
+      "gzip": 47771,
+      "hash": "f4474a166aff0c094de4b33831a3d18da9c12747549a68e7e32d24e0e2b59fed"
+    },
+    {
+      "url": "./voice/livery.crow1.crow-isaiah.mp3",
+      "bytes": 41696,
+      "gzip": 40756,
+      "hash": "99d7c8f09f3d22bd15ab3eefc546c455b51b5043f5b14d44d361376a882919ce"
+    },
+    {
+      "url": "./voice/livery.crow1.crow-mara.mp3",
+      "bytes": 36277,
+      "gzip": 35171,
+      "hash": "a0e8956adff4eaa77cf9e078cc5e1d90ef9bd0166dcdc2b9094b8a0f4774658a"
+    },
+    {
+      "url": "./voice/livery.crow2.isaiah.mp3",
+      "bytes": 66047,
+      "gzip": 64371,
+      "hash": "381efff23a795b498764d575086514ede55ac0d01e3e007d4b4482942aa572e6"
+    },
+    {
+      "url": "./voice/livery.crow2.mara.mp3",
+      "bytes": 28831,
+      "gzip": 26835,
+      "hash": "f9fadf17ad6ad62d90c3b58ad3463a48cb579acfe6d3e302aa4f9136f1998d6b"
+    },
+    {
+      "url": "./voice/livery.crow3.crow-isaiah.mp3",
+      "bytes": 9556,
+      "gzip": 8947,
+      "hash": "716803498b005fe32f37d65a8f809261224f4b82ac7e010fc371572d61eb7240"
+    },
+    {
+      "url": "./voice/livery.crow3.crow-mara.mp3",
+      "bytes": 19914,
+      "gzip": 19300,
+      "hash": "77445c256719cd58176f3b51a9aaa49f3e13b53feb7798b6a3b61c8f6f3587f9"
+    },
+    {
+      "url": "./voice/livery.down.inez.mp3",
+      "bytes": 81254,
+      "gzip": 79960,
+      "hash": "873c4a5f083271e025f1fc3f43b8d80ba5121e0f96d3db5dd6ff837c503ba89f"
+    },
+    {
+      "url": "./voice/livery.end.isaiah.mp3",
+      "bytes": 60437,
+      "gzip": 56883,
+      "hash": "c417353232a736a9b2da1802d61398804f8a3d8f59788a69b45fd4f03c2aa848"
+    },
+    {
+      "url": "./voice/livery.end.mara.mp3",
+      "bytes": 26297,
+      "gzip": 24442,
+      "hash": "9caa55750234c0d64882de0454c91bc69ed2c08e41384bd0dfb01b0257af1782"
+    },
+    {
+      "url": "./voice/livery.fell.isaiah.mp3",
+      "bytes": 37880,
+      "gzip": 33970,
+      "hash": "f60290c152deb81270a03948fb3f792292ccf2a35860ba4f328e84630d3708b3"
+    },
+    {
+      "url": "./voice/livery.fell.mara.mp3",
+      "bytes": 17188,
+      "gzip": 16434,
+      "hash": "fda7266a0c7c91ba6a3ccb89884be3c296c16832043c6d965e5096c78947da32"
+    },
+    {
+      "url": "./voice/livery.intro1.isaiah.mp3",
+      "bytes": 137928,
+      "gzip": 135784,
+      "hash": "816ae54cb8db38012156365fad542b8a0e87f519c3f3307c8dbbd97bf08238a8"
+    },
+    {
+      "url": "./voice/livery.intro1.mara.mp3",
+      "bytes": 73669,
+      "gzip": 70890,
+      "hash": "d01a3c89e622176c0d4f7f8b55a1e1475310b6ba5c61ccaa074057637d0f5ebe"
+    },
+    {
+      "url": "./voice/livery.intro2.isaiah.mp3",
+      "bytes": 116825,
+      "gzip": 114158,
+      "hash": "1807598b27250089397173c54613b265c5b9067d43eedad984a9462265915fa8"
+    },
+    {
+      "url": "./voice/livery.intro2.mara.mp3",
+      "bytes": 56094,
+      "gzip": 51521,
+      "hash": "6fe20c8218d1dc8e17f444286eec1532847e901df2a5b805231d22e9331e83cb"
+    },
+    {
+      "url": "./voice/livery.intro3.isaiah.mp3",
+      "bytes": 51406,
+      "gzip": 50147,
+      "hash": "1610734fd7be73794c8d32af3083c9e41b1cd233919078a8859a7112128ab58f"
+    },
+    {
+      "url": "./voice/livery.intro3.mara.mp3",
+      "bytes": 46717,
+      "gzip": 42989,
+      "hash": "624645a4e82f14e08e061164fca8d73382bfc2708d6539dd417c0fa40a6a93c6"
+    },
+    {
+      "url": "./voice/livery.lot.isaiah.mp3",
+      "bytes": 41817,
+      "gzip": 40860,
+      "hash": "aef06c8d7b2f70ba08bb92d743bf74c57e321303f970c5ad7d1c7183783cd027"
+    },
+    {
+      "url": "./voice/livery.lot.mara.mp3",
+      "bytes": 20914,
+      "gzip": 18909,
+      "hash": "808f0d0917e711045c2a43a77e724b5f3e46a38b582419dfa592a10477b00c07"
+    },
+    {
+      "url": "./voice/livery.names.inez.mp3",
+      "bytes": 106872,
+      "gzip": 98111,
+      "hash": "fa97a77076786ba88e11d7cee71a15d24ddc2a241718bc7f547d54164fe68cb6"
+    },
+    {
+      "url": "./voice/livery.once.inez.mp3",
+      "bytes": 27916,
+      "gzip": 25441,
+      "hash": "d742eaea01a4b8af4d95e158c314bf64dfcb0086d24e6323b521313d1a9729ff"
+    },
+    {
+      "url": "./voice/livery.refuse.isaiah.mp3",
+      "bytes": 43738,
+      "gzip": 42685,
+      "hash": "11ebdb19346138dedc8e9198a8f0766c9503138a2e35ddb961b1d7e0d2b38f33"
+    },
+    {
+      "url": "./voice/livery.refuse.mara.mp3",
+      "bytes": 34193,
+      "gzip": 33249,
+      "hash": "03b9fd6933738d2150fa6193bab040579f173501b6d242e9d48847ea88751e34"
+    },
+    {
+      "url": "./voice/livery.reply.inez.mp3",
+      "bytes": 57669,
+      "gzip": 51915,
+      "hash": "b6047a141f1d087b16744b08339c40f5bcbca7d5e137ec1625a25d6e1f51cef2"
+    },
+    {
+      "url": "./voice/livery.save.inez.mp3",
+      "bytes": 69024,
+      "gzip": 63775,
+      "hash": "378873a213fc20fd97a87caf4f49971ccf5ff94d893ba27752498eb271a388fa"
+    },
+    {
+      "url": "./voice/livery.stop.dobbs.mp3",
+      "bytes": 43776,
+      "gzip": 40564,
+      "hash": "f5ca68b33ed1a42c221997de569a449efde20862c913ca6b710ab8300a267af0"
+    },
+    {
+      "url": "./voice/livery.witnessed.inez.mp3",
+      "bytes": 55705,
+      "gzip": 50910,
+      "hash": "d1878f658973b5eb8991db6ac0986653eb9ac4a06eaa42557b2c733d4e78db22"
+    },
+    {
+      "url": "./voice/livery.yard.isaiah.mp3",
+      "bytes": 35332,
+      "gzip": 34364,
+      "hash": "da282861850975989f6b7620695fbab824ba726db74e5bb065d0526c521d19b6"
+    },
+    {
+      "url": "./voice/livery.yard.mara.mp3",
+      "bytes": 23330,
+      "gzip": 20013,
+      "hash": "b0958859cdda00a3e41cfa50018a757fe47812e413c5d8acb78fb0e7b0974cee"
+    },
+    {
+      "url": "./voice/livery.yield.crow.mp3",
+      "bytes": 64061,
+      "gzip": 62610,
+      "hash": "430c908736fffa533c541f18c71bf9e352472d68488707bb6e7775b88294314e"
+    },
+    {
+      "url": "./voice/mercy.all.inez.mp3",
+      "bytes": 21699,
+      "gzip": 20079,
+      "hash": "e92cbe527fdba902ad9a78c5f887030ed4b0fdb23b572b7867f7c23bf0aeb374"
+    },
+    {
+      "url": "./voice/mercy.bench.isaiah.mp3",
+      "bytes": 31759,
+      "gzip": 30790,
+      "hash": "7824d0fcbb9d8d7e93d9b223ee6b9d2fd312ff54051c0e009bab10f4db7ae306"
+    },
+    {
+      "url": "./voice/mercy.bench.mara.mp3",
+      "bytes": 19270,
+      "gzip": 18277,
+      "hash": "53c330663ba2863776a6d7a8044a6d835bc9caff87339411f9dd2e89376b9523"
+    },
+    {
+      "url": "./voice/mercy.choose.inez.mp3",
+      "bytes": 70069,
+      "gzip": 63900,
+      "hash": "1a914f66b268054d8e8eeb6b620f57bf416485583788ff1a6c1a8d35be524c27"
+    },
+    {
+      "url": "./voice/mercy.closed.teague.mp3",
+      "bytes": 43511,
+      "gzip": 42322,
+      "hash": "db1f6ce5eac5bae33079155b284a25c0d7fdca046396df91dd5912f2c940f7f0"
+    },
+    {
+      "url": "./voice/mercy.court.hale.mp3",
+      "bytes": 40686,
+      "gzip": 38394,
+      "hash": "ef1b555e1957f4ad7d05964b4eedd287a4814dc02cbe4ad68657da5260ef4143"
+    },
+    {
+      "url": "./voice/mercy.end1.isaiah.mp3",
+      "bytes": 107031,
+      "gzip": 104869,
+      "hash": "2b3adbfd709330818b966d5fc4eb0ecc476e0204b424f09a568291f3c1cffccf"
+    },
+    {
+      "url": "./voice/mercy.end1.mara.mp3",
+      "bytes": 53175,
+      "gzip": 48943,
+      "hash": "fb6268f29a6c2d0906e09de5dd088d334676e2fb89b55ab05b32642a46da54c3"
+    },
+    {
+      "url": "./voice/mercy.end2.isaiah.mp3",
+      "bytes": 34032,
+      "gzip": 33122,
+      "hash": "d04226e19ab0516ba974a720abeecb0e686e4cd1d82fb6a170e4ab15a7df48b1"
+    },
+    {
+      "url": "./voice/mercy.end2.mara.mp3",
+      "bytes": 29559,
+      "gzip": 28459,
+      "hash": "22b7576a518fa0d2ae9f75584d76af6479a3cbbd63e9205dfdac8f765e921735"
+    },
+    {
+      "url": "./voice/mercy.figure.pike.mp3",
+      "bytes": 55189,
+      "gzip": 52854,
+      "hash": "4464526859c92867154e2459e680ebfcc708f52263409714163c41565b66d784"
+    },
+    {
+      "url": "./voice/mercy.intro1.isaiah.mp3",
+      "bytes": 107107,
+      "gzip": 105540,
+      "hash": "ea56ea94fa324163db0d253962486f0e33877594e84a6521ff035c4bf6fc9f00"
+    },
+    {
+      "url": "./voice/mercy.intro1.mara.mp3",
+      "bytes": 66267,
+      "gzip": 62624,
+      "hash": "b256e067c2ca0432b3ecf99498537905b3bc9b3b221d235e0881af4d57ffef05"
+    },
+    {
+      "url": "./voice/mercy.intro2.isaiah.mp3",
+      "bytes": 97670,
+      "gzip": 95933,
+      "hash": "de45ad454bc9d673e3fda0db7f3f6dab40d1a094f7a55d06646144c21b7ffa19"
+    },
+    {
+      "url": "./voice/mercy.intro2.mara.mp3",
+      "bytes": 60150,
+      "gzip": 55861,
+      "hash": "f763c67b289e27044058960dfddfd0317fbe2a31339f05ab8b5bcbaebd3b8c33"
+    },
+    {
+      "url": "./voice/mercy.names.isaiah.mp3",
+      "bytes": 54604,
+      "gzip": 51086,
+      "hash": "9d364ebec927736dbf522a4bf342d5bf096f95acf7a7bac2546e28b4651f6c7b"
+    },
+    {
+      "url": "./voice/mercy.names.mara.mp3",
+      "bytes": 42961,
+      "gzip": 36315,
+      "hash": "4b1f2500f2e810eddd142d962cf3ac2955cd6332337c8df80f8f6db9d955c5be"
+    },
+    {
+      "url": "./voice/mercy.press.inez.mp3",
+      "bytes": 39176,
+      "gzip": 35209,
+      "hash": "ac8f2c63d3dd983d05d880dadaf58d7971ea01213791443b999d65c8d073076a"
+    },
+    {
+      "url": "./voice/mercy.price.isaiah.mp3",
+      "bytes": 40069,
+      "gzip": 38914,
+      "hash": "6d1941c82f170fa9a9dedce17be999f808ef0afe54b55f0fa25d76896bfa3bdd"
+    },
+    {
+      "url": "./voice/mercy.price.mara.mp3",
+      "bytes": 26795,
+      "gzip": 24751,
+      "hash": "740e568f38f9c4cbdff73755f95e36160fcf372f021d7a4e8eae76f643ba1033"
+    },
+    {
+      "url": "./voice/mercy.read.hale.mp3",
+      "bytes": 32632,
+      "gzip": 28638,
+      "hash": "2cf930910ae7dfda9b3a7bba94ab8ed635f30521d4e3bf25ecd79f1ca2131622"
+    },
+    {
+      "url": "./voice/mercy.roof.teague.mp3",
+      "bytes": 22299,
+      "gzip": 21261,
+      "hash": "fea03018fa9006a341026b217278c89cd35032f952a024269d54555499af81f3"
+    },
+    {
+      "url": "./voice/mercy.send.isaiah.mp3",
+      "bytes": 24930,
+      "gzip": 24055,
+      "hash": "4bec16994d650204579ae7aae54bafdb0bbd52519c4e1ec76cf636d4536a2d5d"
+    },
+    {
+      "url": "./voice/mercy.send.mara.mp3",
+      "bytes": 16590,
+      "gzip": 14499,
+      "hash": "33944bdc7a2dff4c23be89e07a92c0f22cb24fcc99cf9f3ddc4da69a0b60b485"
+    },
+    {
+      "url": "./voice/mercy.stand.teague.mp3",
+      "bytes": 34313,
+      "gzip": 31733,
+      "hash": "168b1e4e2c1f54731503f6a946ebbfed980d53df99753c8829309b6305a20348"
+    },
+    {
+      "url": "./voice/mercy.stopped.inez.mp3",
+      "bytes": 45377,
+      "gzip": 43893,
+      "hash": "5c76b846c9380daf51ceaf5442b0c572373df42a46abe7d367399670d5018c66"
     }
   ]
 }

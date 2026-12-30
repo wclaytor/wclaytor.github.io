@@ -7,7 +7,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:.4em;border:1px solid #3
 @media(max-width:600px){body{font-size:15px}table{display:block;overflow:auto}}</style>
 <a href="./">▶ Play Retro Racer</a><h1>Retro Racer</h1>
 <p>It’s 1986, a little after midnight. Tune the radio to <strong>104.1 FM</strong> and take the long way around the harbor.</p>
-<p>Retro Racer is an installable 3D arcade racing game for browsers with WebGL 2. It includes three circuits, three cars, local records and an original score. No account or external asset service is required.</p>
+<p>Retro Racer is an installable 3D arcade racing game for browsers with WebGL 2. It includes five circuits, five cars, local records and an original score. No account or external asset service is required.</p>
 <h2>Start driving</h2>
 <p>On the title screen, press <strong>Enter</strong>, press <strong>A / Cross</strong>, or tap <strong>Quick Race</strong>. The first confirm starts a two-lap Harbor Lights race in the Vela P8. Hold the throttle through the countdown. Touch uses automatic acceleration by default.</p>
 <ol>
@@ -16,7 +16,16 @@ table{width:100%;border-collapse:collapse}td,th{padding:.4em;border:1px solid #3
 <li>Once the car leaves the ramp, tap <strong>J</strong> or <strong>L</strong> for one roll. On touch, swipe across the round stunt pad. Watch the green landing guide. You can also jump straight.</li>
 <li>After touchdown, brake before the long right bend. Steer into the curve, hold drift, then release and countersteer to bring the rear back in line.</li>
 </ol>
-<p>A new input skips the tuner sequence. Choose <strong>Race Setup</strong> to change your course, car, mode, steering assist or rival difficulty. <strong>Quick Race</strong> remembers your course, car and driving settings. <strong>Garage</strong> lets you rotate each car by dragging or using up and down. Left and right select a car. All three cars are available from the start.</p>
+<p>A new input skips the tuner sequence. Choose <strong>Race Setup</strong> to change your course, car, mode, steering assist or rival difficulty. <strong>Quick Race</strong> remembers your course, car and driving settings. <strong>Garage</strong> lets you rotate each car by dragging or using up and down. Left and right select a car. All five cars are available from the start.</p>
+<h2>Handling</h2>
+<p>The nose turns first and the tires pull the car after it. Turn in a little early, then ease off as the path catches up.</p>
+<ul>
+<li><strong>Grip</strong> — hard cornering scrubs off speed, so a smooth line beats a sharp one. The tires start to sing just before they let go. Cars go light over a crest and dig in through a dip.</li>
+<li><strong>Weight</strong> — braking loads the front tires and sharpens the turn-in. Power pushes the car slightly wide. Braking at full lock leaves less grip for the corner.</li>
+<li><strong>Drift</strong> — steer, then hold drift. Stay on the throttle for a wide slide or lift to tighten it. Once the car is sliding you can center the wheel or countersteer without losing the drift.</li>
+<li><strong>Gears</strong> — all six change by themselves. Lifting off slows the car with engine braking, which is often enough for a fast bend.</li>
+<li><strong>Contact</strong> — cars trade momentum. A square hit from behind pushes the car ahead. A hit on a corner makes both cars fishtail, then they settle on their old heading.</li>
+</ul>
 <h2>Steering and wall contact</h2>
 <p><strong>Steering assist</strong> starts off. On the ground, releasing the controls holds your heading as the road curves away. Brake before tight bends for a tighter turning radius. To change lanes on a straight, steer briefly toward the new lane, then steer back to line up with the road.</p>
 <p>Turn on <strong>Race Setup → Steering assist</strong> for help straightening the car. You still need to steer through bends. This setting applies to all three events and is independent of <strong>Rivals</strong>, touch acceleration and aerial auto-leveling.</p>
@@ -108,36 +117,54 @@ table{width:100%;border-collapse:collapse}td,th{padding:.4em;border:1px solid #3
 <p>In <strong>Settings → Controls</strong>, choose a keyboard or controller action, then press its new key or button. Binding an occupied input swaps the actions. Arrow keys remain available for direction and the analog sticks retain their steering and flick functions. Menu navigation stays fixed. You can adjust the dead zone, key smoothing and auto-leveling. If the active controller disconnects, the race pauses. Press a button after plugging one in to make it active.</p>
 <p><strong>Touch steering</strong> starts at the center of the stick. Drag a little for a gentle correction or hold near either end for a tight turn. Slide through the center to countersteer without lifting your thumb. Release to return the stick to neutral. You can use the pedals or stunt pad with your other thumb.</p>
 <p><strong>Touch layout</strong> has Auto, On and Off. Auto follows the last input device. Change handedness, size and opacity here, or disable automatic acceleration for a separate Gas button. Braking overrides automatic acceleration. The stunt pad only accepts a new gesture after takeoff.</p>
-<p><strong>Video &amp; motion</strong> includes reduced motion, shake, flashes, scanlines, bloom, color bleed, phosphor persistence, high-contrast ramp arrows and an optional aerial pullback. Cockpit, chase and bumper views remember the last selection. <strong>Sound mixer</strong> adjusts music, engine, announcements and effects separately. Browsers may require a tap or keypress to enable sound.</p>
+<p><strong>Video &amp; motion</strong> includes reduced motion, shake, flashes, scanlines, bloom, color bleed, phosphor persistence, high-contrast ramp arrows and an optional aerial pullback. Cockpit, chase and bumper views remember the last selection. <strong>Sound mixer</strong> adjusts music, engine, announcements and effects separately. Effects covers the road, wind, tires, turbo and contact. Browsers may require a tap or keypress to enable sound.</p>
 <h2>Cars and routes</h2>
 <table>
 <thead>
 <tr>
 <th>Car</th>
 <th>Finish</th>
+<th>Engine</th>
 <th>Best for</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Vela P8</td>
 <td>Pearl white</td>
+<td>Burbling V8</td>
 <td>Quick starts, grip and forgiving touchdowns</td>
 </tr>
 <tr>
 <td>Strada 12</td>
 <td>Rosso red</td>
-<td>Fast straights, a deep exhaust note and long slides</td>
+<td>Deep, smooth V12</td>
+<td>Fast straights and long slides</td>
 </tr>
 <tr>
 <td>Kestrel XR</td>
 <td>Graphite</td>
+<td>High-revving twin-turbo V6</td>
 <td>Fast steering, punchy boost and short rotations</td>
+</tr>
+<tr>
+<td>Comet RS</td>
+<td>Sunburst yellow</td>
+<td>Off-beat rally five</td>
+<td>The quickest launch and strong acceleration out of tight corners</td>
+</tr>
+<tr>
+<td>Mako GT</td>
+<td>Lagoon blue</td>
+<td>Metallic flat six</td>
+<td>The highest speed under turbo on long straights</td>
 </tr>
 </tbody></table>
 <ul>
 <li><strong>Harbor Lights</strong> runs across the steel arch and through the mint tunnel to a rising drawbridge. Follow the waterfront past the ships and back underneath the first bridge.</li>
 <li><strong>The Narrows</strong> crosses rain-slick warehouse roofs. Take the banked right lane over the freight train or use the left street lane. Save some grip for the switchbacks.</li>
 <li><strong>Daybreak Relay</strong> climbs a violet ridge toward the transmitters, then leaps over the harbor and returns to the radio tower in the first daylight.</li>
+<li><strong>Neon Pier</strong> runs counterclockwise past the Ferris wheel. Clear the 40-metre gap, brake for the linked turns by the roller coaster, then take the banked ramp on the right or stay on the street.</li>
+<li><strong>Beacon Run</strong> follows the lighthouse beams across the bay. Choose a lane after the cable-stayed bridge and climb around the headland. Save some turbo for the 48-metre channel crossing on the way back.</li>
 </ul>
 <p>The green arrows show the low route. Gold arrows on the right mark the narrower upper ramp. Enter your lane before the split. A boosted high takeoff gives extra speed and more time to attempt a second move.</p>
 <h2>Events and scoring</h2>
@@ -213,7 +240,7 @@ npm run preview
 <li><strong>iPhone or iPad</strong> — open the URL in Safari and choose Share → Add to Home Screen. Enable Open as Web App if offered.</li>
 <li><strong>Other browsers</strong> — use the page directly if installation is unavailable.</li>
 </ul>
-<p>Start the installed app online once and wait for <strong>Offline ready</strong>. Close it, disconnect and reopen it to verify the cache. All course and car geometry, music and engine synthesis ship in the JavaScript bundle. The fonts, station call, icons, manifest, manual and credits are precached too. Settings, records and ghost traces live in local storage under <code>retro-racer.104.v1</code>. Clearing site data, private browsing or storage eviction can remove them. Browser profiles and installed apps may use separate storage.</p>
+<p>Start the installed app online once and wait for <strong>Offline ready</strong>. Close it, disconnect and reopen it to verify the cache. All course and car geometry, music and sound synthesis ship in two JavaScript files. The fonts, station call, icons, manifest, manual and credits are precached too. Settings, records and ghost traces live in local storage under <code>retro-racer.104.v1</code>. Clearing site data, private browsing or storage eviction can remove them. Browser profiles and installed apps may use separate storage.</p>
 <h2>Verification</h2>
 <pre><code class="language-sh">npm test
 npm run build
@@ -223,6 +250,7 @@ npx playwright show-report --host 0.0.0.0 --port 9401
 <p>Outside the devcontainer, install the matching browser with <code>npx playwright install chromium</code> or set <code>CHROMIUM_PATH</code> to a compatible executable. Playwright uses a strict static server on port 4319 under <code>/pwas/retro-racer/</code>. The tests advance the animation clock in controlled increments while retaining all physics ticks. This makes them useful for gameplay checks and unsuitable for frame-rate measurements.</p>
 <p>To measure live rendering separately, run <code>npm run preview</code> and then <code>node scripts/benchmark.mjs</code> in a second terminal. It samples frames with WebGL draw calls over ten seconds after launch. The measured environment, limitations and device checklist are in <code>PLAYTEST.md</code> in the source repository.</p>
 <h2>Source and credits</h2>
-<p><code>src/course.ts</code> and <code>src/race.ts</code> implement distance-indexed track geometry, 120 Hz physics, checkpoint validation, scoring and replay. <code>src/render.ts</code> interpolates poses and adjusts render resolution, antialiasing and distant light density. The cars, scenery, road and bulb shaders are generated in code. <code>src/input.ts</code> maps devices to shared actions. <code>src/audio.ts</code> schedules three original Web Audio arrangements at 122, 126 and 118 BPM.</p>
+<p><code>src/course.ts</code> and <code>src/race.ts</code> implement distance-indexed track geometry, 120 Hz physics, checkpoint validation, scoring and replay. <code>src/render.ts</code> interpolates poses and adjusts render resolution, antialiasing and distant light density. The cars, scenery, road and bulb shaders are generated in code. <code>src/input.ts</code> maps devices to shared actions. <code>src/audio.ts</code> schedules five original Web Audio arrangements, one per circuit, from 118 to 130 BPM.</p>
+<p>No sound is sampled. <code>src/synth.ts</code> builds each engine from its firing order, exhaust pipes and resonances at six engine speeds, on and off the throttle. It also makes the road, tire, turbo and impact sounds. <code>src/synth.worker.ts</code> runs this in the background when the page opens. <code>src/audio.ts</code> then mixes the results from the revs, load, tire slip and contact force in the simulation.</p>
 <p>The artwork, courses, vehicles, logo, score and radio script were created for Retro Racer. The supplied stills informed the visual design. The station voice was synthesized with CMU Flite and processed with FFmpeg. Three.js is MIT licensed. Oxanium and Rajdhani are bundled under the SIL Open Font License. See <code>public/CREDITS.txt</code> in the source or <code>CREDITS.txt</code> in the published folder for full acknowledgments.</p>
 </html>

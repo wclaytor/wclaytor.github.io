@@ -26,7 +26,7 @@ li{margin:4px 0}
 <main>
 <h1>SKATEPARK</h1>
 <p><img src="docs/title.jpg" alt="The live opening shot of Sunset Beach"></p>
-<p>A single-player Three.js skateboarding game for browsers with WebGL 2 (Chrome, Edge, Firefox 113+, Safari 16.4+). Start in the plaza at golden hour, ride the rail down to the beach, or head for the vert deck and practice a transfer. There are six modes, three camera views and three original instrumental tracks.</p>
+<p>A single-player Three.js skateboarding game for browsers with WebGL 2 (Chrome, Edge, Firefox 113+, Safari 16.4+). Start in the plaza at golden hour, ride the rail down to the beach, or head for the vert deck and practice a transfer. There are six modes, three camera views and an original nine-song soundtrack.</p>
 <h2>Play from source</h2>
 <p>Use Node.js 22.12+ or 24 with npm. The project has been tested on Node 24.</p>
 <pre><code class="language-sh">npm ci
@@ -64,14 +64,36 @@ npm run dev
 <td><a href="docs/macba.jpg">MACBA, Barcelona</a></td>
 <td>Pop off the podium over the Big four, or grind the long wall as the square falls away below it.</td>
 </tr>
+<tr>
+<td><a href="docs/burnside.jpg">Burnside, Portland</a></td>
+<td>Drop into the linked bowls under the bridge and ollie from one pocket to the next.</td>
+</tr>
+<tr>
+<td><a href="docs/fdr.jpg">FDR, Philadelphia</a></td>
+<td>Hop between the painted pools, or climb the Bunker wall under the highway.</td>
+</tr>
+<tr>
+<td><a href="docs/kona.jpg">Kona, Jacksonville</a></td>
+<td>Ride the snake run from the top of the hill all the way down to the end bowl.</td>
+</tr>
+<tr>
+<td><a href="docs/prado.jpg">Bowl du Prado, Marseille</a></td>
+<td>Pump through five linked bowls by the sea, or transfer over the spine.</td>
+</tr>
+<tr>
+<td><a href="docs/dogtown.jpg">Dogtown, Santa Monica</a></td>
+<td>Air out of the Dog Bowl, hop the yard walls between pools and bomb Bicknell Hill.</td>
+</tr>
 </tbody></table>
-<p>The city parks are stylized interpretations of classic spots. Brooklyn Banks is a park of its own: brick banks beneath two steel viaducts, the bridge anchorage with its vaults, and a construction yard. Embarcadero is one too: a sunken red-brick plaza facing the Ferry Building, with a raised terrace, the curved Wave, twin dry fountain pools, a stub of the old freeway and a wooden pier along the bay. LOVE Park is a granite plaza facing the sculpture: curved steps round a drained fountain, a raised platform with bollards and a high dais, City Hall&#39;s double set, a chain of planters beside the round Welcome Center, and the Muni ledges. MACBA is a pale stone square below the white museum: a dark granite podium whose long front wall starts level with the sloping square and ends chest high, the Big four and the Museum steps, two marble blocks, a faceted black rock, a convent with a quatrefoil bowl and a chapel to ride over, and a brick ledge yard. Each park tracks its own eight gaps and 15 collectibles. Career points, records, gear and achievements carry across parks.</p>
+<p>The city parks are stylized interpretations of classic spots. Brooklyn Banks is a park of its own: brick banks beneath two steel viaducts, the bridge anchorage with its vaults, and a construction yard. Embarcadero is one too: a sunken red-brick plaza facing the Ferry Building, with a raised terrace, the curved Wave, twin dry fountain pools, a stub of the old freeway and a wooden pier along the bay. LOVE Park is a granite plaza facing the sculpture: curved steps round a drained fountain, a raised platform with bollards and a high dais, City Hall&#39;s double set, a chain of planters beside the round Welcome Center, and the Muni ledges. MACBA is a pale stone square below the white museum: a dark granite podium whose long front wall starts level with the sloping square and ends chest high, the Big four and the Museum steps, two marble blocks, a faceted black rock, a convent with a quatrefoil bowl and a chapel to ride over, and a brick ledge yard.</p>
+<p>The five skateparks are interpretations of real places too, built from what published sources say about each. Burnside is poured concrete under a bridge: linked bowls, pocketed walls and pillars with skirts to ride. FDR is layered under an interstate, with painted pools and long walls. Kona is a hill with a snake run down it, a deep bowl, a half-pipe and a street course in faded pastels. Bowl du Prado follows its documented plan: two half-pipes that share a spine, and a clover of three basins, between the lawns and the beach. Dogtown is a neighborhood rather than a skatepark, with four empty pools, schoolyard banks and a hill down to the beach in the drought of 1977. Each park&#39;s design doc in <code>docs/level-design/</code> says what is documented and what is invented.</p>
+<p>Each park tracks its own eight gaps and 15 collectibles. Career points, records, gear and achievements carry across parks.</p>
 <h2>Build, install and play offline</h2>
 <pre><code class="language-sh">npm run build
 npm run preview
 </code></pre>
 <p>Open the preview at <a href="http://localhost:4280/">http://localhost:4280/</a>. Both servers listen on all interfaces and use fixed ports so they don&#39;t collide with other Vite apps on the default 5173 and 4173. If a port is taken, Vite stops instead of choosing another, so free the port or pass <code>--port</code>. To change the defaults, edit <code>server</code> and <code>preview</code> in <code>vite.config.ts</code> and the forwarded ports in <code>.devcontainer/devcontainer.json</code>. The dev container (see <code>.devcontainer/README.md</code>) starts the development server automatically.</p>
-<p>The build also writes this guide to <code>dist/README.html</code>, with its screenshots under <code>dist/docs/</code>. With the preview running, open <a href="http://localhost:4280/README.html">http://localhost:4280/README.html</a>. The guide isn&#39;t part of the offline cache.</p>
+<p>The build also writes this guide to <code>dist/README.html</code>, with its screenshots under <code>dist/docs/</code>. With the preview running, open <a href="http://localhost:4280/README.html">http://localhost:4280/README.html</a>. The guide isn&#39;t part of the offline cache. Neither are the songs, which are 47 MB together. The game keeps each song once it has played, so offline you hear the ones you&#39;ve heard before.</p>
 <p>For deployment, serve the entire <code>dist/</code> folder from a single HTTPS origin. Relative asset paths work at a subdirectory such as <code>/games/skatepark/</code>. The service worker needs HTTPS or localhost. Development mode does not register it.</p>
 <ol>
 <li>Visit the production build online once. Let the title load and the service worker finish caching the build.</li>
@@ -215,6 +237,33 @@ npm run preview
 </ul>
 <p>If the game misjudges your device, add <code>?graphics=all</code> to the address to choose any level. It never steps down then.</p>
 <p>If Ultra feels slow on a phone, check that the phone isn&#39;t in a power saving mode and that the browser is up to date, then try Adaptive.</p>
+<h2>Sound</h2>
+<p>The soundtrack has three songs in each of three styles. They play one after the other, starting from <strong>Settings → Track</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Punk</th>
+<th>Electro</th>
+<th>Beats</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pier Pressure</td>
+<td>Afterglow</td>
+<td>Kickdust</td>
+</tr>
+<tr>
+<td>Coping Mechanism</td>
+<td>Night Swim</td>
+<td>Golden Hour Loiter</td>
+</tr>
+<tr>
+<td>Saltwater Stitches</td>
+<td>Boardwalk Voltage</td>
+<td>Brick by Brick</td>
+</tr>
+</tbody></table>
+<p>The skate sounds are cut from real recordings and follow the ride. The wheels sound different on concrete, asphalt, brick, tile, wood and metal, and cross cracks one axle after the other. Rails ring, ledges and coping grind, and a landing gets heavier with the drop. Each park has its own air and echo: surf and gulls at Sunset Beach, traffic on the bridge above Brooklyn Banks, the bay and a foghorn at Embarcadero, birds and traffic around LOVE Park, and cafe tables and local skaters at MACBA. Traffic rolls overhead at Burnside and FDR, and surf carries over the bowls at Prado and Dogtown. <strong>Settings</strong> has separate levels for music, gameplay and ambience.</p>
 <h2>Modes and progression</h2>
 <table>
 <thead>
@@ -262,12 +311,13 @@ npm run test:browser
 <li>The simulation tests cover slope contacts, half-pipe re-entry, spin landings through 900°, rails, bails, IK, camera obstruction, all eight gaps, all 15 items, timers, progression and replay.</li>
 <li>The contact tests pose the real skater against every tall wall in every park, along rails and on ledges, and measure that no part of the body or board is inside them.</li>
 <li>Playwright checks keyboard events, remapping, synthetic standard gamepad events, emulated multi-touch, menu navigation, environment changes, live scoring at all four speeds, save restoration and offline operation. The PWA check uses an isolated persistent Chromium profile.</li>
+<li>The audio test listens to the game&#39;s output. It checks that music starts with the first key press, that songs follow one another, online and offline, and that muting is silent and a kickflip isn&#39;t.</li>
 <li>The graphics test changes levels and checks that the page keeps drawing meanwhile, and that a level that crawls or loses the graphics card is switched off. Run one of its checks with <code>node tests/graphics.browser.mjs change</code>.</li>
 <li>Physical controller vibration, mobile installation, device orientation, speaker output and sustained frame rates on desktop or mobile GPUs still need hardware verification. The graphics levels were tuned without a physical GPU, so check them with <strong>Settings → Frame rate</strong> on your own device.</li>
 </ul>
 <h2>Adding a city</h2>
-<p>Each park is an <code>Environment</code> in its own file under <code>src/levels/</code>, listed in the registry in <code>src/environments.ts</code>. It owns its whole layout: a <code>build()</code> that places every feature with the shared builders (ramps, rails, ledges, stairs, bowls, curved swells, folded slopes, piers, round posts and tree pits with street trees, palms or poplars) so the mesh and collision surfaces match, eight gaps, 15 pickups, six named drop-in spots, spectators, crowd skaters, a Collectible Hunt hint, colors, an optional tiled floor, per-feature looks, level art and a landmark backdrop drawn with the batched helpers in <code>src/cityscape.ts</code>. Keep the order of gaps and pickups stable for saved progress.</p>
-<p>Start from the <a href="docs/level-design/README.md">level design guide</a>, which describes the frame, the builders and the measurements, and write a design doc first. Add a test route for every gap and pickup in <code>tests/objectives.test.ts</code>. The menu, save system and world loader use the registry automatically.</p>
+<p>Each park is an <code>Environment</code> in its own file under <code>src/levels/</code>, listed in the registry in <code>src/environments.ts</code>. It owns its whole layout: a <code>build()</code> that places every feature with the shared builders (ramps, rails, ledges, stairs, bowls, freeform poured concrete, curved swells, folded slopes, piers, round posts and tree pits with street trees, palms or poplars) so the mesh and collision surfaces match, eight gaps, 15 pickups, six named drop-in spots, spectators, crowd skaters, a Collectible Hunt hint, colors, an optional tiled floor, per-feature looks, level art and a backdrop: a landmark in a city skyline from <code>src/cityscape.ts</code>, or its own surroundings in <code>src/backdrops/</code>, drawn with the helpers in <code>src/outskirts.ts</code>. Keep the order of gaps and pickups stable for saved progress.</p>
+<p>Start from the <a href="docs/level-design/README.md">level design guide</a>, which describes the frame, the builders and the measurements, and write a design doc first. Add a test route for every gap and pickup to <code>tests/skateparks.test.ts</code>. The menu, save system and world loader use the registry automatically.</p>
 <h2>Source guide</h2>
 <table>
 <thead>
@@ -281,15 +331,15 @@ npm run test:browser
 <td>Startup, 120 Hz fixed ticks, interpolated display and replay buffer</td>
 </tr>
 <tr>
-<td><code>environments.ts</code>, <code>levels/</code>, <code>cityscape.ts</code>, <code>world.ts</code></td>
-<td>The park registry, each park&#39;s layout, objectives and art, city scenery and loading or releasing a park</td>
+<td><code>environments.ts</code>, <code>levels/</code>, <code>cityscape.ts</code>, <code>outskirts.ts</code>, <code>backdrops/</code>, <code>world.ts</code></td>
+<td>The park registry, each park&#39;s layout, objectives and art, what lies outside its walls and loading or releasing a park</td>
 </tr>
 <tr>
-<td><code>terrain.ts</code>, <code>shapes.ts</code>, <code>physics.ts</code>, <code>rails.ts</code></td>
+<td><code>terrain.ts</code>, <code>shapes.ts</code>, <code>cast.ts</code>, <code>physics.ts</code>, <code>rails.ts</code></td>
 <td>Custom kinematic solver using the same sampled ramp profiles, bowl contours and rail polylines as the park</td>
 </tr>
 <tr>
-<td><code>park.ts</code>, <code>parkArt.ts</code>, <code>coast/</code>, <code>coast.ts</code>, <code>town.ts</code>, <code>foliage.ts</code>, <code>scenery.ts</code></td>
+<td><code>park.ts</code>, <code>parkArt.ts</code>, <code>murals.ts</code>, <code>coast/</code>, <code>coast.ts</code>, <code>town.ts</code>, <code>foliage.ts</code>, <code>scenery.ts</code></td>
 <td>Batches, artwork, ocean, beach, buildings, trees and their materials</td>
 </tr>
 <tr>
@@ -329,11 +379,23 @@ npm run test:browser
 <td>Screen navigation, score feedback and original lettering</td>
 </tr>
 <tr>
-<td><code>audio.ts</code>, <code>music.ts</code>, <code>synth*.ts</code></td>
-<td>Web Audio mixer, original sequences and worker-generated samples</td>
+<td><code>audio.ts</code>, <code>desk.ts</code></td>
+<td>Loudness of music, gameplay and ambience, and the desk that plays recordings</td>
+</tr>
+<tr>
+<td><code>foley.ts</code></td>
+<td>What the board and the skater sound like, read off the pose each frame, so replays sound like the ride</td>
+</tr>
+<tr>
+<td><code>places.ts</code></td>
+<td>Each park&#39;s air, passing sounds, echo and nearby locals</td>
+</tr>
+<tr>
+<td><code>music.ts</code>, <code>playlist.ts</code></td>
+<td>The soundtrack player and the order of the songs</td>
 </tr>
 </tbody></table>
-<p>Vite hashes the build and writes the service worker from <code>scripts/sw.js</code>. A second build plugin in <code>vite.config.ts</code> renders <code>README.md</code> to <code>dist/README.html</code> with <code>marked</code> and copies the screenshots in <code>docs/</code>. Design notes in <code>docs/level-design/</code> stay out of the build. All runtime assets ship locally. The graffiti atlas is checked in. To rebuild it with Chromium after changing the art, run <code>npm run bake:art</code>. Set <code>CHROMIUM_PATH</code> if needed. The skaters in <code>public/art/figure.bin</code> are checked in too. To rebuild them, clone <a href="https://github.com/makehumancommunity/makehuman">MakeHuman</a> and run <code>node scripts/bake-figure.mjs &lt;clone&gt;/makehuman/data</code>, which fits its CC0 body to the game&#39;s rig and drapes the clothes. Regenerate icons from <code>scripts/icon.svg</code> with <code>sh scripts/icons.sh</code> and Inkscape 1.4+. Licenses for Three.js, the MakeHuman assets and the locally bundled Anton and Barlow Condensed fonts are in <a href="third-party.txt">third-party.txt</a>.</p>
+<p>Vite hashes the build and writes the service worker from <code>scripts/sw.js</code>. A second build plugin in <code>vite.config.ts</code> renders <code>README.md</code> to <code>dist/README.html</code> with <code>marked</code> and copies the screenshots in <code>docs/</code>. Design notes in <code>docs/level-design/</code> stay out of the build. All runtime assets ship locally. The graffiti atlas is checked in. To rebuild it with Chromium after changing the art, run <code>npm run bake:art</code>. Set <code>CHROMIUM_PATH</code> if needed. The songs in <code>src/songs</code> and the sounds in <code>src/sounds</code> are checked in as well. Their scores and recipes are in <code>scripts/audio</code>. To render them again, collect the free recordings listed at the top of <code>scripts/bake-audio.mjs</code> and run <code>npm run bake:audio songs</code> or <code>npm run bake:audio sounds</code>. The skaters in <code>public/art/figure.bin</code> are checked in too. To rebuild them, clone <a href="https://github.com/makehumancommunity/makehuman">MakeHuman</a> and run <code>node scripts/bake-figure.mjs &lt;clone&gt;/makehuman/data</code>, which fits its CC0 body to the game&#39;s rig and drapes the clothes. Regenerate icons from <code>scripts/icon.svg</code> with <code>sh scripts/icons.sh</code> and Inkscape 1.4+. Licenses and credits for Three.js, the MakeHuman assets, the recorded instruments and sounds, and the locally bundled Anton and Barlow Condensed fonts are in <a href="third-party.txt">third-party.txt</a>.</p>
 </main>
 </body>
 </html>
