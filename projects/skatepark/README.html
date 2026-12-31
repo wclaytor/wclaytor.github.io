@@ -84,9 +84,15 @@ npm run dev
 <td><a href="docs/dogtown.jpg">Dogtown, Santa Monica</a></td>
 <td>Air out of the Dog Bowl, hop the yard walls between pools and bomb Bicknell Hill.</td>
 </tr>
+<tr>
+<td><a href="docs/dreamland.jpg">Dreamland, Vista</a></td>
+<td>Drop in on the MegaRamp from 23 meters up and clear the 70-foot gap, or ride the loop, the pipe and the bowl in one line.</td>
+</tr>
 </tbody></table>
 <p>The city parks are stylized interpretations of classic spots. Brooklyn Banks is a park of its own: brick banks beneath two steel viaducts, the bridge anchorage with its vaults, and a construction yard. Embarcadero is one too: a sunken red-brick plaza facing the Ferry Building, with a raised terrace, the curved Wave, twin dry fountain pools, a stub of the old freeway and a wooden pier along the bay. LOVE Park is a granite plaza facing the sculpture: curved steps round a drained fountain, a raised platform with bollards and a high dais, City Hall&#39;s double set, a chain of planters beside the round Welcome Center, and the Muni ledges. MACBA is a pale stone square below the white museum: a dark granite podium whose long front wall starts level with the sloping square and ends chest high, the Big four and the Museum steps, two marble blocks, a faceted black rock, a convent with a quatrefoil bowl and a chapel to ride over, and a brick ledge yard.</p>
 <p>The five skateparks are interpretations of real places too, built from what published sources say about each. Burnside is poured concrete under a bridge: linked bowls, pocketed walls and pillars with skirts to ride. FDR is layered under an interstate, with painted pools and long walls. Kona is a hill with a snake run down it, a deep bowl, a half-pipe and a street course in faded pastels. Bowl du Prado follows its documented plan: two half-pipes that share a spine, and a clover of three basins, between the lawns and the beach. Dogtown is a neighborhood rather than a skatepark, with four empty pools, schoolyard banks and a hill down to the beach in the drought of 1977. Each park&#39;s design doc in <code>docs/level-design/</code> says what is documented and what is invented.</p>
+<p>Dreamland is a private ranch in the hills of Vista, California, where Bob Burnquist built a permanent MegaRamp. It&#39;s the biggest park by far, on rolling ground that you can ride all of. Two roll-ins, 23 and 17 meters high, lead over a creek to a nine-meter quarterpipe, and a third comes in from the hillside at right angles. In front of them stand a loop, a corkscrew and a full pipe that you ride upside down, and a bowl with a wall that curls over your head. A net catches anyone who comes up short. Stop beside a golf cart with an arrow to be driven back up. <strong>Drop in</strong> has a helicopter.</p>
+<p><img src="docs/dreamland.jpg" alt="Dreamland: the loop and the full pipe, with the MegaRamp behind them"></p>
 <p>Each park tracks its own eight gaps and 15 collectibles. Career points, records, gear and achievements carry across parks.</p>
 <h2>Build, install and play offline</h2>
 <pre><code class="language-sh">npm run build
@@ -308,7 +314,8 @@ npm run test:browser
 </code></pre>
 <p>If Chromium is already installed, you can skip the browser download and set <code>CHROME_BIN</code> to its executable path. The browser tests start and stop their own local servers. The game test uses actual WebGL rendering, so software renderers can take several minutes.</p>
 <ul>
-<li>The simulation tests cover slope contacts, half-pipe re-entry, spin landings through 900°, rails, bails, IK, camera obstruction, all eight gaps, all 15 items, timers, progression and replay.</li>
+<li>The simulation tests cover slope contacts, half-pipe re-entry, spin landings through 900°, rails, bails, IK, all eight gaps, all 15 items, timers, progression and replay.</li>
+<li>The camera tests ride at, along and over the walls and transitions of every park at 30, 60 and 120 frames per second. The lens never enters anything, and never jumps or snaps round.</li>
 <li>The contact tests pose the real skater against every tall wall in every park, along rails and on ledges, and measure that no part of the body or board is inside them.</li>
 <li>Playwright checks keyboard events, remapping, synthetic standard gamepad events, emulated multi-touch, menu navigation, environment changes, live scoring at all four speeds, save restoration and offline operation. The PWA check uses an isolated persistent Chromium profile.</li>
 <li>The audio test listens to the game&#39;s output. It checks that music starts with the first key press, that songs follow one another, online and offline, and that muting is silent and a kickflip isn&#39;t.</li>
@@ -335,8 +342,8 @@ npm run test:browser
 <td>The park registry, each park&#39;s layout, objectives and art, what lies outside its walls and loading or releasing a park</td>
 </tr>
 <tr>
-<td><code>terrain.ts</code>, <code>shapes.ts</code>, <code>cast.ts</code>, <code>physics.ts</code>, <code>rails.ts</code></td>
-<td>Custom kinematic solver using the same sampled ramp profiles, bowl contours and rail polylines as the park</td>
+<td><code>terrain.ts</code>, <code>shapes.ts</code>, <code>cast.ts</code>, <code>physics.ts</code>, <code>rails.ts</code>, <code>tubes.ts</code>, <code>lifts.ts</code></td>
+<td>Custom kinematic solver using the same sampled ramp profiles, bowl contours and rail polylines as the park. Loops and pipes are ridden as cylinders</td>
 </tr>
 <tr>
 <td><code>park.ts</code>, <code>parkArt.ts</code>, <code>murals.ts</code>, <code>coast/</code>, <code>coast.ts</code>, <code>town.ts</code>, <code>foliage.ts</code>, <code>scenery.ts</code></td>
@@ -363,8 +370,8 @@ npm run test:browser
 <td>How the other skaters and the bystanders move, dodge and collide, and how they are drawn</td>
 </tr>
 <tr>
-<td><code>camera.ts</code>, <code>effects.ts</code></td>
-<td>Spring camera, sight-line checks and particles</td>
+<td><code>camera.ts</code>, <code>boom.ts</code>, <code>effects.ts</code></td>
+<td>Spring camera, how it keeps the skater in view beside walls, and particles</td>
 </tr>
 <tr>
 <td><code>session.ts</code>, <code>progress.ts</code>, <code>pickups.ts</code></td>

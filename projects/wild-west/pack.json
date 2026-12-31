@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "f1845fa68781dc127a",
+  "version": "ccd6d603388ecc1b36",
   "shell": [
     {
       "url": "./assets/alegreya-latin-500-normal-B7TqNLeg.woff",
@@ -15,16 +15,16 @@
       "hash": "53addbca37745d63946bfb8fefc33570c075a91d5463c4194139b6a2efad3930"
     },
     {
-      "url": "./assets/index-DeWuOQQd.js",
-      "bytes": 81298,
-      "gzip": 41289,
-      "hash": "24e436b5a6b0b3d19aade7a40393b94e058a3c814b08114dec8f3b01fb486e65"
+      "url": "./assets/index-D8HqCk7u.css",
+      "bytes": 20374,
+      "gzip": 5944,
+      "hash": "be3fc8f0a288a1f60c5832ec6fd7610852388a0af1defaf612f4a6d63d2b271c"
     },
     {
-      "url": "./assets/index-Dmzq_Pji.css",
-      "bytes": 20249,
-      "gzip": 5899,
-      "hash": "8a9a26ae6cdbf9b9987340715099676f7a57788b0a899a579415aaad675976f0"
+      "url": "./assets/index-H7DTL206.js",
+      "bytes": 82006,
+      "gzip": 41543,
+      "hash": "31788cca9e8cc858867103ec954559f7307bca0d3241889c38206bfdf3329315"
     },
     {
       "url": "./assets/oswald-latin-500-normal-B-eyT0Dw.woff2",
@@ -63,16 +63,16 @@
       "hash": "00de26ff9e435fb8f9e3ad15877f9deb4b70f3945ae0abcf7f0ed278d593014b"
     },
     {
-      "url": "./assets/settings-BgHvXfWI.js",
-      "bytes": 328894,
-      "gzip": 95132,
-      "hash": "10866bc12a1bd61be8eeadc5cfe0a515ad3fe0c8d7cdb45e84249493621af760"
+      "url": "./assets/settings-CwKXbTMi.css",
+      "bytes": 6462,
+      "gzip": 2123,
+      "hash": "88511c41c31ffc4551e236ac97c2f75ab9cfb7ad01c376457d48fd5d59a3f195"
     },
     {
-      "url": "./assets/settings-C-jPA3pR.css",
-      "bytes": 4996,
-      "gzip": 1725,
-      "hash": "92cf1290979b6e181ca442293c7761e7c4373c03d6854a0475db2961cd7f8bd4"
+      "url": "./assets/settings-DeZ9Eez7.js",
+      "bytes": 356815,
+      "gzip": 106157,
+      "hash": "fa233ac4575f7f84d3cd180b17765564583c94ed824b555c86aef3cd9aade05f"
     },
     {
       "url": "./generated/cast.webp",
@@ -108,7 +108,7 @@
       "url": "./index.html",
       "bytes": 1136,
       "gzip": 565,
-      "hash": "68476a49d32a928d2579bbcb80bde116316f666718278c31dae62baa3fe3d689"
+      "hash": "3427c11635f73cba031bf440baef5ff05f817503db7c05451b49f6b912496707"
     },
     {
       "url": "./manifest.webmanifest",
@@ -125,10 +125,10 @@
       "hash": "27dfa0ead0ae95b27084d77e0b11cfaebb2124826ac33e97b52cfb0e11a7e11f"
     },
     {
-      "url": "./assets/game-Bowq4x-3.js",
-      "bytes": 1056655,
-      "gzip": 329661,
-      "hash": "35efc28cc167bb284e4f1971c57bc76fd97f90005ed20c70c0a5c3b3aef1655e"
+      "url": "./assets/game-BRwVQiGx.js",
+      "bytes": 1152648,
+      "gzip": 365834,
+      "hash": "2cf65b6fa9fced956dafac2a20e0c403bf39d9656563beb0271778bcd60eba6d"
     },
     {
       "url": "./audio/Call.flac",
@@ -138,9 +138,9 @@
     },
     {
       "url": "./audio/Effects.flac",
-      "bytes": 2520074,
-      "gzip": 2472764,
-      "hash": "6ba98eb02f4a96d795eff66b196123207ea7344b04992746ec8d29584d79b97b"
+      "bytes": 2972830,
+      "gzip": 2918273,
+      "hash": "2cf7c631c17d8ef1efea9ca03eeeb4ea4d9ddbf88cd4df22f1e1718434f0db7e"
     },
     {
       "url": "./audio/River.flac",
